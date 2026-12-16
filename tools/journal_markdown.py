@@ -120,7 +120,7 @@ def markdown(source, lang, root):
                 suffix += 1
             anchor_ids.add(identifier)
             headings.append((level, identifier, title))
-            results.append(f'<h{level} id="{escape(identifier)}">{rendered}</h{level}>')
+            results.append(f'<h{level} id="{escape(identifier)}" tabindex="-1">{rendered}</h{level}>')
             index += 1
         elif image := IMAGE.fullmatch(line):
             alt, url, caption = image.groups()
@@ -165,8 +165,15 @@ def markdown(source, lang, root):
             while index < len(lines) and lines[index].strip().startswith('>'):
                 quote.append(lines[index].strip()[1:].lstrip())
                 index += 1
+            pull_quote = quote[0] == '[!PULLQUOTE]'
+            if pull_quote:
+                quote = quote[1:]
             paragraphs = [part.replace('\n', ' ') for part in '\n'.join(quote).split('\n\n') if part]
-            results.append('<blockquote>' + ''.join(f'<p>{inline(part)}</p>' for part in paragraphs) + '</blockquote>')
+            if pull_quote and not paragraphs:
+                raise ValueError('A pull quote must include quoted text')
+            quote_class = ' class="je-pull-quote"' if pull_quote else ''
+            results.append(f'<blockquote{quote_class}>'
+                           + ''.join(f'<p>{inline(part)}</p>' for part in paragraphs) + '</blockquote>')
         else:
             paragraph = [line]
             index += 1

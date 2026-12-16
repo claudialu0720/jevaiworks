@@ -15,6 +15,7 @@ COPY = {
         'latest': 'Latest stories',
         'empty': 'The first stories are on their way.',
         'category_empty': 'Stories in this category are on their way.',
+        'all_stories': 'Back to All stories',
         'closing_title': 'Enough reading for now?',
         'closing_copy': 'Take a little moment for yourself.',
         'discover': 'Discover Little Elsewhere',
@@ -30,7 +31,8 @@ COPY = {
         'contents': 'In this story',
         'small_thing': 'One small thing to try.',
         'cta_title': 'Start with a little focus.',
-        'cta_copy': 'Little Elsewhere is a cozy focus timer for iPhone and iPad. Set a timer, settle by the water, and see what you catch when the session ends.',
+        'cta_copy': 'Little Elsewhere is a cozy focus timer for iPhone and iPad. Focus by the water and see what you catch when the timer ends.',
+        'cta_learn_more': 'Learn more about Little Elsewhere',
         'references': 'References & further reading',
         'related': 'Keep reading',
         'back': 'Back to the Journal',
@@ -49,6 +51,7 @@ COPY = {
         'latest': '最新文章',
         'empty': '第一批文章正在准备中。',
         'category_empty': '这个分类的文章正在准备中。',
+        'all_stories': '查看全部文章',
         'closing_title': '给自己一段专注的时间。',
         'closing_copy': '设好计时，让湖畔风景陪你一会儿。',
         'discover': '体验别境',
@@ -64,7 +67,8 @@ COPY = {
         'contents': '本文目录',
         'small_thing': '一件可以试试的小事。',
         'cta_title': '先从一小段专注开始。',
-        'cta_copy': '别境是一款适用于 iPhone 和 iPad 的专注计时器。设好时间，让湖畔风景陪你专注，结束时看看钓到了什么。',
+        'cta_copy': '别境是一款适用于 iPhone 和 iPad 的专注计时器。湖畔风景陪你专注，计时结束时看看钓到了什么。',
+        'cta_learn_more': '了解更多别境功能',
         'references': '参考资料与延伸阅读',
         'related': '继续阅读',
         'back': '返回手记',
@@ -188,12 +192,13 @@ def product_cta(page, *, app_store='', closing=False):
     t = COPY[page.lang]
     title, copy = (t['closing_title'], t['closing_copy']) if closing else (t['cta_title'], t['cta_copy'])
     placement = 'journal_closing' if closing else 'article_inline'
+    link_label = t['discover'] if closing else t['cta_learn_more']
     return f'''<section class="je-product{' je-product-closing' if closing else ''}" aria-labelledby="je-product-title">
   <div class="je-product-copy">
     <h2 id="je-product-title">{title}</h2>
     <p>{copy}</p>
     <div class="je-product-actions">
-      {app_store}<a class="je-text-link" href="{escape(page.product_url)}" data-journal-event="journal_product_cta_clicked" data-cta-placement="{placement}">{t['discover']} {ARROW}</a>
+      {app_store}<a class="je-text-link" href="{escape(page.product_url)}" data-journal-event="journal_product_cta_clicked" data-cta-placement="{placement}">{link_label} {ARROW}</a>
     </div>
   </div>
   <img src="/assets/little-elsewhere/redesign/lake-800.webp" width="800" height="290" alt="" loading="lazy" decoding="async">
@@ -211,10 +216,14 @@ def render_listing(page):
   {story_grid(page.lang, page.articles)}
   {pagination(page)}
 </section>'''
-    elif not page.featured:
-        stories = f'<p class="je-empty">{t["category_empty"] if filtered else t["empty"]}</p>'
-    else:
+    elif page.featured:
         stories = ''
+    else:
+        empty = t['category_empty'] if filtered else t['empty']
+        back = (f'<a class="je-text-link" href="{escape(page.journal_url)}">{BACK_ARROW} {t["all_stories"]}</a>'
+                if filtered else '')
+        stories = f'<div class="je-empty"><p>{empty}</p>{back}</div>'
+    closing = '\n    ' + product_cta(page, closing=True) if page.articles or page.featured else ''
     return f'''<main class="je-main" id="main">
   {preview_banner(page)}
   <div class="je-wrap">
@@ -224,8 +233,7 @@ def render_listing(page):
     </header>
     {category_nav(page)}
     {featured_story(page)}
-    {stories}
-    {product_cta(page, closing=True)}
+    {stories}{closing}
   </div>
 </main>'''
 
@@ -262,19 +270,17 @@ def byline(page):
 
 
 def table_of_contents(page):
-    article = page.article
-    headings = article.headings
+    headings = page.article.headings
     if sum(level == 2 for level, _, _ in headings) < 3:
-        return '', ''
-    t = COPY[page.lang]
+        return ''
+    title = COPY[page.lang]['contents']
     links = ''.join(f'<li class="je-toc-level-{level}"><a href="#{escape(anchor)}">{escape(label)}</a></li>'
                     for level, anchor, label in headings)
-    contents = f'<ul>{links}</ul>'
-    sidebar = (f'<nav class="je-toc je-toc-side" aria-label="{t["contents"]}">'
-               f'<p>{t["contents"]}</p>{contents}</nav>')
-    mobile = (f'<details class="je-toc je-toc-inline"><summary>{t["contents"]}</summary>'
-              f'<nav aria-label="{t["contents"]}">{contents}</nav></details>')
-    return sidebar, mobile
+    return f'''<nav class="je-toc" aria-label="{title}">
+  <p class="je-toc-title">{title}</p>
+  <button class="je-toc-toggle" type="button" aria-expanded="true" aria-controls="je-toc-links" hidden>{title}</button>
+  <ul id="je-toc-links">{links}</ul>
+</nav>'''
 
 
 def editorial_notes(page):
@@ -303,7 +309,7 @@ def related_stories(page):
 def render_article(page, app_store=''):
     article = page.article
     category_url = next(path for slug, _, path in page.category_links if slug == article.category)
-    sidebar, mobile_toc = table_of_contents(page)
+    toc = table_of_contents(page)
     small_thing, references = editorial_notes(page)
     caption = f'<figcaption>{escape(article.cover_image_caption)}</figcaption>' if article.cover_image_caption else ''
     cta = product_cta(page, app_store=app_store) if article.product_cta else ''
@@ -320,9 +326,8 @@ def render_article(page, app_store=''):
       </header>
       <figure class="je-article-cover">{cover(article, ARTICLE_SIZES, lazy=False)}{caption}</figure>
       <div class="je-reading-layout">
-        {sidebar}
+        {toc}
         <div class="je-reading-column">
-          {mobile_toc}
           <div class="je-prose" data-journal-reading>
             {article.html}
             {small_thing}

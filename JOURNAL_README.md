@@ -13,20 +13,20 @@ The Journal explores attention, the art of slowing down, and gentler ways to fin
 
 The categories are `attention-adhd`, `focus-habits`, `sound-space`, and `studio-notes`. All stories uses the Journal index. Listings paginate after nine grid entries and use normal HTML links. Each published article has its own URL. Its language switch goes to the published translation when available and to the other Journal index otherwise.
 
-Five original English manuscripts remain drafts. The first English and Chinese versions of `why-we-turned-focus-into-fishing` are published.
+The Journal has six published English articles and four published Chinese translations.
 
 | Article slug | English source | Chinese source |
 | --- | --- | --- |
-| `why-cant-i-focus` | [Source](.github/journal-content/why-cant-i-focus.md) | [Translation](.journal-drafts/why-cant-i-focus.zh-CN.md) |
+| `why-cant-i-focus` | [Source](.github/journal-content/why-cant-i-focus.md) | [Translation](.github/journal-content/why-cant-i-focus.zh-CN.md) |
 | `adhd-task-paralysis` | [Source](.github/journal-content/adhd-task-paralysis.md) | — |
-| `how-to-gamify-studying` | [Source](.github/journal-content/how-to-gamify-studying.md) | [Translation](.journal-drafts/how-to-gamify-studying.zh-CN.md) |
-| `white-noise-vs-brown-noise` | [Source](.github/journal-content/white-noise-vs-brown-noise.md) | [Translation](.journal-drafts/white-noise-vs-brown-noise.zh-CN.md) |
+| `how-to-gamify-studying` | [Source](.github/journal-content/how-to-gamify-studying.md) | [Translation](.github/journal-content/how-to-gamify-studying.zh-CN.md) |
+| `white-noise-vs-brown-noise` | [Source](.github/journal-content/white-noise-vs-brown-noise.md) | [Translation](.github/journal-content/white-noise-vs-brown-noise.zh-CN.md) |
 | `adhd-friendly-study-space` | [Source](.github/journal-content/adhd-friendly-study-space.md) | — |
 | `why-we-turned-focus-into-fishing` | [Published source](.github/journal-content/why-we-turned-focus-into-fishing.md) | [Published translation](.github/journal-content/why-we-turned-focus-into-fishing.zh-CN.md) |
 
 ## Source and build
 
-Write new unpublished manuscripts under the Git-ignored `.journal-drafts/` directory. Keep approved source and the six original tracked drafts in [`.github/journal-content/`](.github/journal-content/). Each file starts with a JSON frontmatter object between two lines containing `---`, followed by Markdown. The Python standard-library build validates the source and renders static HTML with shared templates. GitHub Pages serves the generated HTML through the existing branch-root setup. Keep the checked-in production HTML and sitemap in sync with the approved article sources.
+Write new unpublished manuscripts under the Git-ignored `.journal-drafts/` directory. Keep approved source in [`.github/journal-content/`](.github/journal-content/). Each file starts with a JSON frontmatter object between two lines containing `---`, followed by Markdown. The Python standard-library build validates the source and renders static HTML with shared templates. GitHub Pages serves the generated HTML through the existing branch-root setup. Keep the checked-in production HTML and sitemap in sync with the approved article sources.
 
 Run the production build and link checker from the repository root.
 
@@ -41,14 +41,18 @@ For the existing HTTP and legal regression checks, run `node tools/preview.mjs` 
 
 1. Copy an existing source file and update `title`, `subtitle`, `slug`, `translationKey`, `language` (`en` or `zh-CN`), `category`, `excerpt`, `seoTitle`, `metaDescription`, cover fields, and `author`. Use a stable lowercase, hyphenated slug. For a studio byline, reuse the existing Journal name. `authorType` can explicitly identify a real `Person` or `Organization`.
 2. Edit the Markdown body. The title comes from the frontmatter. Start body headings at `##`, with `###` for subsections. The renderer supports paragraphs, emphasis, links, flat lists, blockquotes, tables, and standalone images. Use `![Alt text](/assets/path.webp "Optional caption")` for an inline image and descriptive links for inline citations. The template generates the table of contents for longer stories with multiple headings and estimates reading time for each language.
-3. Add the practical action under `smallThing` as Markdown text. Set `productCta` to `true` where the product is relevant. This adds a short explanation of Little Elsewhere and links to the app and product site. Supply research citations under `references` as objects with `title` and `url`. Set `relatedArticles` to an ordered list of other stories' `translationKey` values. The template also uses category and tag overlap and displays eligible stories in the current language.
+3. Add the practical action under `smallThing` as Markdown text. Set `productCta` to `true` where the product is relevant. This adds a short explanation of Little Elsewhere, an App Store badge and a link to the product site. The badge uses the standard Little Elsewhere listing by default. Set `appStoreUrl` when App Store Connect supplies an article-specific Little Elsewhere campaign URL. Supply research citations under `references` as objects with `title` and `url`. Set `relatedArticles` to an ordered list of other stories' `translationKey` values. The template also uses category and tag overlap and displays eligible stories in the current language. [App Store Connect campaign links](https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links/)
 4. Keep `draft: true` through editorial review. Use `reviewer` only after the named reviewer has reviewed the story. For health-related topics, verify material claims, describe evidence limitations, and retain any relevant educational disclaimer. Update `updatedAt` after a substantive post-publication revision.
+
+To feature a quotation within an article, start a Markdown blockquote with `> [!PULLQUOTE]` and add the quotation on the following `>` lines. Use it in place of the quotation in the reading flow.
 
 ## Translate an article
 
 Create a separate unpublished file in `.journal-drafts/` using the same `translationKey` and the other `language`. Set the translated title, subtitle, excerpt, metadata, image text, body, and callout. Each locale can have its own slug, publication date, feature status, and review schedule. Launch the local preview to test both language-switch destinations.
 
 ## Replace a cover or choose featured stories
+
+Choose UI-free artwork for editorial covers and illustrations. Use product screenshots in the article where the interface helps explain a feature, with a caption and alt text describing what the reader can see.
 
 Save approved artwork locally under `assets/little-elsewhere/`. Set `coverImage` to its root-relative URL and supply localized `coverImageAlt` and, if useful, `coverImageCaption`. Use a WebP cover and a proportionally resized `-800.webp` sibling, or list variants explicitly as `{"src":"/assets/path-800.webp","width":800}` entries in `coverVariants`. The build reads dimensions from WebP or PNG. For other image formats such as AVIF, provide `coverWidth` and `coverHeight`. The article header displays the full image at its original aspect ratio. Grid and featured images use fixed frames, so preview all three placements. `ogImage` and `ogImageAlt` can set a dedicated social image and its description.
 
@@ -66,7 +70,7 @@ Open the [English Journal preview](http://127.0.0.1:4197/little-elsewhere/en/jou
 
 For a Chinese typography review after changing a draft, refresh the local preview font subsets with `python tools/build-little-elsewhere-fonts.py --journal-preview` after generating the overlay. The font tool requires FontTools and Brotli.
 
-The remaining original drafts are tracked in a public GitHub repository. The site build keeps them off the public Journal and sitemap, while GitHub still exposes the committed Markdown. Keep unpublished edits and translations in private storage until editorial approval. Local drafts are available only in this workspace and any private copy you make of `.journal-drafts/`.
+Keep unpublished edits and translations in `.journal-drafts/` until editorial approval. This directory stays local to the workspace and any private copies you make. GitHub exposes Markdown committed to the public repository.
 
 ## Publish or unpublish
 

@@ -8,12 +8,13 @@
   "category": "studio-notes",
   "tags": ["little-elsewhere", "gamification", "focus-timer", "fishing"],
   "excerpt": "如果专注也可以是一个让人想去的地方，会是什么样？聊聊别境的设计理念，以及我们为什么用安静的垂钓来比喻注意力。",
-  "seoTitle": "为什么我们把专注变成了一场垂钓？｜别境手记",
+  "seoTitle": "为什么把专注变成一场垂钓？｜别境番茄钟的设计理念",
   "metaDescription": "为什么别境将番茄钟与垂钓结合？从空间设计、游戏化机制与注意力出发，探索一种更轻松、更有趣的专注方式。",
-  "coverImage": "/assets/little-elsewhere/redesign/waterfall.webp",
-  "coverImageAlt": "明亮的瀑布旁停着一艘小船，画面上显示着专注计时",
-  "coverImageCaption": "在别境的瀑布边专注一会儿。",
-  "coverVariants": [{"src": "/assets/little-elsewhere/redesign/waterfall-800.webp", "width": 800}],
+  "coverImage": "/assets/little-elsewhere/journal/336bc45e-417a-46d8-800d-07820bbf4b40.webp",
+  "coverImageAlt": "一位钓者坐在小船上，船停在瀑布下的碧色水面",
+  "coverImageCaption": "在别境的瀑布下垂钓。",
+  "ogImage": "/assets/little-elsewhere/redesign/rainbow.webp",
+  "ogImageAlt": "彩虹下，一艘垂钓小船停在平静的湖面",
   "author": "别境设计团队",
   "authorType": "Organization",
   "featured": true,
@@ -75,7 +76,7 @@
 
 但屏幕里，有一个可以暂时置身其中的别处。
 
-![在别境的一段专注计时中，小船停在淡淡的彩虹下](/assets/little-elsewhere/redesign/focus-session-rainbow.webp "专注时，有一道彩虹经过湖面。")
+![一位钓者坐在小船上垂钓，彩虹横跨平静的湖面](/assets/little-elsewhere/redesign/rainbow.webp "别境湖面上的一道彩虹。")
 
 我们希望这个别处能让你以一种更舒适的方式，回到正在做的事情中。
 

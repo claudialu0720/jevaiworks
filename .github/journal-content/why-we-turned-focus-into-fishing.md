@@ -8,12 +8,13 @@
   "category": "studio-notes",
   "tags": ["little-elsewhere", "gamification", "focus-timer", "fishing"],
   "excerpt": "What if focus felt less like an obligation and more like somewhere we wanted to be? A look into the design philosophy behind Little Elsewhere, and why we chose fishing as our quiet metaphor for attention.",
-  "seoTitle": "Why We Turned Focus Into Fishing | Little Elsewhere Journal",
+  "seoTitle": "Why We Turned Focus Into Fishing | A Gamified Focus Timer",
   "metaDescription": "Why does a focus timer involve fishing? Explore Little Elsewhere's approach to gamified productivity, immersive environments, and a gentler way to focus.",
-  "coverImage": "/assets/little-elsewhere/redesign/waterfall.webp",
-  "coverImageAlt": "A fishing boat beside a sunlit waterfall with the focus timer over the scene",
-  "coverImageCaption": "A Little Elsewhere focus session beside the waterfall.",
-  "coverVariants": [{"src": "/assets/little-elsewhere/redesign/waterfall-800.webp", "width": 800}],
+  "coverImage": "/assets/little-elsewhere/journal/336bc45e-417a-46d8-800d-07820bbf4b40.webp",
+  "coverImageAlt": "An angler in a small boat on a turquoise pool below a waterfall",
+  "coverImageCaption": "Fishing beneath the falls in Little Elsewhere.",
+  "ogImage": "/assets/little-elsewhere/redesign/rainbow.webp",
+  "ogImageAlt": "A small fishing boat on a quiet lake beneath a rainbow",
   "author": "Little Elsewhere Team",
   "authorType": "Organization",
   "featured": true,
@@ -71,7 +72,7 @@ You might be sitting at your usual desk, studying for an exam or working through
 
 A place to settle into.
 
-![A Little Elsewhere boat beneath a faint rainbow during a timed focus session](/assets/little-elsewhere/redesign/focus-session-rainbow.webp "A rainbow passes over the lake during a focus session.")
+![An angler fishes from a small boat beneath a rainbow over a still lake](/assets/little-elsewhere/redesign/rainbow.webp "A rainbow over the lake in Little Elsewhere.")
 
 The intention is to make being with the task at hand a little more pleasant.
 

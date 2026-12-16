@@ -342,8 +342,12 @@
 }
 
 .je-empty {
-  padding-block: clamp(43px, 7vw, 98px) clamp(4px, 1vw, 12px);
+  padding-block: clamp(43px, 7vw, 98px);
   font-size: clamp(19px, 2vw, 25px);
+}
+
+.je-empty .je-text-link {
+  margin-top: 12px;
 }
 
 .je-pagination {
@@ -649,6 +653,21 @@
   color: var(--je-muted);
 }
 
+.je-prose .je-pull-quote {
+  padding-block: .7em;
+  font-size: clamp(1.18em, 3vw, 1.45em);
+  line-height: 1.45;
+  color: var(--je-ink);
+}
+
+.je-prose .je-pull-quote:lang(zh) {
+  line-height: 1.65;
+}
+
+.je-pull-quote p + p {
+  margin-top: .55em;
+}
+
 .je-prose figure img {
   width: 100%;
   border-radius: 3px;
@@ -695,28 +714,47 @@
 }
 
 .je-toc {
+  max-width: 720px;
+  margin: 0 auto 28px;
+  padding-block: 10px;
+  border-block: 1px solid var(--je-line);
   font-size: .85rem;
   line-height: 1.5;
 }
 
-.je-toc-side {
-  display: none;
+.je-toc:lang(zh) {
+  max-width: 690px;
 }
 
-.je-toc-inline {
-  margin-bottom: 28px;
-  padding: 10px 0;
-  border-block: 1px solid var(--je-line);
-}
-
-.je-toc summary {
+.je-toc-toggle:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: .65em;
+  width: 100%;
   min-height: 44px;
-  padding-block: 11px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: start;
   cursor: pointer;
 }
 
-.je-toc p,
-.je-toc summary {
+.je-toc-toggle::after {
+  content: '';
+  width: .45em;
+  height: .45em;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+
+.je-toc-toggle[aria-expanded="true"]::after {
+  transform: rotate(225deg);
+}
+
+.je-toc .je-toc-title,
+.je-toc .je-toc-toggle {
   color: var(--je-ink);
   font-weight: var(--heading-weight);
 }
@@ -779,18 +817,16 @@
     margin: 0;
   }
 
-  .je-toc-side {
-    display: block;
+  .je-toc {
+    grid-column: 1;
     position: sticky;
     top: 32px;
-    max-height: calc(100vh - 64px);
+    max-height: calc(100dvh - 64px);
     overflow-y: auto;
+    margin: 0;
     padding: 4px 10px 4px 14px;
+    border-block: 0;
     border-inline-start: 1px solid var(--je-line);
-  }
-
-  .je-toc-inline {
-    display: none;
   }
 }
 

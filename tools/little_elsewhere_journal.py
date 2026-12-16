@@ -5,6 +5,7 @@ from datetime import date
 from html import escape
 import json
 import re
+from urllib.parse import urlsplit
 
 from journal_markdown import asset_path, image_dimensions, markdown, reading_minutes, safe_url
 
@@ -43,6 +44,9 @@ SEO = {
 }
 DEFAULT_IMAGE = '/assets/little-elsewhere/redesign/lake.webp'
 PUBLISHER_LOGO = '/assets/little-elsewhere/redesign/icon.webp'
+APP_STORE_ID = 'id6817194286'
+APP_STORE_URL = f'https://apps.apple.com/us/app/little-elsewhere-focus-timer/{APP_STORE_ID}#information'
+APP_STORE_PATH = re.compile(rf'/(?:[a-z]{{2}}/)?app/(?:[a-z0-9-]+/)?{APP_STORE_ID}/?')
 PAGE_SIZE = 9
 IDENTIFIER = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
 
@@ -125,6 +129,16 @@ def references(data):
     return tuple(entries)
 
 
+def article_app_store_url(data):
+    url = optional_text(data, 'appStoreUrl')
+    if url:
+        target = urlsplit(url)
+        if (not safe_url(url) or target.scheme != 'https' or target.netloc != 'apps.apple.com'
+                or not APP_STORE_PATH.fullmatch(target.path)):
+            raise ValueError('appStoreUrl must be an HTTPS App Store link for Little Elsewhere')
+    return url
+
+
 def cover_details(data, root):
     image = required_text(data, 'coverImage')
     path = asset_path(root, image)
@@ -193,6 +207,7 @@ class Article:
     product_cta: bool
     author_type: str
     og_image_alt: str
+    app_store_url: str = ''
 
     @property
     def path(self):
@@ -255,6 +270,7 @@ def read_article(path, root):
             reading_time=reading_minutes(source, language), small_thing=small_thing,
             product_cta=flag(data, 'productCta'), author_type=author_type,
             og_image_alt=optional_text(data, 'ogImageAlt') or (cover_alt if og_image == cover_image else ''),
+            app_store_url=article_app_store_url(data),
         )
     except ValueError as error:
         raise ValueError(f'{path.name}: {error}') from error

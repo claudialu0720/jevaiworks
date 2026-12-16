@@ -8,6 +8,7 @@ import json
 import re
 import sys
 sys.dont_write_bytecode = True
+from little_elsewhere_journal import APP_STORE_URL
 from little_elsewhere_landing import landing_content, TEXT
 from little_elsewhere_support import SUPPORT, support_content
 
@@ -20,7 +21,6 @@ ASSET_SIZES.update({'lake-wide': (2083, 755), 'underwater-wide': (2083, 755), 'w
 ASSET_SIZES.update({'collection-cn': (1500, 1106), 'collection-en': (1500, 1088), 'map': (400, 867), 'hero-focus': (1400, 646), 'hero-banner-frame': (1516, 736), 'focus-session-rainbow': (1517, 736)})
 ASSET_SIZES.update({'home-cn': (403, 831), 'home-en': (404, 831)})
 ASSET_SIZES.update({'pre-cn': (403, 831), 'pre-en': (403, 831), 'fish-cn': (800, 1651), 'fish-en': (800, 1650)})
-APP_STORE_URL = 'https://apps.apple.com/us/app/little-elsewhere-focus-timer/id6817194286#information'
 APP_STORE_BADGE = '/assets/little-elsewhere/app-store-badge.svg'
 GOOGLE_TAG = '''
 <!-- Google tag (gtag.js) -->
@@ -68,11 +68,11 @@ def image(slug,alt,lazy=True,cls=''):
     responsive=f' srcset="{ASSET}{slug}{small}.webp {small_width}w, {ASSET}{slug}.webp {w}w" sizes="100vw"' if (p.parent/(slug+small+'.webp')).exists() else ''
     return f'<img class="{cls}" src="{ASSET}{slug}.webp"{responsive} width="{w}" height="{h}" alt="{escape(alt)}" '+('loading="lazy" decoding="async"' if lazy else 'fetchpriority="high"')+'>'
 
-def app_store_badge(lang, placement=''):
+def app_store_badge(lang, placement='', *, destination=APP_STORE_URL):
     alt = '在 App Store 下载别境' if lang == 'zh-CN' else 'Download Little Elsewhere on the App Store'
     analytics = (f' data-journal-event="journal_app_store_clicked" data-cta-placement="{placement}"'
                  if placement else '')
-    return (f'<a class="app-store-badge" href="{APP_STORE_URL}"{analytics}>'
+    return (f'<a class="app-store-badge" href="{escape(destination)}"{analytics}>'
             f'<img src="{APP_STORE_BADGE}" width="126" height="42" alt="{alt}"></a>')
 
 
@@ -121,8 +121,8 @@ def shell(lang,body,kind='',description=None,preview=False):
     theme_color = '#f1f9fc' if not kind else '#f4fbff'
     landing_assets = (f'<link rel="stylesheet" href="{BASE}typography.css">'
                       f'<link rel="stylesheet" href="{BASE}landing-v4.css?v=4">'
-                      f'<link rel="stylesheet" href="{BASE}journal.css?v=5">'
-                      f'<script defer src="{BASE}journal.js?v=2"></script>') if not kind else ''
+                      f'<link rel="stylesheet" href="{BASE}journal.css?v=6">'
+                      f'<script defer src="{BASE}journal.js?v=3"></script>') if not kind else ''
     tag = '<meta name="robots" content="noindex, nofollow">' if preview else GOOGLE_TAG
     body_class = ' class="landing-page" data-journal-page="homepage"' if not kind else ' class="legal-page"'
     if kind:
@@ -152,10 +152,12 @@ def journal_shell(journal, page):
     current = 'page' if page.path == f'{lang_root}journal/' else 'location'
     header = site_header(lang, page.lang_urls, home_links(lang, current, f'{lang_root}#contact'))
     if page.article:
-        badge = app_store_badge(lang, 'article_inline') if page.article.product_cta else ''
+        badge = (app_store_badge(lang, 'article_inline', destination=page.article.app_store_url or APP_STORE_URL)
+                 if page.article.product_cta else '')
         main = render_article(page, badge)
     else:
         main = render_listing(page)
+    main = '\n'.join(line.rstrip() for line in main.split('\n'))
     page_type = 'article' if page.article else ('journal' if page.category == 'all' else 'category')
     tag = '' if page.preview else journal_google_tag(page.journal_url)
     return f'''<!doctype html>
@@ -167,8 +169,8 @@ def journal_shell(journal, page):
 <link rel="icon" href="{ASSET}icon.webp">
 <link rel="stylesheet" href="{BASE}product.css">
 <link rel="stylesheet" href="{BASE}typography.css">
-<link rel="stylesheet" href="{BASE}journal.css?v=5">
-{tag}<script defer src="{BASE}journal.js?v=2"></script>
+<link rel="stylesheet" href="{BASE}journal.css?v=6">
+{tag}<script defer src="{BASE}journal.js?v=3"></script>
 </head><body class="journal-page" data-journal-page="{page_type}">
 {header}
 {main}

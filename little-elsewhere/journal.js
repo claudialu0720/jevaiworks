@@ -1,4 +1,29 @@
 (() => {
+  const toggle = document.querySelector('.je-toc-toggle');
+  if (toggle) {
+    const toc = toggle.closest('.je-toc');
+    const title = toc.querySelector('.je-toc-title');
+    const links = document.getElementById(toggle.getAttribute('aria-controls'));
+    const sidebar = matchMedia('(min-width: 1180px)');
+
+    function setTocOpen(open) {
+      toggle.setAttribute('aria-expanded', String(open));
+      links.hidden = !open;
+    }
+
+    function layoutToc() {
+      const focusWasOnToggle = document.activeElement === toggle;
+      setTocOpen(sidebar.matches || links.contains(document.activeElement));
+      title.hidden = !sidebar.matches;
+      toggle.hidden = sidebar.matches;
+      if (sidebar.matches && focusWasOnToggle) links.querySelector('a').focus();
+    }
+
+    toggle.addEventListener('click', () => setTocOpen(links.hidden));
+    sidebar.addEventListener('change', layoutToc);
+    layoutToc();
+  }
+
   const { dataset: page } = document.body;
   if (!page.journalPage || !['jevaiworks.com', 'www.jevaiworks.com'].includes(location.hostname)) return;
   if (typeof window.gtag !== 'function') return;
