@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://www.jevaiworks.com/sitemap.xml
+Sitemap: https://jevaiworks.com/sitemap.xml

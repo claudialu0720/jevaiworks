@@ -3,6 +3,7 @@ Run after node tools/preview.mjs. Standard library only.
 """
 from pathlib import Path
 from html.parser import HTMLParser
+from os import environ
 from urllib.request import build_opener, ProxyHandler
 import re, subprocess
 ROOT=Path(__file__).resolve().parents[1]
@@ -55,8 +56,9 @@ for route,name in [
         assert effective_date in article, f'{route}: wrong effective date'
         assert '<aside class="notice">' not in page, f'{route}: unexpected notice'
     print('PASS complete legal wording, links, emphasis and sections:',route)
+port = int(environ.get('PORT', 4173))
 for route in ['','en/','privacy','terms','en/privacy','en/terms','support/','en/support/']:
-    url='http://127.0.0.1:4173/little-elsewhere/'+route
+    url=f'http://127.0.0.1:{port}/little-elsewhere/'+route
     for attempt in range(2):
         with build_opener(ProxyHandler({})).open(url, timeout=10) as res:
             body=res.read().decode('utf-8'); assert res.status==200

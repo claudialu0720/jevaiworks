@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7faf6">
 <title>专注与习惯 — 别境手记</title>
@@ -22,21 +23,20 @@
 <link rel="icon" href="/assets/little-elsewhere/redesign/icon.webp">
 <link rel="stylesheet" href="/little-elsewhere/product.css">
 <link rel="stylesheet" href="/little-elsewhere/typography.css">
-<link rel="stylesheet" href="/little-elsewhere/journal.css?v=4">
+<link rel="stylesheet" href="/little-elsewhere/journal.css?v=5">
 
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-212DEYMSND"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {"analytics_storage": "denied", "ad_storage": "denied", "ad_user_data": "denied", "ad_personalization": "denied"});
+  gtag('set', 'ads_data_redaction', true);
   gtag('js', new Date());
-  gtag('config', 'G-212DEYMSND', {
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false
-  });
+  gtag('config', 'G-212DEYMSND', {"allow_google_signals": false, "allow_ad_personalization_signals": false, "page_location": "https://jevaiworks.com/little-elsewhere/journal/", "page_referrer": "https://jevaiworks.com/", "page_title": "Little Elsewhere Journal", "ignore_referrer": true});
 </script>
-<script defer src="/little-elsewhere/journal.js"></script>
-</head><body class="journal-page" data-journal-page="category" data-article-category="focus-habits">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-212DEYMSND"></script>
+<script defer src="/little-elsewhere/journal.js?v=2"></script>
+</head><body class="journal-page" data-journal-page="category">
 <a class="skip" href="#main">跳至主要内容</a><header class="header wrap"><a class="brand" href="/little-elsewhere/"><img src="/assets/little-elsewhere/redesign/icon.webp" width="42" height="42" alt=""><span>别境</span></a><nav aria-label="主导航"><a href="/little-elsewhere/">首页</a><a class="journal-nav-link" href="/little-elsewhere/journal/" aria-current="location">手记</a><a href="/little-elsewhere/#contact">联系</a><div class="languages" role="group" aria-label="语言"><a href="/little-elsewhere/journal/focus-habits/" lang="zh-CN" hreflang="zh-CN" aria-current="page">中</a><span aria-hidden="true">/</span><a href="/little-elsewhere/en/journal/focus-habits/" lang="en" hreflang="en">EN</a></div></nav></header>
 <main class="je-main" id="main">
   
@@ -45,14 +45,16 @@
       <p class="je-kicker">别境手记</p>
       <div class="je-masthead-copy"><h1>专注与习惯</h1><p>聊聊如何开始、如何学习，以及怎样按自己的节奏养成习惯。</p></div>
     </header>
-    <nav class="je-categories" aria-label="手记分类"><ul><li><a href="/little-elsewhere/journal/" data-journal-event="journal_category_selected" data-article-category="all">全部文章</a></li><li><a href="/little-elsewhere/journal/attention-adhd/" data-journal-event="journal_category_selected" data-article-category="attention-adhd">注意力与大脑</a></li><li><a href="/little-elsewhere/journal/focus-habits/" aria-current="page" data-journal-event="journal_category_selected" data-article-category="focus-habits">专注与习惯</a></li><li><a href="/little-elsewhere/journal/sound-space/" data-journal-event="journal_category_selected" data-article-category="sound-space">声音与空间</a></li><li><a href="/little-elsewhere/journal/studio-notes/" data-journal-event="journal_category_selected" data-article-category="studio-notes">设计手记</a></li></ul></nav>
+    <nav class="je-categories" aria-label="手记分类"><ul><li><a href="/little-elsewhere/journal/" data-journal-event="journal_category_selected">全部文章</a></li><li><a href="/little-elsewhere/journal/attention-adhd/" data-journal-event="journal_category_selected">注意力与 ADHD</a></li><li><a href="/little-elsewhere/journal/focus-habits/" aria-current="page" data-journal-event="journal_category_selected">专注与习惯</a></li><li><a href="/little-elsewhere/journal/sound-space/" data-journal-event="journal_category_selected">声音与空间</a></li><li><a href="/little-elsewhere/journal/studio-notes/" data-journal-event="journal_category_selected">设计手记</a></li></ul></nav>
     
     <p class="je-empty">这个分类的文章正在准备中。</p>
     <section class="je-product je-product-closing" aria-labelledby="je-product-title">
   <div class="je-product-copy">
-    <h2 id="je-product-title">今天就读到这里？</h2>
-    <p>给自己留一点时间。</p>
-    <a class="je-text-link" href="/little-elsewhere/" data-journal-event="journal_product_cta_clicked" data-cta-placement="journal_closing">探索别境 <span aria-hidden="true">&rarr;</span></a>
+    <h2 id="je-product-title">给自己一段专注的时间。</h2>
+    <p>设好计时，让湖畔风景陪你一会儿。</p>
+    <div class="je-product-actions">
+      <a class="je-text-link" href="/little-elsewhere/" data-journal-event="journal_product_cta_clicked" data-cta-placement="journal_closing">体验别境 <span aria-hidden="true">&rarr;</span></a>
+    </div>
   </div>
   <img src="/assets/little-elsewhere/redesign/lake-800.webp" width="800" height="290" alt="" loading="lazy" decoding="async">
 </section>

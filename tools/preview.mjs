@@ -20,7 +20,10 @@ http.createServer((req,res) => {
     if (draftPreview) {
       res.setHeader('X-Robots-Tag', 'noindex, nofollow');
       const draftFile = path.join(overlay, relative);
-      if (fs.existsSync(draftFile)) file = draftFile;
+      if (fs.existsSync(draftFile)) {
+        const draftIndex = fs.statSync(draftFile).isDirectory() ? path.join(draftFile, 'index.html') : draftFile;
+        if (fs.existsSync(draftIndex)) file = draftFile;
+      }
     }
     if (fs.existsSync(file) && fs.statSync(file).isDirectory()) {
       file = path.join(file, 'index.html');

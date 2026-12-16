@@ -12,7 +12,7 @@ from journal_markdown import asset_path, image_dimensions, markdown, reading_min
 LANGUAGES = ('zh-CN', 'en')
 CATEGORIES = {
     'all': {'en': 'All stories', 'zh-CN': '全部文章'},
-    'attention-adhd': {'en': 'Attention & ADHD', 'zh-CN': '注意力与大脑'},
+    'attention-adhd': {'en': 'Attention & ADHD', 'zh-CN': '注意力与 ADHD'},
     'focus-habits': {'en': 'Focus & Habits', 'zh-CN': '专注与习惯'},
     'sound-space': {'en': 'Sound & Space', 'zh-CN': '声音与空间'},
     'studio-notes': {'en': 'Studio Notes', 'zh-CN': '设计手记'},
@@ -20,7 +20,9 @@ CATEGORIES = {
 SEO = {
     'en': {
         'name': 'The Little Elsewhere Journal', 'nav': 'Journal', 'home': 'Little Elsewhere',
-        'description': 'Exploring the science of attention, the art of slowing down, and gentler ways to find focus in everyday life.',
+        'intro': 'Exploring the science of attention, the art of slowing down, and gentler ways to find focus in everyday life.',
+        'title': 'Journal — ADHD, Focus & the Science of Attention | Little Elsewhere',
+        'description': 'Explore research-informed articles on ADHD, attention, focus habits, ambient sounds, and mindful productivity. Find gentler ways to focus in everyday life.',
         'image_alt': 'A quiet lake in Little Elsewhere', 'page': 'Page {}',
         'attention-adhd': 'Stories about how attention works, what makes it wander, and everyday ways to make room for focus.',
         'focus-habits': 'Considered approaches to starting, studying, and building habits at a pace that works for you.',
@@ -29,7 +31,9 @@ SEO = {
     },
     'zh-CN': {
         'name': '别境手记', 'nav': '手记', 'home': '别境',
-        'description': '探索专注背后的科学、慢下来的艺术，以及在日常生活中找回专注的温柔方式。',
+        'intro': '探索注意力背后的科学，了解我们的大脑，也寻找适合自己的专注方式。',
+        'title': '别境手记｜ADHD、注意力研究与专注力培养',
+        'description': '探索 ADHD、注意力机制、专注力培养、学习习惯与环境心理学。通过有研究依据的内容，寻找适合自己的专注方式。',
         'image_alt': '别境里一片宁静的湖面', 'page': '第 {} 页',
         'attention-adhd': '关于注意力如何运作、思绪为何游走，以及如何在日常生活中为专注留出一点空间。',
         'focus-habits': '聊聊如何开始、如何学习，以及怎样按自己的节奏养成习惯。',
@@ -287,7 +291,10 @@ class JournalPage:
 class Journal:
     def __init__(self, root, preview=False):
         self.preview = preview
-        entries = [read_article(path, root) for path in sorted((root / '.github/journal-content').glob('*.md'))]
+        sources = list((root / '.github/journal-content').glob('*.md'))
+        if preview:
+            sources.extend((root / '.journal-drafts').glob('*.md'))
+        entries = [read_article(path, root) for path in sorted(sources)]
         self._validate(entries)
         self.articles = tuple(sorted((entry for entry in entries if preview or not entry.draft),
                                      key=lambda entry: (entry.published_at, entry.slug), reverse=True))
@@ -355,7 +362,7 @@ class Journal:
             category_crumbs = base_crumbs if category == 'all' else base_crumbs + ((labels[lang], category_url(lang, category)),)
             for number in range(1, total + 1):
                 path = listing_url(lang, category, number)
-                title = copy['name'] if category == 'all' else f'{labels[lang]} — {copy["name"]}'
+                title = copy['title'] if category == 'all' else f'{labels[lang]} — {copy["name"]}'
                 description = copy['description'] if category == 'all' else copy[category]
                 breadcrumbs = category_crumbs
                 if number > 1:

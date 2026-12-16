@@ -6,6 +6,8 @@ Sources: https://github.com/google/fonts/tree/main/ofl/lxgwwenkaitc and https://
 
 Both families use SIL Open Font License 1.1. Full license/copyright notices are retained alongside the fonts. FontTools creates web subsets without changing glyph artwork. Fredoka is instantiated at standard width (100).
 
-After landing or Journal copy changes, run `python tools/build-little-elsewhere.py` then `python tools/build-little-elsewhere-fonts.py` to refresh Chinese character coverage. The font script also includes Journal draft sources. It requires `fonttools` and `brotli`. Downloaded original fonts and optional installed tooling are cached in ignored `.preview/`.
+After landing or published Journal copy changes, run `python tools/build-little-elsewhere.py` and then `python tools/build-little-elsewhere-fonts.py`. The production subsets use text from generated production pages. The script requires `fonttools` and `brotli`. Downloaded source fonts and optional local tooling are cached in `.preview/`.
+
+After building the draft preview, run `python tools/build-little-elsewhere-fonts.py --journal-preview` to cover the Chinese text in the rendered draft pages. The preview server uses these Chinese subsets from `.preview/journal-site/assets/` and serves Fredoka from the shared assets.
 
 The bilingual landing and Journal pages share the fonts through `little-elsewhere/typography.css`.

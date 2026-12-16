@@ -4,6 +4,7 @@ No runtime dependencies. Legal renderer covers the Markdown used by the V3.2 sou
 import argparse
 from pathlib import Path
 from html import escape
+import json
 import re
 import sys
 sys.dont_write_bytecode = True
@@ -21,7 +22,6 @@ ASSET_SIZES.update({'home-cn': (403, 831), 'home-en': (404, 831)})
 ASSET_SIZES.update({'pre-cn': (403, 831), 'pre-en': (403, 831), 'fish-cn': (800, 1651), 'fish-en': (800, 1650)})
 APP_STORE_URL = 'https://apps.apple.com/us/app/little-elsewhere-focus-timer/id6817194286#information'
 APP_STORE_BADGE = '/assets/little-elsewhere/app-store-badge.svg'
-# Keep generated pages connected to the Little Elsewhere web stream.
 GOOGLE_TAG = '''
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-212DEYMSND"></script>
@@ -38,6 +38,27 @@ GOOGLE_TAG = '''
 COPY = {
 'zh-CN': dict(name='别境', explore='探索别境', title='专注一会儿，<br>去湖边钓条鱼。', desc='一款把专注变成钓鱼时光的温柔计时器。', support='设定时间，让风景与声音陪你专注。<br>完成之后，钓起一份属于自己的小惊喜。', status='iOS 内测 · 通过 TestFlight', caption='把喧嚣留在岸上。', caption2='湖水、小舟，和属于你的时间。', how='一段专注，<br>三点小小的快乐。', howdesc='不用急着做更多。<br>从给眼前的事留一点时间开始。', steps=[('设定专注时间','选好时长，写下此刻想做的事。'),('沉浸湖畔时光','让小舟停在水面，让思绪回到眼前。'),('钓起意外惊喜','完成专注，看看这次遇见了谁。')], world='一点风景，<br>一点声音，<br>一点发现。', worlddesc='在瀑布边听水声，在月光下坐一会儿。换一处风景，也给日常换一种心情。', rainbow='雨过天晴，等一道彩虹。', moon='夜深了，还有月亮作伴。', more='不止是计时，<br>也是自己的小天地。', moredesc='让每次专注，都多一点值得期待的事。', features=[('听见喜欢的安静','背景音乐与自然环境音，陪你慢慢进入状态。'),('留下小小的收获','收集遇见的鱼和物品，记住一段湖畔时光。')], final='给自己一小段别处的时间。', faq='如何加入内测？', instructions='在 iPhone 上安装 Apple 的 <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight</a>，再打开本页的内测邀请，在 TestFlight 中接受邀请并安装别境。', help='若暂时无法加入，请查看邀请页的名额和设备要求。可通过 TestFlight 发送 Beta 版反馈，或联系 <a href="mailto:hello@jevaiworks.com">hello@jevaiworks.com</a>。', privacy='隐私政策', terms='用户服务协议', contact='联系', credit='界外造物出品', back='← 返回别境', skip='跳至主要内容'),
 'en': dict(name='Little Elsewhere', explore='Explore', title='A little focus.<br>A little fishing.', desc='A cozy focus timer that turns quiet moments into little discoveries.', support='Set a timer, settle by the water,<br>and see what you catch along the way.', status='iOS beta · via TestFlight', caption='Leave the noise on the shore.', caption2='A lake, a little boat, a moment for yourself.', how='A little time.<br>Three little joys.', howdesc='Make a little room for the thing in front of you. The lake will keep you company.', steps=[('Set a focus timer','Choose a little time for what matters to you.'),('Focus by the water','Let the scenery and sounds help you settle in.'),('Catch little surprises','Finish your session. See who comes along.')], world='A little scenery.<br>A little sound.<br>A little discovery.', worlddesc='Listen to a waterfall. Sit beneath the moon. A change of scenery for an ordinary day.', rainbow='A little rainbow after the rain.', moon='A quiet evening, with the moon for company.', more='More than a timer.<br>A little world of your own.', moredesc='Something to look forward to, each time you focus.', features=[('Find your quiet','Gentle music and natural ambience help you ease into the moment.'),('Keep a little discovery','Collect fish and little finds to remember your time by the water.')], final='Find your little elsewhere.', faq='How do I join the beta?', instructions='On your iPhone, install Apple’s <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight</a>, then open the beta invitation on this page. Accept the invitation and install Little Elsewhere in TestFlight.', help='If you can’t join, check availability and device requirements on the invitation page. Send Beta Feedback through TestFlight or email <a href="mailto:hello@jevaiworks.com">hello@jevaiworks.com</a>.', privacy='Privacy Policy', terms='Terms of Service', contact='Contact', credit='A Jevai Works creation', back='← Back to Little Elsewhere', skip='Skip to content')}
+
+def journal_google_tag(journal_path):
+    consent = dict(analytics_storage='denied', ad_storage='denied', ad_user_data='denied',
+                   ad_personalization='denied')
+    # Group editorial analytics at the locale's Journal index and avoid persistent analytics IDs.
+    config = dict(allow_google_signals=False, allow_ad_personalization_signals=False,
+                  page_location=ORIGIN + journal_path, page_referrer=ORIGIN + '/',
+                  page_title='Little Elsewhere Journal', ignore_referrer=True)
+    return f'''
+<!-- Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('consent', 'default', {json.dumps(consent)});
+  gtag('set', 'ads_data_redaction', true);
+  gtag('js', new Date());
+  gtag('config', 'G-212DEYMSND', {json.dumps(config)});
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-212DEYMSND"></script>
+'''
+
 
 def image(slug,alt,lazy=True,cls=''):
     p=ROOT/ASSET.lstrip('/')/(slug+'.webp')
@@ -100,8 +121,8 @@ def shell(lang,body,kind='',description=None,preview=False):
     theme_color = '#f1f9fc' if not kind else '#f4fbff'
     landing_assets = (f'<link rel="stylesheet" href="{BASE}typography.css">'
                       f'<link rel="stylesheet" href="{BASE}landing-v4.css?v=4">'
-                      f'<link rel="stylesheet" href="{BASE}journal.css?v=4">'
-                      f'<script defer src="{BASE}journal.js"></script>') if not kind else ''
+                      f'<link rel="stylesheet" href="{BASE}journal.css?v=5">'
+                      f'<script defer src="{BASE}journal.js?v=2"></script>') if not kind else ''
     tag = '<meta name="robots" content="noindex, nofollow">' if preview else GOOGLE_TAG
     body_class = ' class="landing-page" data-journal-page="homepage"' if not kind else ' class="legal-page"'
     if kind:
@@ -130,22 +151,25 @@ def journal_shell(journal, page):
     lang_root = route(lang)
     current = 'page' if page.path == f'{lang_root}journal/' else 'location'
     header = site_header(lang, page.lang_urls, home_links(lang, current, f'{lang_root}#contact'))
-    main = render_article(page) if page.article else render_listing(page)
+    if page.article:
+        badge = app_store_badge(lang, 'article_inline') if page.article.product_cta else ''
+        main = render_article(page, badge)
+    else:
+        main = render_listing(page)
     page_type = 'article' if page.article else ('journal' if page.category == 'all' else 'category')
-    category = page.article.category if page.article else page.category
-    slug = f' data-article-slug="{escape(page.article.slug)}"' if page.article else ''
-    tag = '' if page.preview else GOOGLE_TAG
+    tag = '' if page.preview else journal_google_tag(page.journal_url)
     return f'''<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7faf6">
 {journal.head(page, ORIGIN)}
 <link rel="icon" href="{ASSET}icon.webp">
 <link rel="stylesheet" href="{BASE}product.css">
 <link rel="stylesheet" href="{BASE}typography.css">
-<link rel="stylesheet" href="{BASE}journal.css?v=4">
-{tag}<script defer src="{BASE}journal.js"></script>
-</head><body class="journal-page" data-journal-page="{page_type}" data-article-category="{escape(category)}"{slug}>
+<link rel="stylesheet" href="{BASE}journal.css?v=5">
+{tag}<script defer src="{BASE}journal.js?v=2"></script>
+</head><body class="journal-page" data-journal-page="{page_type}">
 {header}
 {main}
 {site_footer(lang, 'journal')}

@@ -1,6 +1,7 @@
 node_modules/
 .sites-runtime/
 .preview/
+.journal-drafts/
 *.log
 .DS_Store
 Thumbs.db

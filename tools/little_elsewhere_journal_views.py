@@ -30,7 +30,7 @@ COPY = {
         'contents': 'In this story',
         'small_thing': 'One small thing to try.',
         'cta_title': 'Start with a little focus.',
-        'cta_copy': 'A cozy focus timer, a quiet world, and something small to look forward to.',
+        'cta_copy': 'Little Elsewhere is a cozy focus timer for iPhone and iPad. Set a timer, settle by the water, and see what you catch when the session ends.',
         'references': 'References & further reading',
         'related': 'Keep reading',
         'back': 'Back to the Journal',
@@ -49,9 +49,9 @@ COPY = {
         'latest': '最新文章',
         'empty': '第一批文章正在准备中。',
         'category_empty': '这个分类的文章正在准备中。',
-        'closing_title': '今天就读到这里？',
-        'closing_copy': '给自己留一点时间。',
-        'discover': '探索别境',
+        'closing_title': '给自己一段专注的时间。',
+        'closing_copy': '设好计时，让湖畔风景陪你一会儿。',
+        'discover': '体验别境',
         'pagination': '文章分页',
         'page': '第 {current} 页，共 {total} 页',
         'previous': '上一页',
@@ -64,14 +64,14 @@ COPY = {
         'contents': '本文目录',
         'small_thing': '一件可以试试的小事。',
         'cta_title': '先从一小段专注开始。',
-        'cta_copy': '一个温柔的专注计时器、一处安静的小天地，还有一点值得期待的事。',
+        'cta_copy': '别境是一款适用于 iPhone 和 iPad 的专注计时器。设好时间，让湖畔风景陪你专注，结束时看看钓到了什么。',
         'references': '参考资料与延伸阅读',
         'related': '继续阅读',
         'back': '返回手记',
         'home_eyebrow': '来自别境手记',
-        'home_title': '一点值得慢慢想的事。',
+        'home_title': '一点关于专注的思考。',
         'home_copy': '关于专注、思绪，以及如何找到自己的节奏。',
-        'explore': '探索别境手记',
+        'explore': '阅读别境手记',
         'preview': '编辑预览',
         'draft': '草稿',
     },
@@ -98,11 +98,6 @@ def cover(article, sizes, *, lazy=True, alt=None):
             f' alt="{escape(alt)}" decoding="async"{loading}>')
 
 
-def article_event(article, event):
-    return (f'data-journal-event="{event}" data-article-slug="{escape(article.slug)}"'
-            f' data-article-category="{escape(article.category)}"')
-
-
 def read_time(lang, article):
     return COPY[lang]['reading_time'].format(minutes=article.reading_time)
 
@@ -118,7 +113,7 @@ def story_grid(lang, articles, *, excerpt=True, event='journal_article_clicked')
   <article>
     <div class="je-card-visual">{cover(article, CARD_SIZES)}</div>
     <p class="je-kicker">{escape(category_label(lang, article.category))}{draft_mark(lang, article)}</p>
-    <h3><a href="{escape(article.path)}" {article_event(article, event)}>{escape(article.title)}</a></h3>
+    <h3><a href="{escape(article.path)}" data-journal-event="{event}">{escape(article.title)}</a></h3>
     {summary}
     <p class="je-reading-time">{read_time(lang, article)}</p>
   </article>
@@ -132,7 +127,7 @@ def homepage_section(lang, articles, journal_url):
     cards = story_grid(lang, articles, excerpt=False) if articles else ''
     empty = f'<p class="je-home-empty">{t["empty"]}</p>' if not articles else ''
     return f'''<section class="je-home" aria-labelledby="je-home-title">
-  <div class="je-wrap">
+  <div class="je-wrap content">
     <div class="je-home-intro">
       <div><p class="je-kicker">{t['home_eyebrow']}</p><h2 id="je-home-title">{t['home_title']}</h2></div>
       <p class="je-home-description">{t['home_copy']}</p>
@@ -152,8 +147,8 @@ def preview_banner(page):
 def category_nav(page):
     def item(slug, label, path):
         active = ' aria-current="page"' if slug == (page.category or 'all') else ''
-        return (f'<li><a href="{escape(path)}"{active} data-journal-event="journal_category_selected"'
-                f' data-article-category="{escape(slug)}">{escape(label)}</a></li>')
+        return (f'<li><a href="{escape(path)}"{active} data-journal-event="journal_category_selected">'
+                f'{escape(label)}</a></li>')
 
     items = ''.join(item(slug, label, path) for slug, label, path in page.category_links)
     return f'<nav class="je-categories" aria-label="{COPY[page.lang]["category_nav"]}"><ul>{items}</ul></nav>'
@@ -171,7 +166,7 @@ def featured_story(page):
     <h2 id="je-feature-title">{escape(article.title)}</h2>
     <p class="je-feature-excerpt">{escape(article.excerpt)}</p>
     <p class="je-reading-time">{read_time(page.lang, article)}</p>
-    <a class="je-text-link" href="{escape(article.path)}" {article_event(article, 'journal_article_clicked')} aria-labelledby="je-feature-read je-feature-title"><span id="je-feature-read">{t['read']}</span> {ARROW}</a>
+    <a class="je-text-link" href="{escape(article.path)}" data-journal-event="journal_article_clicked" aria-labelledby="je-feature-read je-feature-title"><span id="je-feature-read">{t['read']}</span> {ARROW}</a>
   </div>
 </section>'''
 
@@ -189,7 +184,7 @@ def pagination(page):
             f'{previous}<span>{status}</span>{following}</nav>')
 
 
-def product_cta(page, *, closing=False):
+def product_cta(page, *, app_store='', closing=False):
     t = COPY[page.lang]
     title, copy = (t['closing_title'], t['closing_copy']) if closing else (t['cta_title'], t['cta_copy'])
     placement = 'journal_closing' if closing else 'article_inline'
@@ -197,7 +192,9 @@ def product_cta(page, *, closing=False):
   <div class="je-product-copy">
     <h2 id="je-product-title">{title}</h2>
     <p>{copy}</p>
-    <a class="je-text-link" href="{escape(page.product_url)}" data-journal-event="journal_product_cta_clicked" data-cta-placement="{placement}">{t['discover']} {ARROW}</a>
+    <div class="je-product-actions">
+      {app_store}<a class="je-text-link" href="{escape(page.product_url)}" data-journal-event="journal_product_cta_clicked" data-cta-placement="{placement}">{t['discover']} {ARROW}</a>
+    </div>
   </div>
   <img src="/assets/little-elsewhere/redesign/lake-800.webp" width="800" height="290" alt="" loading="lazy" decoding="async">
 </section>'''
@@ -207,7 +204,7 @@ def render_listing(page):
     t, editorial = COPY[page.lang], SEO[page.lang]
     filtered = page.category and page.category != 'all'
     headline = category_label(page.lang, page.category) if filtered else t['headline']
-    intro = editorial[page.category] if filtered else editorial['description']
+    intro = editorial[page.category] if filtered else editorial['intro']
     if page.articles:
         stories = f'''<section class="je-latest" aria-labelledby="je-latest-title">
   <h2 id="je-latest-title">{t['latest']}</h2>
@@ -267,7 +264,7 @@ def byline(page):
 def table_of_contents(page):
     article = page.article
     headings = article.headings
-    if sum(level == 2 for level, _, _ in headings) < 3 or (article.reading_time < 4 and len(headings) < 5):
+    if sum(level == 2 for level, _, _ in headings) < 3:
         return '', ''
     t = COPY[page.lang]
     links = ''.join(f'<li class="je-toc-level-{level}"><a href="#{escape(anchor)}">{escape(label)}</a></li>'
@@ -303,20 +300,20 @@ def related_stories(page):
 </section>'''
 
 
-def render_article(page):
+def render_article(page, app_store=''):
     article = page.article
     category_url = next(path for slug, _, path in page.category_links if slug == article.category)
     sidebar, mobile_toc = table_of_contents(page)
     small_thing, references = editorial_notes(page)
     caption = f'<figcaption>{escape(article.cover_image_caption)}</figcaption>' if article.cover_image_caption else ''
-    cta = product_cta(page) if article.product_cta else ''
+    cta = product_cta(page, app_store=app_store) if article.product_cta else ''
     return f'''<main class="je-main" id="main">
   {preview_banner(page)}
   <div class="je-wrap">
     {breadcrumbs(page)}
     <article class="je-article">
       <header class="je-article-header">
-        <p class="je-kicker"><a href="{escape(category_url)}" data-journal-event="journal_category_selected" data-article-category="{escape(article.category)}">{escape(category_label(page.lang, article.category))}</a></p>
+        <p class="je-kicker"><a href="{escape(category_url)}" data-journal-event="journal_category_selected">{escape(category_label(page.lang, article.category))}</a></p>
         <h1>{escape(article.title)}</h1>
         <p class="je-standfirst">{escape(article.subtitle)}</p>
         {byline(page)}

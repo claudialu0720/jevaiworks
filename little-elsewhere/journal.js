@@ -13,23 +13,22 @@
 
   function record(event, details = {}, scrollPercentage) {
     const properties = {
+      send_to: 'G-212DEYMSND',
       language: document.documentElement.lang,
       source_page: page.journalPage,
     };
-    const slug = details.articleSlug || page.articleSlug;
-    const category = details.articleCategory || page.articleCategory;
-    if (slug) properties.article_slug = slug;
-    if (category) properties.article_category = category;
     if (details.ctaPlacement) properties.cta_placement = details.ctaPlacement;
     if (scrollPercentage) properties.scroll_percentage = scrollPercentage;
     window.gtag('event', event, properties);
   }
 
-  if (page.journalPage === 'journal') record('journal_viewed');
+  if (page.journalPage === 'journal' && /\/journal\/(?:index\.html)?$/.test(location.pathname)) {
+    record('journal_viewed');
+  }
   if (page.journalPage === 'article') record('journal_article_viewed');
 
   function trackLink({ target }) {
-    const link = target.closest('a[data-journal-event]');
+    const link = target instanceof Element && target.closest('a[data-journal-event]');
     if (link && clickEvents.has(link.dataset.journalEvent)) {
       record(link.dataset.journalEvent, link.dataset);
     }
