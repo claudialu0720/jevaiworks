@@ -13,16 +13,16 @@ The Journal explores attention, the art of slowing down, and gentler ways to fin
 
 The categories are `attention-adhd`, `focus-habits`, `sound-space`, and `studio-notes`. All stories uses the Journal index. Listings paginate after nine grid entries and use normal HTML links. Each published article has its own URL. Its language switch goes to the published translation when available and to the other Journal index otherwise.
 
-The six original English manuscripts are still drafts. Four Chinese translations were added for Phase 2 review and are also drafts.
+Five original English manuscripts remain drafts. The first English and Chinese versions of `why-we-turned-focus-into-fishing` are published.
 
-| Article slug | Original English draft | Local Chinese draft |
+| Article slug | English source | Chinese source |
 | --- | --- | --- |
 | `why-cant-i-focus` | [Source](.github/journal-content/why-cant-i-focus.md) | [Translation](.journal-drafts/why-cant-i-focus.zh-CN.md) |
 | `adhd-task-paralysis` | [Source](.github/journal-content/adhd-task-paralysis.md) | — |
 | `how-to-gamify-studying` | [Source](.github/journal-content/how-to-gamify-studying.md) | [Translation](.journal-drafts/how-to-gamify-studying.zh-CN.md) |
 | `white-noise-vs-brown-noise` | [Source](.github/journal-content/white-noise-vs-brown-noise.md) | [Translation](.journal-drafts/white-noise-vs-brown-noise.zh-CN.md) |
 | `adhd-friendly-study-space` | [Source](.github/journal-content/adhd-friendly-study-space.md) | — |
-| `why-we-turned-focus-into-fishing` | [Source](.github/journal-content/why-we-turned-focus-into-fishing.md) | [Translation](.journal-drafts/why-we-turned-focus-into-fishing.zh-CN.md) |
+| `why-we-turned-focus-into-fishing` | [Published source](.github/journal-content/why-we-turned-focus-into-fishing.md) | [Published translation](.github/journal-content/why-we-turned-focus-into-fishing.zh-CN.md) |
 
 ## Source and build
 
@@ -66,7 +66,7 @@ Open the [English Journal preview](http://127.0.0.1:4197/little-elsewhere/en/jou
 
 For a Chinese typography review after changing a draft, refresh the local preview font subsets with `python tools/build-little-elsewhere-fonts.py --journal-preview` after generating the overlay. The font tool requires FontTools and Brotli.
 
-The six original drafts are tracked in a public GitHub repository. The site build keeps them off the public Journal and sitemap, while GitHub still exposes the committed Markdown. Keep unpublished edits and translations in private storage until editorial approval. The four Phase 2 translations are available only in this workspace and any private copy you make of `.journal-drafts/`.
+The remaining original drafts are tracked in a public GitHub repository. The site build keeps them off the public Journal and sitemap, while GitHub still exposes the committed Markdown. Keep unpublished edits and translations in private storage until editorial approval. Local drafts are available only in this workspace and any private copy you make of `.journal-drafts/`.
 
 ## Publish or unpublish
 
