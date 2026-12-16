@@ -1,4 +1,4 @@
-"""Rebuild self-hosted marketing webfonts after copy changes.
+"""Rebuild self-hosted Little Elsewhere webfonts after copy changes.
 Requires fonttools and brotli; source TTFs/OFLs are downloaded from Google Fonts.
 Run the landing generator first. Cached sources stay in ignored .preview/.
 """
@@ -13,7 +13,16 @@ from fontTools import subset
 from fontTools.varLib.instancer import instantiateVariableFont
 CACHE=ROOT/'.preview/font-sources'; CACHE.mkdir(parents=True,exist_ok=True)
 OUT=ROOT/'assets/little-elsewhere/fonts'; OUT.mkdir(parents=True,exist_ok=True)
-text=''.join((ROOT/p).read_text(encoding='utf-8') for p in ['little-elsewhere/index.html','little-elsewhere/en/index.html'])
+site = ROOT / 'little-elsewhere'
+copy_paths = [
+    site / 'index.html',
+    site / 'en/index.html',
+    *(site / 'journal').rglob('index.html'),
+    *(site / 'en/journal').rglob('index.html'),
+    *(ROOT / '.github/journal-content').glob('*.md'),
+    ROOT / 'tools/little_elsewhere_journal_views.py',
+]
+text = ''.join(path.read_text(encoding='utf-8') for path in copy_paths)
 chars=set(map(ord,text)) | set(range(32,127))
 def source(family,name):
  p=CACHE/(family+'-'+name)

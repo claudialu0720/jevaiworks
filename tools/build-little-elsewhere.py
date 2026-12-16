@@ -1,6 +1,7 @@
 """Generate Little Elsewhere's static pages. Run from any directory.
 No runtime dependencies. Legal renderer covers the Markdown used by the V3.2 sources.
 """
+import argparse
 from pathlib import Path
 from html import escape
 import re
@@ -46,46 +47,153 @@ def image(slug,alt,lazy=True,cls=''):
     responsive=f' srcset="{ASSET}{slug}{small}.webp {small_width}w, {ASSET}{slug}.webp {w}w" sizes="100vw"' if (p.parent/(slug+small+'.webp')).exists() else ''
     return f'<img class="{cls}" src="{ASSET}{slug}.webp"{responsive} width="{w}" height="{h}" alt="{escape(alt)}" '+('loading="lazy" decoding="async"' if lazy else 'fetchpriority="high"')+'>'
 
-def app_store_badge(lang):
+def app_store_badge(lang, placement=''):
     alt = '在 App Store 下载别境' if lang == 'zh-CN' else 'Download Little Elsewhere on the App Store'
-    return (f'<a class="app-store-badge" href="{APP_STORE_URL}">'
+    analytics = (f' data-journal-event="journal_app_store_clicked" data-cta-placement="{placement}"'
+                 if placement else '')
+    return (f'<a class="app-store-badge" href="{APP_STORE_URL}"{analytics}>'
             f'<img src="{APP_STORE_BADGE}" width="126" height="42" alt="{alt}"></a>')
 
 
 def route(lang,kind=''): return BASE+('en/' if lang=='en' else '')+kind+('/' if kind=='support' else '')
 
-def shell(lang,body,kind='',description=None):
+
+def journal_link(lang, current=''):
+    label = '手记' if lang == 'zh-CN' else 'Journal'
+    active = f' aria-current="{current}"' if current else ''
+    return f'<a class="journal-nav-link" href="{route(lang)}journal/"{active}>{label}</a>'
+
+
+def site_header(lang, language_urls, links, cta=''):
+    c = COPY[lang]
+    langs = ''.join(
+        f'<a href="{escape(language_urls[locale])}" lang="{locale}" hreflang="{locale}"'
+        + (' aria-current="page"' if locale == lang else '') + f'>{label}</a>'
+        + ('<span aria-hidden="true">/</span>' if locale == 'zh-CN' else '')
+        for locale, label in [('zh-CN', '中'), ('en', 'EN')]
+    )
+    return f'''<a class="skip" href="#main">{c['skip']}</a><header class="header wrap"><a class="brand" href="{route(lang)}"><img src="{ASSET}icon.webp" width="42" height="42" alt=""><span>{c['name']}</span></a><nav aria-label="{'主导航' if lang=='zh-CN' else 'Main navigation'}">{links}<div class="languages" role="group" aria-label="{'语言' if lang=='zh-CN' else 'Language'}">{langs}</div>{cta}</nav></header>'''
+
+
+def site_footer(lang, kind=''):
+    c=COPY[lang] | {'support': SUPPORT[lang]['title']}
+    terms = 'Terms of Use' if kind == 'terms' and lang == 'en' else c['terms']
+    footer_contact = f'{route(lang, "support")}#contact' if kind and kind != 'support' else '#contact'
+    support_label = c['support'] if kind else ('支持' if lang == 'zh-CN' else 'Support')
+    copyright_name = 'Jevai Works' if lang == 'en' and kind in ('', 'journal') else '界外造物创意科技（青岛）有限公司'
+    return f'''<footer class="footer wrap"><div class="footer-top"><a href="{route(lang)}">Little Elsewhere</a><nav aria-label="{'页脚导航' if lang=='zh-CN' else 'Footer navigation'}">{journal_link(lang)}<a href="{route(lang,'privacy')}">{c['privacy']}</a><a href="{route(lang,'terms')}">{terms}</a><a href="{route(lang,'support')}"{' aria-current="page"' if kind=='support' else ''}>{support_label}</a><a href="{footer_contact}">{c['contact']}</a></nav></div><div class="footer-bottom"><a class="footer-credit" href="/">{c['credit']}</a><p>© 2026 {copyright_name}</p></div></footer>'''
+
+
+def home_links(lang, journal_current='', contact='#contact'):
+    home = '首页' if lang == 'zh-CN' else 'Home'
+    active = '' if journal_current else ' aria-current="page"'
+    return (f'<a href="{route(lang)}"{active}>{home}</a>{journal_link(lang, journal_current)}'
+            f'<a href="{contact}">{COPY[lang]["contact"]}</a>')
+
+
+def shell(lang,body,kind='',description=None,preview=False):
     c=COPY[lang] | {'support': SUPPORT[lang]['title']}
     if kind == 'terms' and lang == 'en':
         c['terms'] = 'Terms of Use'
     title=('Little Elsewhere — '+TEXT[lang]['title']) if not kind else c[kind]+' — Little Elsewhere'
     description=description or c['desc']; url=route(lang,kind)
-    langs=''.join(f'<a href="{route(l,kind)}" lang="{l}" hreflang="{l}"'+(' aria-current="page"' if l==lang else '')+f'>{label}</a>'+('<span aria-hidden="true">/</span>' if l=='zh-CN' else '') for l,label in [('zh-CN','中'),('en','EN')])
     theme_color = '#f1f9fc' if not kind else '#f4fbff'
-    landing_css = f'<link rel="stylesheet" href="{BASE}landing-v4.css?v=3">' if not kind else ''
-    body_class = ' class="landing-page"' if not kind else ' class="legal-page"'
+    landing_assets = (f'<link rel="stylesheet" href="{BASE}typography.css">'
+                      f'<link rel="stylesheet" href="{BASE}landing-v4.css?v=4">'
+                      f'<link rel="stylesheet" href="{BASE}journal.css?v=4">'
+                      f'<script defer src="{BASE}journal.js"></script>') if not kind else ''
+    tag = '<meta name="robots" content="noindex, nofollow">' if preview else GOOGLE_TAG
+    body_class = ' class="landing-page" data-journal-page="homepage"' if not kind else ' class="legal-page"'
     if kind:
-        nav_links = f'<a class="explore" href="{route(lang)}#explore">{c["explore"]}</a>'
+        nav_links = f'<a class="explore" href="{route(lang)}#explore">{c["explore"]}</a>{journal_link(lang)}'
         nav_cta = app_store_badge(lang)
-        footer_contact = '#contact' if kind == 'support' else f'{route(lang, "support")}#contact'
-        support_label = c['support']
     else:
-        privacy_label = '隐私政策' if lang == 'zh-CN' else 'Privacy'
-        nav_links = f'<a href="{route(lang,"privacy")}/">{privacy_label}</a><a href="#contact">{c["contact"]}</a>'
+        nav_links = home_links(lang)
         nav_cta = ''
-        footer_contact = '#contact'
-        support_label = '支持' if lang == 'zh-CN' else 'Support'
-    copyright_name = 'Jevai Works' if lang == 'en' and not kind else '界外造物创意科技（青岛）有限公司'
     return f'''<!doctype html>
-<html lang="{lang}"><head><meta charset="utf-8">{GOOGLE_TAG}<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="{theme_color}"><title>{escape(title)}</title><meta name="description" content="{escape(description)}"><link rel="canonical" href="{ORIGIN+url}"><link rel="alternate" hreflang="zh-CN" href="{ORIGIN+route('zh-CN',kind)}"><link rel="alternate" hreflang="en" href="{ORIGIN+route('en',kind)}"><link rel="alternate" hreflang="x-default" href="{ORIGIN+route('zh-CN',kind)}"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(description)}"><meta property="og:type" content="website"><meta property="og:url" content="{ORIGIN+url}"><meta property="og:locale" content="{'zh_CN' if lang=='zh-CN' else 'en_US'}"><meta property="og:image" content="{ORIGIN+ASSET}lake.webp"><meta property="og:image:alt" content="{'别境湖畔风景' if lang=='zh-CN' else 'A peaceful lake in Little Elsewhere'}"><link rel="icon" href="{ASSET}icon.webp"><link rel="stylesheet" href="{BASE}product.css"><script defer src="{BASE}product.js"></script>{landing_css}</head><body{body_class}>
-<a class="skip" href="#main">{c['skip']}</a><header class="header wrap"><a class="brand" href="{route(lang)}"><img src="{ASSET}icon.webp" width="42" height="42" alt=""><span>{c['name']}</span></a><nav aria-label="{'主导航' if lang=='zh-CN' else 'Main navigation'}">{nav_links}<div class="languages" role="group" aria-label="{'语言' if lang=='zh-CN' else 'Language'}">{langs}</div>{nav_cta}</nav></header>
+<html lang="{lang}"><head><meta charset="utf-8">{tag}<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="{theme_color}"><title>{escape(title)}</title><meta name="description" content="{escape(description)}"><link rel="canonical" href="{ORIGIN+url}"><link rel="alternate" hreflang="zh-CN" href="{ORIGIN+route('zh-CN',kind)}"><link rel="alternate" hreflang="en" href="{ORIGIN+route('en',kind)}"><link rel="alternate" hreflang="x-default" href="{ORIGIN+route('zh-CN',kind)}"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(description)}"><meta property="og:type" content="website"><meta property="og:url" content="{ORIGIN+url}"><meta property="og:locale" content="{'zh_CN' if lang=='zh-CN' else 'en_US'}"><meta property="og:image" content="{ORIGIN+ASSET}lake.webp"><meta property="og:image:alt" content="{'别境湖畔风景' if lang=='zh-CN' else 'A peaceful lake in Little Elsewhere'}"><link rel="icon" href="{ASSET}icon.webp"><link rel="stylesheet" href="{BASE}product.css"><script defer src="{BASE}product.js"></script>{landing_assets}</head><body{body_class}>
+{site_header(lang, {locale: route(locale,kind) for locale in COPY}, nav_links, nav_cta)}
 {body}
-<footer class="footer wrap"><div class="footer-top"><a href="{route(lang)}">Little Elsewhere</a><nav aria-label="{'页脚导航' if lang=='zh-CN' else 'Footer navigation'}"><a href="{route(lang,'privacy')}">{c['privacy']}</a><a href="{route(lang,'terms')}">{c['terms']}</a><a href="{route(lang,'support')}"{' aria-current="page"' if kind=='support' else ''}>{support_label}</a><a href="{footer_contact}">{c['contact']}</a></nav></div><div class="footer-bottom"><a class="footer-credit" href="/">{c['credit']}</a><p>© 2026 {copyright_name}</p></div></footer></body></html>'''
+{site_footer(lang,kind)}</body></html>'''
 
-def landing(lang):
-    body = '\n'.join(line.rstrip() for line in landing_content(lang, image, app_store_badge(lang)).splitlines())
+def landing(lang, editorial, preview=False):
+    badge = lambda placement: app_store_badge(lang, placement)
+    body = '\n'.join(line.rstrip() for line in landing_content(lang, image, badge, editorial).splitlines())
     description = re.sub('<[^>]+>', ' ', TEXT[lang]['description'])
-    return shell(lang, body, description=description)
+    return shell(lang, body, description=description, preview=preview)
+
+
+def journal_shell(journal, page):
+    from little_elsewhere_journal_views import render_article, render_listing
+
+    lang = page.lang
+    lang_root = route(lang)
+    current = 'page' if page.path == f'{lang_root}journal/' else 'location'
+    header = site_header(lang, page.lang_urls, home_links(lang, current, f'{lang_root}#contact'))
+    main = render_article(page) if page.article else render_listing(page)
+    page_type = 'article' if page.article else ('journal' if page.category == 'all' else 'category')
+    category = page.article.category if page.article else page.category
+    slug = f' data-article-slug="{escape(page.article.slug)}"' if page.article else ''
+    tag = '' if page.preview else GOOGLE_TAG
+    return f'''<!doctype html>
+<html lang="{lang}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7faf6">
+{journal.head(page, ORIGIN)}
+<link rel="icon" href="{ASSET}icon.webp">
+<link rel="stylesheet" href="{BASE}product.css">
+<link rel="stylesheet" href="{BASE}typography.css">
+<link rel="stylesheet" href="{BASE}journal.css?v=4">
+{tag}<script defer src="{BASE}journal.js"></script>
+</head><body class="journal-page" data-journal-page="{page_type}" data-article-category="{escape(category)}"{slug}>
+{header}
+{main}
+{site_footer(lang, 'journal')}
+</body></html>
+'''
+
+
+def write_journal(journal, output):
+    from little_elsewhere_journal_views import homepage_section
+
+    # Render before changing any files, so a broken source leaves the previous site intact.
+    pages = {
+        output / page.path.strip('/') / 'index.html': journal_shell(journal, page)
+        for page in journal.routes()
+    }
+    for lang in COPY:
+        lang_root = route(lang)
+        journal_url = f'{lang_root}journal/'
+        editorial = homepage_section(lang, journal.featured(lang), journal_url)
+        pages[output / lang_root.strip('/') / 'index.html'] = landing(lang, editorial, journal.preview)
+    for path, document in pages.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(document, encoding='utf-8')
+    for lang in COPY:
+        folder = output / route(lang).strip('/') / 'journal'
+        for stale in folder.rglob('index.html'):
+            if stale not in pages and '<body class="journal-page"' in stale.read_text(encoding='utf-8'):
+                stale.unlink()
+
+
+def update_sitemap(journal, path):
+    source = path.read_text(encoding='utf-8')
+    start, end = '  <!-- Little Elsewhere Journal -->', '  <!-- /Little Elsewhere Journal -->'
+    entries = [start]
+    for page in journal.sitemap():
+        lastmod = ''
+        if page.article:
+            date = page.article.updated_at or page.article.published_at
+            lastmod = f'<lastmod>{date}</lastmod>'
+        entries.append(f'  <url><loc>{ORIGIN}{page.path}</loc>{lastmod}</url>')
+    block = '\n'.join([*entries, end])
+    if start in source:
+        before, old = source.split(start, 1)
+        _, after = old.split(end, 1)
+        sitemap = before + block + after
+    else:
+        sitemap = source.replace('</urlset>', f'{block}\n</urlset>')
+    path.write_text(sitemap, encoding='utf-8')
 
 
 def inline(s):
@@ -134,8 +242,23 @@ LEGAL_SOURCES = {
 
 
 def generate():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--journal-preview', action='store_true',
+                        help='Generate draft review pages only under .preview/journal-site')
+    args = parser.parse_args()
+    from little_elsewhere_journal import Journal
+
+    try:
+        journal = Journal(ROOT, preview=args.journal_preview)
+    except ValueError as error:
+        parser.exit(1, f'Journal content error: {error}\n')
+    if args.journal_preview:
+        write_journal(journal, ROOT / '.preview' / 'journal-site')
+        return
+
+    write_journal(journal, ROOT)
+    update_sitemap(journal, ROOT / 'sitemap.xml')
     for lang in COPY:
-        folder=ROOT/route(lang).strip('/'); folder.mkdir(parents=True,exist_ok=True); (folder/'index.html').write_text(landing(lang),encoding='utf-8')
         support_folder=ROOT/route(lang,'support').strip('/')
         support_folder.mkdir(parents=True,exist_ok=True)
         support_body=support_content(lang, route(lang), COPY[lang]['back'])

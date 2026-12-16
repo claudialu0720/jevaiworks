@@ -1,18 +1,8 @@
-/* Self-hosted, licensed fonts. Rebuild subsets with tools/build-little-elsewhere-fonts.py. */
-@font-face {font-family:"LXGW WenKai TC";font-style:normal;font-weight:400;font-display:swap;src:url('/assets/little-elsewhere/fonts/lxgw-wenkai-tc-regular.woff2?v=2') format('woff2')}
-@font-face {font-family:"LXGW WenKai TC";font-style:normal;font-weight:700;font-display:swap;src:url('/assets/little-elsewhere/fonts/lxgw-wenkai-tc-bold.woff2?v=2') format('woff2')}
-@font-face {font-family:"Fredoka";font-style:normal;font-weight:400;font-display:swap;src:url('/assets/little-elsewhere/fonts/fredoka-regular.woff2') format('woff2')}
-@font-face {font-family:"Fredoka";font-style:normal;font-weight:500;font-display:swap;src:url('/assets/little-elsewhere/fonts/fredoka-medium.woff2') format('woff2')}
 /* V4: compact editorial compositions; scoped away from legal pages. */
 .landing-page {
   --paper:#fff; --ink:#264e5a; --muted:#446e7a; --accent:#ddf3fa; --line:#dfedf2;
   color:var(--ink); background:var(--paper);
-  font-family:"LXGW WenKai TC","PingFang SC","Microsoft YaHei",serif;
-  font-weight:400;--heading-weight:700;
-  -webkit-font-smoothing:antialiased;
 }
-.landing-page:lang(en) {font-family:"Fredoka","LXGW WenKai TC",sans-serif;--heading-weight:500}
-.landing-page h1,.landing-page h2,.landing-page h3 {font-weight:var(--heading-weight)}
 .landing-page h1 {font-size:clamp(38px,3.6vw,52px);line-height:1.5;letter-spacing:.035em;text-wrap:balance}
 .landing-page:lang(en) h1 {font-size:clamp(42px,4.4vw,63px);line-height:1.15;letter-spacing:-.035em}
 .landing-page h2 {font-size:clamp(28px,2.5vw,36px);line-height:1.5;letter-spacing:.025em;text-wrap:balance}
@@ -21,7 +11,7 @@
 .landing-page p {font-size:16px;line-height:1.85}
 .landing-page .wrap,.landing-page .content {width:min(1240px,calc(100% - 96px));margin-inline:auto}
 .landing-page .header {min-height:88px;position:absolute;inset:0 0 auto;z-index:5}
-.landing-page .brand {font-size:17px;font-weight:var(--heading-weight);letter-spacing:.025em}
+.landing-page .brand {font-size:17px;letter-spacing:.025em}
 .landing-page .brand img {width:36px;height:36px;border-radius:10px}
 .landing-page .header nav {gap:28px}
 .landing-page .app-store-badge img {width:auto;height:50px}
@@ -171,10 +161,6 @@
 @media(min-width:701px) {
  .landing-page .arrival-copy h1 {max-width:510px}
 }
-
-.landing-page .languages [aria-current] {font-weight:var(--heading-weight)}
-.landing-page .languages a[lang="en"] {font-family:"Fredoka",sans-serif}
-.landing-page .languages a[lang="zh-CN"] {font-family:"LXGW WenKai TC",serif}
 
 /* Progressive entrance effects; only JS-enhanced elements start hidden. */
 .landing-page .page-reveal {

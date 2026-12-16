@@ -1,0 +1,54 @@
+/* Shared self-hosted type for the product landing and Journal pages. */
+@font-face {
+  font-family: "LXGW WenKai TC";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/little-elsewhere/fonts/lxgw-wenkai-tc-regular.woff2?v=3") format("woff2");
+}
+
+@font-face {
+  font-family: "LXGW WenKai TC";
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/little-elsewhere/fonts/lxgw-wenkai-tc-bold.woff2?v=3") format("woff2");
+}
+
+@font-face {
+  font-family: "Fredoka";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/little-elsewhere/fonts/fredoka-regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Fredoka";
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/little-elsewhere/fonts/fredoka-medium.woff2") format("woff2");
+}
+
+:is(.landing-page, .journal-page) {
+  --font-zh: "LXGW WenKai TC", "PingFang SC", "Microsoft YaHei", serif;
+  --font-en: "Fredoka", "LXGW WenKai TC", sans-serif;
+  --heading-weight: 700;
+  font-family: var(--font-zh);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+:is(.landing-page, .journal-page):lang(en) {
+  --heading-weight: 500;
+  font-family: var(--font-en);
+}
+
+:is(.landing-page, .journal-page) :is(h1, h2, h3, .brand, .languages [aria-current]) {
+  font-weight: var(--heading-weight);
+}
+
+:is(.landing-page, .journal-page) .languages a[lang="en"] {
+  font-family: var(--font-en);
+}
+
+:is(.landing-page, .journal-page) .languages a[lang="zh-CN"] {
+  font-family: var(--font-zh);
+}

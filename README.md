@@ -28,6 +28,7 @@ node tools/preview.mjs
 
 - `index.html`：首页（关于、领域、产品、联系）。
 - `little-elsewhere/index.html` 和 `little-elsewhere/en/index.html`：中英文别境产品介绍及 App Store 下载入口。
+- `/little-elsewhere/journal/` 和 `/little-elsewhere/en/journal/`：别境手记及文章分类。文章维护和草稿预览见 [JOURNAL_README.md](JOURNAL_README.md)。
 - `/little-elsewhere/support/` 和 `/little-elsewhere/en/support/`：中英文别境帮助页。旧地址 `/support/` 自动跳转到中文帮助页。
 - `little-elsewhere/product.css`：产品页独立配色与响应式图文布局，不影响官网其他页面。
 - `little-elsewhere/product.js`：点击截图打开原生图片预览弹窗，支持关闭按钮、Esc、点击遮罩关闭和焦点返回；关闭 JavaScript 时图片链接仍可访问。
