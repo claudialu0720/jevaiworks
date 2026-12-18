@@ -64,6 +64,12 @@ node tools/preview.mjs
 
 部署参考：[GitHub 官方自定义域名说明](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)。
 
+### IndexNow
+
+`main` 更新后，[IndexNow 工作流](.github/workflows/indexnow.yml) 会等待 GitHub Pages 发布成功，再验证站点根目录的 TXT 密钥文件。首次运行提交线上 sitemap 中可索引的中英文页面。日常发布会提交新增和内容变更的页面，也会通知 IndexNow 检查已提交后被删除、重定向或取消索引的页面。新公开页面应加入 sitemap，Journal 构建会自动维护文章条目。
+
+工作流在 `codex/indexnow-state` 分支记录已接受的 URL 和页面内容哈希。每次运行的 Actions 日志会显示提交的 URL 和 HTTP 状态。失败批次由每日任务重试，也可在 GitHub 的 Actions → IndexNow 手动运行。索引通知独立于 Pages 发布。
+
 ## Apple Developer 组织注册
 
 Apple 要求公开可访问且正常工作的组织官网、关联组织的域名和域名工作邮箱；组织还需满足法人资格、D-U-N-S、授权等要求。网站完成不等于组织注册已经获批。

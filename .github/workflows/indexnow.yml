@@ -1,0 +1,54 @@
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * *'
+
+concurrency:
+  group: indexnow-production
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  deployments: read
+
+jobs:
+  notify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Wait for the production Pages deployment
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          for attempt in {1..40}; do
+            deployment=$(gh api "repos/$GITHUB_REPOSITORY/deployments?sha=$GITHUB_SHA&environment=github-pages&per_page=1" --jq '.[0].id // empty')
+            if [[ -n "$deployment" ]]; then
+              status=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$deployment/statuses?per_page=1" --jq '.[0].state // empty')
+              case "$status" in
+                success) exit 0 ;;
+                failure|error|inactive)
+                  echo "Pages deployment $deployment has status $status."
+                  exit 1 ;;
+              esac
+            fi
+            sleep 10
+          done
+          echo "Timed out waiting for the Pages deployment for $GITHUB_SHA."
+          exit 1
+
+      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+
+      - name: Notify IndexNow of production URL changes
+        env:
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: python3 -u .github/scripts/indexnow.py
