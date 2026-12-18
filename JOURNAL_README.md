@@ -13,15 +13,10 @@ The Journal explores attention, the art of slowing down, and gentler ways to fin
 
 The categories are `attention-adhd`, `focus-habits`, `sound-space`, and `studio-notes`. All stories uses the Journal index. Listings paginate after nine grid entries and use normal HTML links. Each published article has its own URL. Its language switch goes to the published translation when available and to the other Journal index otherwise.
 
-The Journal has six published English articles and four published Chinese translations.
+The published Journal contains “Why We Turned Focus Into Fishing” in English and Chinese.
 
 | Article slug | English source | Chinese source |
 | --- | --- | --- |
-| `why-cant-i-focus` | [Source](.github/journal-content/why-cant-i-focus.md) | [Translation](.github/journal-content/why-cant-i-focus.zh-CN.md) |
-| `adhd-task-paralysis` | [Source](.github/journal-content/adhd-task-paralysis.md) | — |
-| `how-to-gamify-studying` | [Source](.github/journal-content/how-to-gamify-studying.md) | [Translation](.github/journal-content/how-to-gamify-studying.zh-CN.md) |
-| `white-noise-vs-brown-noise` | [Source](.github/journal-content/white-noise-vs-brown-noise.md) | [Translation](.github/journal-content/white-noise-vs-brown-noise.zh-CN.md) |
-| `adhd-friendly-study-space` | [Source](.github/journal-content/adhd-friendly-study-space.md) | — |
 | `why-we-turned-focus-into-fishing` | [Published source](.github/journal-content/why-we-turned-focus-into-fishing.md) | [Published translation](.github/journal-content/why-we-turned-focus-into-fishing.zh-CN.md) |
 
 ## Source and build

@@ -21,7 +21,7 @@
   "featuredOrder": 1,
   "publishedAt": "2026-12-16",
   "draft": false,
-  "relatedArticles": ["how-to-gamify-studying", "white-noise-vs-brown-noise"],
+  "relatedArticles": [],
   "smallThing": "下一次，当你发现自己迟迟不愿开始一件事情时，不妨试着给「开始」设计一个小小的仪式。\n\n选择一件你愿意花十分钟去做的事。\n\n找一个舒服的位置，暂时移开一个容易让你分心的东西，听一点喜欢的声音。可以是雨声，可以是音乐，也可以什么都不听。\n\n允许自己在十分钟结束后停下来。\n\n不必要求自己完成整个任务，也不必试图弥补昨天没有做完的事情。\n\n此刻，只需要与这件事情相处一小会儿。",
   "productCta": true,
   "references": []

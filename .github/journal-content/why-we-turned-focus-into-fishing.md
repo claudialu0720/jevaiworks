@@ -21,7 +21,7 @@
   "featuredOrder": 1,
   "publishedAt": "2026-12-16",
   "draft": false,
-  "relatedArticles": ["how-to-gamify-studying", "white-noise-vs-brown-noise"],
+  "relatedArticles": [],
   "smallThing": "The next time you find yourself putting off a task, try making a small ritual out of beginning.\n\nChoose something you would like to spend ten minutes on. Find a comfortable place, put away one distraction, and choose a sound you enjoy — rain, gentle music, or even silence.\n\nGive yourself permission to stop when those ten minutes are over.\n\nYou don't have to finish the task. You don't have to make up for yesterday.\n\nFor now, just spend a little time with it.",
   "productCta": true,
   "references": []
