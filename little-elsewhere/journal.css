@@ -673,6 +673,61 @@
   border-radius: 3px;
 }
 
+.je-prose > .je-portrait-figure {
+  max-width: 18rem;
+  margin-inline: auto;
+}
+
+.je-prose .je-app-comparison {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+  font-size: .85rem;
+  line-height: 1.45;
+}
+
+.je-app-comparison > li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: clamp(12px, 2vw, 18px);
+  border: 1px solid var(--je-line);
+  border-radius: 6px;
+}
+
+.je-prose .je-app-comparison > li + li {
+  margin-top: 0;
+}
+
+.je-app-comparison strong {
+  font-size: 1.05rem;
+  font-weight: var(--heading-weight);
+}
+
+.je-prose .je-app-comparison p {
+  color: var(--je-muted);
+}
+
+.je-app-comparison figure {
+  margin-block: 4px;
+}
+
+.je-app-comparison figure img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 146px;
+}
+
+.je-app-comparison > li > a {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-block: 8px;
+}
+
 .je-prose pre,
 .je-prose .journal-table-scroll {
   max-width: 100%;
@@ -696,6 +751,37 @@
 
 .je-prose th {
   background: var(--je-wash);
+}
+
+.je-prose .je-wide-table {
+  scroll-padding-inline-start: 7rem;
+}
+
+.je-wide-table table {
+  min-width: 42rem;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.je-wide-table :is(th, td):first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  min-width: 7rem;
+  border-inline-end: 1px solid var(--je-line);
+}
+
+.je-wide-table td:first-child {
+  background: var(--je-paper);
+}
+
+.je-prose .je-table-hint {
+  display: none;
+  color: var(--je-muted);
+  font-size: .85rem;
+}
+
+.je-prose .je-table-hint + .je-wide-table {
+  margin-top: .56em;
 }
 
 .je-small-thing {
@@ -856,6 +942,17 @@
   }
 }
 
+@media (max-width: 735px) {
+  .je-prose .je-table-hint {
+    display: block;
+    margin-bottom: .5em;
+  }
+
+  .je-prose .je-table-hint + .je-wide-table {
+    margin-top: 0;
+  }
+}
+
 @media (max-width: 600px) {
   .journal-page,
   .je-home {
@@ -894,6 +991,10 @@
 
   .je-categories a {
     padding-block: 11px;
+  }
+
+  .je-prose .je-app-comparison {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .je-home-intro,

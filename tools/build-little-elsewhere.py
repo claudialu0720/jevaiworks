@@ -169,7 +169,7 @@ def journal_shell(journal, page):
 <link rel="icon" href="{ASSET}icon.webp">
 <link rel="stylesheet" href="{BASE}product.css">
 <link rel="stylesheet" href="{BASE}typography.css">
-<link rel="stylesheet" href="{BASE}journal.css?v=6">
+<link rel="stylesheet" href="{BASE}journal.css?v=7">
 {tag}<script defer src="{BASE}journal.js?v=3"></script>
 </head><body class="journal-page" data-journal-page="{page_type}">
 {header}

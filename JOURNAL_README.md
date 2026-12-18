@@ -11,7 +11,7 @@ The Journal explores attention, the art of slowing down, and gentler ways to fin
 | Article | `/little-elsewhere/en/journal/<slug>/` | `/little-elsewhere/journal/<slug>/` |
 | Later listing pages | `/little-elsewhere/en/journal/[<category>/]page/<n>/` | `/little-elsewhere/journal/[<category>/]page/<n>/` |
 
-The categories are `attention-adhd`, `focus-habits`, `sound-space`, and `studio-notes`. All stories uses the Journal index. Listings paginate after nine grid entries and use normal HTML links. Each published article has its own URL. Its language switch goes to the published translation when available and to the other Journal index otherwise.
+The categories are `attention-adhd`, `focus-habits`, `sound-space`, `app-guides`, and `studio-notes`. All stories uses the Journal index. Listings paginate after nine grid entries and use normal HTML links. Each published article has its own URL. Its language switch goes to the published translation when available and to the other Journal index otherwise.
 
 The published Journal contains “Why We Turned Focus Into Fishing” in English and Chinese.
 
@@ -40,6 +40,8 @@ For the existing HTTP and legal regression checks, run `node tools/preview.mjs` 
 4. Keep `draft: true` through editorial review. Use `reviewer` only after the named reviewer has reviewed the story. For health-related topics, verify material claims, describe evidence limitations, and retain any relevant educational disclaimer. Update `updatedAt` after a substantive post-publication revision.
 
 To feature a quotation within an article, start a Markdown blockquote with `> [!PULLQUOTE]` and add the quotation on the following `>` lines. Use it in place of the quotation in the reading flow.
+
+To show app comparison cards, start a blockquote with `> [!APP-COMPARISON]`. Write each card on separate `>` lines with the linked app name, a short description, and an optional screenshot with a source caption. Use a blank `>` line between cards.
 
 ## Translate an article
 

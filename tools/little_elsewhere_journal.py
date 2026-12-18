@@ -16,6 +16,7 @@ CATEGORIES = {
     'attention-adhd': {'en': 'Attention & ADHD', 'zh-CN': '注意力与 ADHD'},
     'focus-habits': {'en': 'Focus & Habits', 'zh-CN': '专注与习惯'},
     'sound-space': {'en': 'Sound & Space', 'zh-CN': '声音与空间'},
+    'app-guides': {'en': 'App Guides', 'zh-CN': '应用指南'},
     'studio-notes': {'en': 'Studio Notes', 'zh-CN': '设计手记'},
 }
 SEO = {
@@ -28,6 +29,7 @@ SEO = {
         'attention-adhd': 'Stories about how attention works, what makes it wander, and everyday ways to make room for focus.',
         'focus-habits': 'Considered approaches to starting, studying, and building habits at a pace that works for you.',
         'sound-space': 'Explore how sounds, spaces, and small changes to your surroundings can shape everyday focus.',
+        'app-guides': 'App comparisons, recommendations, and practical guides for finding focus tools that suit the way you work or study.',
         'studio-notes': 'Notes from the studio on designing Little Elsewhere and finding small moments worth looking forward to.',
     },
     'zh-CN': {
@@ -39,6 +41,7 @@ SEO = {
         'attention-adhd': '关于注意力如何运作、思绪为何游走，以及如何在日常生活中为专注留出一点空间。',
         'focus-habits': '聊聊如何开始、如何学习，以及怎样按自己的节奏养成习惯。',
         'sound-space': '探索声音、空间和周围环境中的微小改变，如何影响日常的专注。',
+        'app-guides': '通过应用比较、精选工具和使用指南，找到适合自己工作与学习的专注方式。',
         'studio-notes': '来自别境工作室的设计笔记，也记录那些值得期待的小小瞬间。',
     },
 }

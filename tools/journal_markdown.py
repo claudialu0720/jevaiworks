@@ -83,6 +83,38 @@ def table_cells(line):
     return [cell.strip().replace(r'\|', '|') for cell in re.split(r'(?<!\\)\|', line.strip().strip('|'))]
 
 
+def image_figure(image, root):
+    alt, url, caption = image.groups()
+    dimensions = image_dimensions(asset_path(root, url))
+    if not dimensions or not all(dimensions):
+        raise ValueError(f'Use WebP or PNG for Markdown images with intrinsic dimensions: {url}')
+    width, height = dimensions
+    caption_html = f'<figcaption>{inline(caption)}</figcaption>' if caption else ''
+    portrait = ' class="je-portrait-figure"' if height > width else ''
+    return (f'<figure{portrait}><img src="{escape(url)}" alt="{escape(alt)}" '
+            f'width="{width}" height="{height}" loading="lazy" decoding="async">'
+            f'{caption_html}</figure>')
+
+
+def app_comparison(paragraphs, root):
+    cards = []
+    for paragraph in paragraphs:
+        lines = paragraph.strip().splitlines()
+        link = re.fullmatch(LINK, lines[0])
+        image = IMAGE.fullmatch(lines[2]) if len(lines) == 3 else None
+        if not link or (len(lines) != 2 and not image):
+            raise ValueError('App comparison cards need an App Store link, a description, and an optional image.')
+        name, url = link.groups()
+        if not safe_url(url) or not url.startswith('https://apps.apple.com/'):
+            raise ValueError(f'Invalid App Store link: {url}')
+        figure = image_figure(image, root) if image else ''
+        cards.append(f'<li><strong>{escape(name)}</strong><p>{inline(lines[1])}</p>{figure}'
+                     f'<a href="{escape(url)}" aria-label="{escape(name)} on the App Store">App Store</a></li>')
+    if not cards:
+        raise ValueError('An app comparison needs at least one card.')
+    return '<ul class="je-app-comparison" role="list">' + ''.join(cards) + '</ul>'
+
+
 def markdown(source, lang, root):
     results = []
     headings = []
@@ -123,15 +155,7 @@ def markdown(source, lang, root):
             results.append(f'<h{level} id="{escape(identifier)}" tabindex="-1">{rendered}</h{level}>')
             index += 1
         elif image := IMAGE.fullmatch(line):
-            alt, url, caption = image.groups()
-            dimensions = image_dimensions(asset_path(root, url))
-            if not dimensions or not all(dimensions):
-                raise ValueError(f'Use WebP or PNG for Markdown images with intrinsic dimensions: {url}')
-            width, height = dimensions
-            caption_html = f'<figcaption>{inline(caption)}</figcaption>' if caption else ''
-            results.append(f'<figure><img src="{escape(url)}" alt="{escape(alt)}" '
-                           f'width="{width}" height="{height}" loading="lazy" decoding="async">'
-                           f'{caption_html}</figure>')
+            results.append(image_figure(image, root))
             index += 1
         elif table_start(index):
             columns = table_cells(line)
@@ -145,7 +169,11 @@ def markdown(source, lang, root):
                 body.append('<tr>' + ''.join(f'<td>{inline(cell)}</td>' for cell in cells) + '</tr>')
                 index += 1
             label = '文章内表格' if lang == 'zh-CN' else 'Article table'
-            results.append(f'<div class="table-scroll journal-table-scroll" role="region" tabindex="0" '
+            wide = ' je-wide-table' if len(columns) >= 5 else ''
+            if wide:
+                hint = '横向滚动查看更多列。' if lang == 'zh-CN' else 'Scroll across to see more columns.'
+                results.append(f'<p class="je-table-hint">{hint}</p>')
+            results.append(f'<div class="table-scroll journal-table-scroll{wide}" role="region" tabindex="0" '
                            f'aria-label="{label}"><table><thead><tr>{header}</tr></thead><tbody>'
                            + ''.join(body) + '</tbody></table></div>')
         elif item := LIST_ITEM.fullmatch(line):
@@ -165,6 +193,10 @@ def markdown(source, lang, root):
             while index < len(lines) and lines[index].strip().startswith('>'):
                 quote.append(lines[index].strip()[1:].lstrip())
                 index += 1
+            if quote[0] == '[!APP-COMPARISON]':
+                cards = [part for part in '\n'.join(quote[1:]).strip().split('\n\n') if part.strip()]
+                results.append(app_comparison(cards, root))
+                continue
             pull_quote = quote[0] == '[!PULLQUOTE]'
             if pull_quote:
                 quote = quote[1:]
