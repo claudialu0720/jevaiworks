@@ -96,25 +96,6 @@ def image_figure(image, root):
             f'{caption_html}</figure>')
 
 
-def app_comparison(paragraphs, root):
-    cards = []
-    for paragraph in paragraphs:
-        lines = paragraph.strip().splitlines()
-        link = re.fullmatch(LINK, lines[0])
-        image = IMAGE.fullmatch(lines[2]) if len(lines) == 3 else None
-        if not link or (len(lines) != 2 and not image):
-            raise ValueError('App comparison cards need an App Store link, a description, and an optional image.')
-        name, url = link.groups()
-        if not safe_url(url) or not url.startswith('https://apps.apple.com/'):
-            raise ValueError(f'Invalid App Store link: {url}')
-        figure = image_figure(image, root) if image else ''
-        cards.append(f'<li><strong>{escape(name)}</strong><p>{inline(lines[1])}</p>{figure}'
-                     f'<a href="{escape(url)}" aria-label="{escape(name)} on the App Store">App Store</a></li>')
-    if not cards:
-        raise ValueError('An app comparison needs at least one card.')
-    return '<ul class="je-app-comparison" role="list">' + ''.join(cards) + '</ul>'
-
-
 def markdown(source, lang, root):
     results = []
     headings = []
@@ -193,10 +174,6 @@ def markdown(source, lang, root):
             while index < len(lines) and lines[index].strip().startswith('>'):
                 quote.append(lines[index].strip()[1:].lstrip())
                 index += 1
-            if quote[0] == '[!APP-COMPARISON]':
-                cards = [part for part in '\n'.join(quote[1:]).strip().split('\n\n') if part.strip()]
-                results.append(app_comparison(cards, root))
-                continue
             pull_quote = quote[0] == '[!PULLQUOTE]'
             if pull_quote:
                 quote = quote[1:]

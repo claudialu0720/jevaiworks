@@ -51,26 +51,13 @@ The difference isn't simply what you collect. It's what makes you want to begin,
 
 All five apps are listed as free to download with in-app purchases. Free features and paid entitlements differ, and introductory offers may not be available to everyone. Check the App Store and the app's paywall before subscribing.
 
-> [!APP-COMPARISON]
->
-> [Little Elsewhere](https://apps.apple.com/us/app/little-elsewhere-focus-timer/id6817194286)
-> Scenic fishing sessions
-> ![An angler fishing under a rainbow with time remaining on the Little Elsewhere focus timer](/assets/little-elsewhere/redesign/focus-session-rainbow-360.webp "Screenshot by Little Elsewhere.")
->
-> [Flora](https://apps.apple.com/us/app/flora-green-focus/id1225155794)
-> Shared tree planting
->
-> [Focus Plant](https://apps.apple.com/us/app/focus-plant-forest-app-blocker/id1459096306)
-> Plant and world collections
->
-> [Focus To-Do](https://apps.apple.com/us/app/focus-to-do-focus-timer-tasks/id966057213)
-> Pomodoro timer and tasks
-
 ## 1. Little Elsewhere — for a quieter kind of focus
 
 [Little Elsewhere](/little-elsewhere/en/) began with a different metaphor: instead of tending a growing tree, you spend a little time by the water.
 
 Choose a 10-, 25- or 45-minute session (or set a custom duration), pick a setting, and return to your work. An angler fishes in the background while music and environmental sounds accompany the session. At the end, you discover what you caught and add your finds to a growing collection.
+
+![An angler fishing under a rainbow with time remaining on the Little Elsewhere focus timer](/assets/little-elsewhere/redesign/focus-session-rainbow.webp "Screenshot by Little Elsewhere.")
 
 We designed the reward to arrive after the work, rather than asking you to manage a game while you are trying to concentrate. There is something to look forward to, but during the session itself, the world can simply be there.
 

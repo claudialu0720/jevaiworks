@@ -678,55 +678,6 @@
   margin-inline: auto;
 }
 
-.je-prose .je-app-comparison {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  padding: 0;
-  list-style: none;
-  font-size: .85rem;
-  line-height: 1.45;
-}
-
-.je-app-comparison > li {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
-  padding: clamp(12px, 2vw, 18px);
-  border: 1px solid var(--je-line);
-  border-radius: 6px;
-}
-
-.je-prose .je-app-comparison > li + li {
-  margin-top: 0;
-}
-
-.je-app-comparison strong {
-  font-size: 1.05rem;
-  font-weight: var(--heading-weight);
-}
-
-.je-prose .je-app-comparison p {
-  color: var(--je-muted);
-}
-
-.je-app-comparison figure {
-  margin-block: 4px;
-}
-
-.je-app-comparison figure img {
-  height: auto;
-  max-height: 146px;
-  object-fit: contain;
-}
-
-.je-app-comparison > li > a {
-  align-self: flex-start;
-  margin-top: auto;
-  padding-block: 8px;
-}
-
 .je-prose pre,
 .je-prose .journal-table-scroll {
   max-width: 100%;
@@ -990,10 +941,6 @@
 
   .je-categories a {
     padding-block: 11px;
-  }
-
-  .je-prose .je-app-comparison {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .je-home-intro,

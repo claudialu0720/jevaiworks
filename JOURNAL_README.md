@@ -41,8 +41,6 @@ For the existing HTTP and legal regression checks, run `node tools/preview.mjs` 
 
 To feature a quotation within an article, start a Markdown blockquote with `> [!PULLQUOTE]` and add the quotation on the following `>` lines. Use it in place of the quotation in the reading flow.
 
-To show app comparison cards, start a blockquote with `> [!APP-COMPARISON]`. Write each card on separate `>` lines with the linked app name, a short description, and an optional screenshot with a source caption. Use a blank `>` line between cards.
-
 ## Translate an article
 
 Create a separate unpublished file in `.journal-drafts/` using the same `translationKey` and the other `language`. Set the translated title, subtitle, excerpt, metadata, image text, body, and callout. Each locale can have its own slug, publication date, feature status, and review schedule. Launch the local preview to test both language-switch destinations.
