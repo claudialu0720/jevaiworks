@@ -168,7 +168,7 @@ def journal_shell(journal, page):
 <meta name="theme-color" content="{PALE_BLUE_THEME_COLOR}">
 {journal.head(page, ORIGIN)}
 <link rel="icon" href="{ASSET}icon.webp">
-<link rel="stylesheet" href="{BASE}product.css">
+<link rel="stylesheet" href="{BASE}product.css?v=2">
 <link rel="stylesheet" href="{BASE}typography.css">
 <link rel="stylesheet" href="{BASE}journal.css?v=8">
 {tag}<script defer src="{BASE}journal.js?v=3"></script>
