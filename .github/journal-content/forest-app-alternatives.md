@@ -43,11 +43,11 @@ The difference isn't simply what you collect. It's what makes you want to begin,
 
 | App | Best suited to | Main focus mechanic | Minimum iOS | Pricing (US) |
 | --- | --- | --- | --- | --- |
-| [Forest](https://apps.apple.com/us/app/forest-focus-for-productivity/id866450515) (reference) | Phone distraction and tree-growing motivation | Grow a virtual forest; app restrictions | iOS 16 | Free download; early-bird plans listed at $5.99/month and $35.99/year |
-| [Little Elsewhere](https://apps.apple.com/us/app/little-elsewhere-focus-timer/id6817194286) | Quiet study, reading and creative work | Ambient fishing sessions; collect discoveries afterward | iOS 26 | Free download; Plus $3.99/month, $24.99/year or $39.99 lifetime |
-| [Flora](https://apps.apple.com/us/app/flora-green-focus/id1225155794) | Studying with friends and building habits | Grow trees individually or together | iOS 16.4 | Free download; optional paid content and real-tree services |
-| [Focus Plant](https://apps.apple.com/us/app/focus-plant-forest-app-blocker/id1459096306) | Collecting plants and developing game worlds | Earn water through focus, then grow plants | iOS 13 | Free download; optional subscriptions and in-app purchases |
-| [Focus To-Do](https://apps.apple.com/us/app/focus-to-do-focus-timer-tasks/id966057213) | Managing assignments, projects and deadlines | Pomodoro cycles linked to tasks | iOS 15 | Free download; $3.99/3 months or $11.99 lifetime among listed purchases |
+| ![](/assets/little-elsewhere/journal/app-icons/forest.webp) [Forest](https://apps.apple.com/us/app/forest-focus-for-productivity/id866450515) (reference) | Phone distraction and tree-growing motivation | Grow a virtual forest; app restrictions | iOS 16 | Free download; early-bird plans listed at $5.99/month and $35.99/year |
+| ![](/assets/little-elsewhere/journal/app-icons/little-elsewhere.webp) [Little Elsewhere](https://apps.apple.com/us/app/little-elsewhere-focus-timer/id6817194286) | Quiet study, reading and creative work | Ambient fishing sessions; collect discoveries afterward | iOS 26 | Free download; Plus $3.99/month, $24.99/year or $39.99 lifetime |
+| ![](/assets/little-elsewhere/journal/app-icons/flora.webp) [Flora](https://apps.apple.com/us/app/flora-green-focus/id1225155794) | Studying with friends and building habits | Grow trees individually or together | iOS 16.4 | Free download; optional paid content and real-tree services |
+| ![](/assets/little-elsewhere/journal/app-icons/focus-plant.webp) [Focus Plant](https://apps.apple.com/us/app/focus-plant-forest-app-blocker/id1459096306) | Collecting plants and developing game worlds | Earn water through focus, then grow plants | iOS 13 | Free download; optional subscriptions and in-app purchases |
+| ![](/assets/little-elsewhere/journal/app-icons/focus-to-do.webp) [Focus To-Do](https://apps.apple.com/us/app/focus-to-do-focus-timer-tasks/id966057213) | Managing assignments, projects and deadlines | Pomodoro cycles linked to tasks | iOS 15 | Free download; $3.99/3 months or $11.99 lifetime among listed purchases |
 
 All five apps are listed as free to download with in-app purchases. Free features and paid entitlements differ, and introductory offers may not be available to everyone. Check the App Store and the app's paywall before subscribing.
 

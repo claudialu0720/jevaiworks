@@ -83,6 +83,18 @@ def table_cells(line):
     return [cell.strip().replace(r'\|', '|') for cell in re.split(r'(?<!\\)\|', line.strip().strip('|'))]
 
 
+def table_cell(cell, root):
+    icon = IMAGE.match(cell)
+    if not icon:
+        return f'<td>{inline(cell)}</td>'
+
+    alt, url, _ = icon.groups()
+    asset_path(root, url)
+    label = inline(cell[icon.end():].lstrip())
+    return (f'<td><img class="je-table-icon" src="{escape(url)}" alt="{escape(alt)}" '
+            f'width="40" height="40" loading="lazy" decoding="async">{label}</td>')
+
+
 def image_figure(image, root):
     alt, url, caption = image.groups()
     dimensions = image_dimensions(asset_path(root, url))
@@ -147,7 +159,7 @@ def markdown(source, lang, root):
                 cells = table_cells(lines[index])
                 if len(cells) != len(columns):
                     raise ValueError('Each table row must contain the same number of cells as its header.')
-                body.append('<tr>' + ''.join(f'<td>{inline(cell)}</td>' for cell in cells) + '</tr>')
+                body.append('<tr>' + ''.join(table_cell(cell, root) for cell in cells) + '</tr>')
                 index += 1
             label = '文章内表格' if lang == 'zh-CN' else 'Article table'
             wide = ' je-wide-table' if len(columns) >= 5 else ''

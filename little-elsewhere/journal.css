@@ -1,5 +1,4 @@
 /* Editorial pages and homepage integration. The product's in-app Journal scene is separate. */
-.journal-page,
 .je-home {
   --je-paper: #f8faf6;
   --je-wash: #ebf2ec;
@@ -7,16 +6,22 @@
   --je-muted: #4a665d;
   --je-accent: #315f53;
   --je-line: #ccdcd2;
-  --je-edge: 40px;
+  --je-link-line: #75958a;
 }
 
 .journal-page {
-  --ink: var(--je-ink);
-  --muted: var(--je-muted);
-  --paper: var(--je-paper);
-  --line: var(--je-line);
-  background-color: var(--je-paper);
-  color: var(--je-ink);
+  --je-paper: var(--paper);
+  --je-wash: var(--water);
+  --je-ink: var(--ink);
+  --je-muted: var(--muted);
+  --je-accent: var(--accent);
+  --je-line: var(--line);
+  --je-link-line: var(--je-muted);
+}
+
+.journal-page,
+.je-home {
+  --je-edge: 40px;
 }
 
 .journal-page .header {
@@ -242,7 +247,7 @@
   font-weight: var(--heading-weight);
   line-height: 1.45;
   text-decoration: underline;
-  text-decoration-color: #75958a;
+  text-decoration-color: var(--je-link-line);
   text-underline-offset: 4px;
 }
 
@@ -649,7 +654,7 @@
 .je-prose blockquote {
   margin-inline: 0;
   padding-inline-start: 1.2em;
-  border-inline-start: 2px solid #8cae9e;
+  border-inline-start: 2px solid var(--je-line);
   color: var(--je-muted);
 }
 
@@ -703,6 +708,13 @@
   background: var(--je-wash);
 }
 
+.je-prose .je-table-icon {
+  display: block;
+  margin-block-end: 6px;
+  border: 1px solid var(--je-line);
+  border-radius: 10px;
+}
+
 .je-prose .je-wide-table {
   scroll-padding-inline-start: 7rem;
 }
@@ -722,6 +734,30 @@
 
 .je-wide-table td:first-child {
   background: var(--je-paper);
+}
+
+.je-prose .je-wide-table:has(.je-table-icon) {
+  --je-table-paper: #fbfdff;
+  background: var(--je-table-paper);
+  border: 1px solid var(--je-line);
+  border-radius: 16px;
+}
+
+.je-wide-table:has(.je-table-icon) th {
+  background: var(--je-wash);
+  overflow-wrap: normal;
+}
+
+.je-wide-table:has(.je-table-icon) :is(th, td) {
+  padding-block: 12px;
+}
+
+.je-wide-table:has(.je-table-icon) td:first-child {
+  background: var(--je-table-paper);
+}
+
+.je-wide-table:has(.je-table-icon) tr:last-child td {
+  border-bottom: 0;
 }
 
 .je-prose .je-table-hint {

@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = '/little-elsewhere/'
 ASSET = '/assets/little-elsewhere/redesign/'
 ORIGIN = 'https://jevaiworks.com'
+PALE_BLUE_THEME_COLOR = '#f4fbff'
 ASSET_SIZES = {'catch-cn': (600, 1300), 'catch-en': (600, 1300), 'icon': (600, 600), 'lake-800': (800, 290), 'lake': (1600, 580), 'moon-800': (800, 369), 'moon': (1600, 738), 'music-800': (800, 369), 'music': (1600, 738), 'prefocus-cn': (600, 1300), 'prefocus-en': (600, 1300), 'rainbow-800': (800, 369), 'rainbow': (1600, 738), 'underwater-800': (800, 290), 'underwater': (1600, 580), 'waterfall-800': (800, 369), 'waterfall': (1600, 738)}
 ASSET_SIZES.update({'lake-wide': (2083, 755), 'underwater-wide': (2083, 755), 'waterfall-wide': (2200, 1015)})
 ASSET_SIZES.update({'collection-cn': (1500, 1106), 'collection-en': (1500, 1088), 'map': (400, 867), 'hero-focus': (1400, 646), 'hero-banner-frame': (1516, 736), 'focus-session-rainbow': (1517, 736)})
@@ -118,7 +119,7 @@ def shell(lang,body,kind='',description=None,preview=False):
         c['terms'] = 'Terms of Use'
     title=('Little Elsewhere — '+TEXT[lang]['title']) if not kind else c[kind]+' — Little Elsewhere'
     description=description or c['desc']; url=route(lang,kind)
-    theme_color = '#f1f9fc' if not kind else '#f4fbff'
+    theme_color = '#f1f9fc' if not kind else PALE_BLUE_THEME_COLOR
     landing_assets = (f'<link rel="stylesheet" href="{BASE}typography.css">'
                       f'<link rel="stylesheet" href="{BASE}landing-v4.css?v=4">'
                       f'<link rel="stylesheet" href="{BASE}journal.css?v=6">'
@@ -164,12 +165,12 @@ def journal_shell(journal, page):
 <html lang="{lang}"><head><meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7faf6">
+<meta name="theme-color" content="{PALE_BLUE_THEME_COLOR}">
 {journal.head(page, ORIGIN)}
 <link rel="icon" href="{ASSET}icon.webp">
 <link rel="stylesheet" href="{BASE}product.css">
 <link rel="stylesheet" href="{BASE}typography.css">
-<link rel="stylesheet" href="{BASE}journal.css?v=7">
+<link rel="stylesheet" href="{BASE}journal.css?v=8">
 {tag}<script defer src="{BASE}journal.js?v=3"></script>
 </head><body class="journal-page" data-journal-page="{page_type}">
 {header}

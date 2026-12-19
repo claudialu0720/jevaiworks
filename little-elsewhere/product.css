@@ -390,8 +390,9 @@ h3 {
   max-width:760px;
   padding-block:45px 90px
 }
-/* Policy and support pages use the lake blue palette. */
-body.legal-page {
+/* Legal, support and Journal pages share the lake blue palette. */
+body.legal-page,
+body.journal-page {
   --paper:#f4fbff;
   --ink:#175b76;
   --muted:#326e86;
@@ -402,10 +403,13 @@ body.legal-page {
   color:var(--ink)
 }
 body.legal-page a:focus-visible,
-body.legal-page button:focus-visible {
+body.legal-page button:focus-visible,
+body.journal-page a:focus-visible,
+body.journal-page button:focus-visible {
   outline-color:#175b76
 }
-body.legal-page .button:hover { background:#326e86 }
+body.legal-page .button:hover,
+body.journal-page .button:hover { background:#326e86 }
 body.legal-page .legal p,
 body.legal-page .legal li { color:#326e86 }
 body.legal-page .legal .notice { border-left-color:#175b76 }
