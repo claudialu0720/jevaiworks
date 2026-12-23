@@ -40,7 +40,7 @@
   "smallThing": "Before opening another app or reorganizing your entire desk, choose one page to read, one paragraph to write, or one question to work through.\n\nSet a timer for ten minutes. Let the interface become part of the background.\n\nYou don't have to finish everything today. Just begin somewhere.",
   "productCtaTitle": "Find your own little elsewhere.",
   "productCtaCopy": "A quiet place by the water, a few minutes of focus, and something small to discover when you're done.",
-  "referenceIntro": "Features and compatibility were reviewed against these official product listings:",
+  "referenceIntro": "Features and compatibility were reviewed against these official product listings. App icons are sourced from these listings.",
   "references": [
     {
       "title": "Little Elsewhere — US App Store",
@@ -77,10 +77,10 @@ Here are five aesthetic study timers for iPhone, each with a different approach 
 ## Which aesthetic study timer is right for you?
 
 - ![](/assets/little-elsewhere/journal/app-icons/little-elsewhere.webp) [Little Elsewhere](#section-1-little-elsewhere-a-small-escape-into-nature) — for people who want to disappear into a peaceful, illustrated landscape while studying or reading.
-- [Cat On Chair](#section-2-cat-on-chair-a-little-company-at-your-desk) — for a cozy study companion, room decoration and tools to keep distractions away.
-- [Focus Traveller](#section-3-focus-traveller-one-step-at-a-time) — for turning study sessions into an illustrated journey with visible progress.
-- [TIDE](#section-4-tide-a-quieter-kind-of-study-ritual) — for a minimal, sound-led study ritual.
-- [Zen Flip Clock](#section-5-zen-flip-clock-less-but-better) — for a clean desk setup with a large, easy-to-read countdown.
+- ![](/assets/little-elsewhere/journal/app-icons/cat-on-chair.webp) [Cat On Chair](#section-2-cat-on-chair-a-little-company-at-your-desk) — for a cozy study companion, room decoration and tools to keep distractions away.
+- ![](/assets/little-elsewhere/journal/app-icons/focus-traveller.webp) [Focus Traveller](#section-3-focus-traveller-one-step-at-a-time) — for turning study sessions into an illustrated journey with visible progress.
+- ![](/assets/little-elsewhere/journal/app-icons/tide.webp) [TIDE](#section-4-tide-a-quieter-kind-of-study-ritual) — for a minimal, sound-led study ritual.
+- ![](/assets/little-elsewhere/journal/app-icons/zen-flip-clock.webp) [Zen Flip Clock](#section-5-zen-flip-clock-less-but-better) — for a clean desk setup with a large, easy-to-read countdown.
 
 *About this guide: Little Elsewhere is made by the publisher of this Journal. This is an editorial comparison of publicly documented features and design approaches, not a claim that we have independently tested every app or that one timer will improve everyone's concentration.*
 
@@ -88,11 +88,11 @@ Here are five aesthetic study timers for iPhone, each with a different approach 
 
 | App | Visual style | Focus experience | Best for | Minimum iOS |
 | --- | --- | --- | --- | --- |
-| [Little Elsewhere](#section-1-little-elsewhere-a-small-escape-into-nature) | Illustrated waterside landscapes | Fishing and collecting, with music and nature sounds | Quiet solo study, reading | iOS 26 |
-| [Cat On Chair](#section-2-cat-on-chair-a-little-company-at-your-desk) | Hand-drawn cats and customizable rooms | Pomodoro or count-up, rewards and distraction blocking | Cozy study sessions and studying with friends | iOS 17 |
-| [Focus Traveller](#section-3-focus-traveller-one-step-at-a-time) | Illustrated journeys through seasonal settings | A character climbs as you focus; shared expeditions | Visible progress and longer study sessions | iOS 17 |
-| [TIDE](#section-4-tide-a-quieter-kind-of-study-ritual) | Restrained, nature-inspired interface | Timed sessions paired with ambient audio | Reading and sound-led study | iOS 16 |
-| [Zen Flip Clock](#section-5-zen-flip-clock-less-but-better) | Minimal and retro clock typography | Full-screen clock, Pomodoro and count-up timer | A distraction-light digital desk clock | iOS 15 |
+| ![](/assets/little-elsewhere/journal/app-icons/little-elsewhere.webp) [Little Elsewhere](#section-1-little-elsewhere-a-small-escape-into-nature) | Illustrated waterside landscapes | Fishing and collecting, with music and nature sounds | Quiet solo study, reading | iOS 26 |
+| ![](/assets/little-elsewhere/journal/app-icons/cat-on-chair.webp) [Cat On Chair](#section-2-cat-on-chair-a-little-company-at-your-desk) | Hand-drawn cats and customizable rooms | Pomodoro or count-up, rewards and distraction blocking | Cozy study sessions and studying with friends | iOS 17 |
+| ![](/assets/little-elsewhere/journal/app-icons/focus-traveller.webp) [Focus Traveller](#section-3-focus-traveller-one-step-at-a-time) | Illustrated journeys through seasonal settings | A character climbs as you focus; shared expeditions | Visible progress and longer study sessions | iOS 17 |
+| ![](/assets/little-elsewhere/journal/app-icons/tide.webp) [TIDE](#section-4-tide-a-quieter-kind-of-study-ritual) | Restrained, nature-inspired interface | Timed sessions paired with ambient audio | Reading and sound-led study | iOS 16 |
+| ![](/assets/little-elsewhere/journal/app-icons/zen-flip-clock.webp) [Zen Flip Clock](#section-5-zen-flip-clock-less-but-better) | Minimal and retro clock typography | Full-screen clock, Pomodoro and count-up timer | A distraction-light digital desk clock | iOS 15 |
 
 All five are free to download on the US App Store and offer in-app purchases. Free access to individual features and premium content differs by app; check the linked listings and in-app purchase screens for current terms. Compatibility and features reflect the official listings consulted on December 23, 2026.
 

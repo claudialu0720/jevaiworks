@@ -40,7 +40,7 @@
   "smallThing": "先别急着打开另一个应用，或重新整理整张书桌。挑一页想读的书、想写的一段话，或一道要解的题。\n\n设好十分钟，把界面留在背景里。\n\n今天不用把所有事情做完。从一小处开始就好。",
   "productCtaTitle": "找一处自己的小小别境。",
   "productCtaCopy": "水边一处安静的角落，几分钟专注，结束时还有一点小小的发现。",
-  "referenceIntro": "本文依据以下官方产品页面核对功能与兼容性。",
+  "referenceIntro": "本文依据以下官方产品页面核对功能与兼容性。第三方应用图标也来自下列页面。",
   "references": [
     {
       "title": "Little Elsewhere（别境）（美国区 App Store）",
@@ -77,10 +77,10 @@
 ## 哪款学习计时器适合你？
 
 - ![](/assets/little-elsewhere/journal/app-icons/little-elsewhere.webp) [Little Elsewhere](#section-1-little-elsewhere-别境-去水边待一会儿) — 适合想在安静的手绘风景里独自读书或学习的人。
-- [Cat On Chair](#section-2-cat-on-chair-书桌旁的小伙伴) — 有猫陪伴、可以布置房间，也能限制容易让人分心的应用。
-- [Focus Traveller](#section-3-focus-traveller-一步一步往上走) — 把学习变成看得见进度的插画旅程。
-- [TIDE](#section-4-tide-听着自然声开始学习) — 用声音和简洁的界面，为学习留出一点安静。
-- [Zen Flip Clock](#section-5-zen-flip-clock-把时间看清楚) — 适合喜欢清爽桌面，想要醒目倒计时的人。
+- ![](/assets/little-elsewhere/journal/app-icons/cat-on-chair.webp) [Cat On Chair](#section-2-cat-on-chair-书桌旁的小伙伴) — 有猫陪伴、可以布置房间，也能限制容易让人分心的应用。
+- ![](/assets/little-elsewhere/journal/app-icons/focus-traveller.webp) [Focus Traveller](#section-3-focus-traveller-一步一步往上走) — 把学习变成看得见进度的插画旅程。
+- ![](/assets/little-elsewhere/journal/app-icons/tide.webp) [TIDE](#section-4-tide-听着自然声开始学习) — 用声音和简洁的界面，为学习留出一点安静。
+- ![](/assets/little-elsewhere/journal/app-icons/zen-flip-clock.webp) [Zen Flip Clock](#section-5-zen-flip-clock-把时间看清楚) — 适合喜欢清爽桌面，想要醒目倒计时的人。
 
 *关于这篇指南：Little Elsewhere 由本刊的出版方开发。我们依据公开资料比较这些应用的功能和设计。文中推荐不代表我们逐一独立试用了所有应用，也不意味着某款计时器能让每个人都更专注。*
 
@@ -88,11 +88,11 @@
 
 | 应用 | 视觉风格 | 专注体验 | 适合谁 | 最低 iOS 版本 |
 | --- | --- | --- | --- | --- |
-| [Little Elsewhere](#section-1-little-elsewhere-别境-去水边待一会儿) | 手绘水畔风景 | 钓鱼与收集，配有音乐和自然音 | 安静地独自学习、阅读 | iOS 26 |
-| [Cat On Chair](#section-2-cat-on-chair-书桌旁的小伙伴) | 手绘猫咪和可布置的房间 | 番茄钟或正计时、奖励和防分心控制 | 想要温馨陪伴，或和朋友一起学习 | iOS 17 |
-| [Focus Traveller](#section-3-focus-traveller-一步一步往上走) | 四季变换的插画旅程 | 专注时角色向上攀登，也能结伴远行 | 想看见进度，或需要较长的学习时段 | iOS 17 |
-| [TIDE](#section-4-tide-听着自然声开始学习) | 克制、取材于自然的界面 | 计时搭配环境音 | 阅读，或习惯听着声音学习 | iOS 16 |
-| [Zen Flip Clock](#section-5-zen-flip-clock-把时间看清楚) | 极简复古的时钟数字 | 全屏时钟、番茄钟和正计时 | 想要一个清爽的数字桌面时钟 | iOS 15 |
+| ![](/assets/little-elsewhere/journal/app-icons/little-elsewhere.webp) [Little Elsewhere](#section-1-little-elsewhere-别境-去水边待一会儿) | 手绘水畔风景 | 钓鱼与收集，配有音乐和自然音 | 安静地独自学习、阅读 | iOS 26 |
+| ![](/assets/little-elsewhere/journal/app-icons/cat-on-chair.webp) [Cat On Chair](#section-2-cat-on-chair-书桌旁的小伙伴) | 手绘猫咪和可布置的房间 | 番茄钟或正计时、奖励和防分心控制 | 想要温馨陪伴，或和朋友一起学习 | iOS 17 |
+| ![](/assets/little-elsewhere/journal/app-icons/focus-traveller.webp) [Focus Traveller](#section-3-focus-traveller-一步一步往上走) | 四季变换的插画旅程 | 专注时角色向上攀登，也能结伴远行 | 想看见进度，或需要较长的学习时段 | iOS 17 |
+| ![](/assets/little-elsewhere/journal/app-icons/tide.webp) [TIDE](#section-4-tide-听着自然声开始学习) | 克制、取材于自然的界面 | 计时搭配环境音 | 阅读，或习惯听着声音学习 | iOS 16 |
+| ![](/assets/little-elsewhere/journal/app-icons/zen-flip-clock.webp) [Zen Flip Clock](#section-5-zen-flip-clock-把时间看清楚) | 极简复古的时钟数字 | 全屏时钟、番茄钟和正计时 | 想要一个清爽的数字桌面时钟 | iOS 15 |
 
 五款应用均可在美国区 App Store 免费下载，并提供 App 内购买。各应用免费开放的功能和付费内容各有不同，具体以所链接的商店页面和应用内购买界面为准。功能与兼容性依据 2026 年 12 月 23 日查看的官方商店页面。
 
