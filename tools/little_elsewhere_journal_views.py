@@ -3,6 +3,7 @@
 from datetime import date
 from html import escape
 
+from journal_markdown import APP_STORE_MARKER
 from little_elsewhere_journal import CATEGORIES, SEO
 
 
@@ -113,9 +114,14 @@ def draft_mark(lang, article):
 def story_grid(lang, articles, *, excerpt=True, event='journal_article_clicked'):
     def card(article):
         summary = f'<p class="je-card-excerpt">{escape(article.excerpt)}</p>' if excerpt else ''
+        visual = cover(article, CARD_SIZES)
+        if article.card_image:
+            src, width, height, alt = article.card_image
+            visual = (f'<img src="{escape(src)}" width="{width}" height="{height}"'
+                      f' alt="{escape(alt)}" decoding="async" loading="lazy">')
         return f'''<li class="je-card">
   <article>
-    <div class="je-card-visual">{cover(article, CARD_SIZES)}</div>
+    <div class="je-card-visual">{visual}</div>
     <p class="je-kicker">{escape(category_label(lang, article.category))}{draft_mark(lang, article)}</p>
     <h3><a href="{escape(article.path)}" data-journal-event="{event}">{escape(article.title)}</a></h3>
     {summary}
@@ -306,13 +312,14 @@ def related_stories(page):
 </section>'''
 
 
-def render_article(page, app_store=''):
+def render_article(page, app_store='', *, inline_app_store=''):
     article = page.article
     category_url = next(path for slug, _, path in page.category_links if slug == article.category)
     toc = table_of_contents(page)
     small_thing, references = editorial_notes(page)
     caption = f'<figcaption>{escape(article.cover_image_caption)}</figcaption>' if article.cover_image_caption else ''
     cta = product_cta(page, app_store=app_store) if article.product_cta else ''
+    body = article.html.replace(APP_STORE_MARKER, f'<div class="je-inline-store">{inline_app_store}</div>')
     return f'''<main class="je-main" id="main">
   {preview_banner(page)}
   <div class="je-wrap">
@@ -329,7 +336,7 @@ def render_article(page, app_store=''):
         {toc}
         <div class="je-reading-column">
           <div class="je-prose" data-journal-reading>
-            {article.html}
+            {body}
             {small_thing}
           </div>
           {cta}

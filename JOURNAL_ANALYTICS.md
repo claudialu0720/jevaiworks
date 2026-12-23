@@ -15,7 +15,7 @@ The bilingual website uses Google Analytics 4. Little Elsewhere uses its existin
 | `journal_product_cta_clicked` | Activates the text link to the product homepage from the Journal or an article | `cta_placement` |
 | `journal_app_store_clicked` | Activates the App Store badge on a product homepage or in an article | `cta_placement` |
 
-Every event includes `language` (`en` or `zh-CN`) and `source_page` (`homepage`, `journal`, `category`, or `article`) and routes to the Little Elsewhere stream. CTA placements are `homepage_hero`, `homepage_closing`, `journal_closing`, and `article_inline`. The App Store event measures intent at the click. An install happens in the store and requires a separate measurement source.
+Every event includes `language` (`en` or `zh-CN`) and `source_page` (`homepage`, `journal`, `category`, or `article`) and routes to the Little Elsewhere stream. CTA placements are `homepage_hero`, `homepage_closing`, `journal_closing`, `article_inline`, and `article_footer`. An article with a badge in its body records that badge as `article_inline` and its closing badge as `article_footer`. The App Store event measures intent at the click. An install happens in the store and requires a separate measurement source.
 
 ## Privacy controls
 

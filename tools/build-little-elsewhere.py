@@ -152,10 +152,17 @@ def journal_shell(journal, page):
     lang_root = route(lang)
     current = 'page' if page.path == f'{lang_root}journal/' else 'location'
     header = site_header(lang, page.lang_urls, home_links(lang, current, f'{lang_root}#contact'))
+    style_version = '8'
     if page.article:
-        badge = (app_store_badge(lang, 'article_inline', destination=page.article.app_store_url or APP_STORE_URL)
-                 if page.article.product_cta else '')
-        main = render_article(page, badge)
+        article = page.article
+        destination = article.app_store_url or APP_STORE_URL
+        placement = 'article_footer' if article.inline_app_store else 'article_inline'
+        badge = app_store_badge(lang, placement, destination=destination) if article.product_cta else ''
+        inline_badge = (app_store_badge(lang, 'article_inline', destination=destination)
+                        if article.inline_app_store else '')
+        main = render_article(page, badge, inline_app_store=inline_badge)
+        if article.updated_at:
+            style_version += f'-{article.updated_at}'
     else:
         main = render_listing(page)
     main = '\n'.join(line.rstrip() for line in main.split('\n'))
@@ -170,7 +177,7 @@ def journal_shell(journal, page):
 <link rel="icon" href="{ASSET}icon.webp">
 <link rel="stylesheet" href="{BASE}product.css?v=2">
 <link rel="stylesheet" href="{BASE}typography.css">
-<link rel="stylesheet" href="{BASE}journal.css?v=8">
+<link rel="stylesheet" href="{BASE}journal.css?v={style_version}">
 {tag}<script defer src="{BASE}journal.js?v=3"></script>
 </head><body class="journal-page" data-journal-page="{page_type}">
 {header}

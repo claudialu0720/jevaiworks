@@ -7,7 +7,7 @@ import json
 import re
 from urllib.parse import urlsplit
 
-from journal_markdown import asset_path, image_dimensions, markdown, reading_minutes, safe_url
+from journal_markdown import APP_STORE_MARKER, asset_path, image_dimensions, markdown, reading_minutes, safe_url
 
 
 LANGUAGES = ('zh-CN', 'en')
@@ -211,6 +211,8 @@ class Article:
     author_type: str
     og_image_alt: str
     app_store_url: str = ''
+    inline_app_store: bool = False
+    card_image: tuple = ()
 
     @property
     def path(self):
@@ -247,12 +249,24 @@ def read_article(path, root):
             raise ValueError('relatedArticles must contain stable translation keys')
         cover_image, cover_width, cover_height, cover_srcset = cover_details(data, root)
         cover_alt = required_text(data, 'coverImageAlt')
+        card_image = ()
+        if card_url := optional_text(data, 'cardImage'):
+            dimensions = image_dimensions(asset_path(root, card_url))
+            if not dimensions or not all(dimensions):
+                raise ValueError('Use WebP or PNG for cardImage')
+            card_image = (card_url, *dimensions, required_text(data, 'cardImageAlt'))
         og_image = optional_text(data, 'ogImage') or cover_image
         asset_path(root, og_image)
         body, headings = markdown(source, language, root)
         small_thing, callout_headings = markdown(optional_text(data, 'smallThing'), language, root)
         if callout_headings:
             raise ValueError('The smallThing callout does not accept headings')
+        product_cta = flag(data, 'productCta')
+        inline_app_store = APP_STORE_MARKER in body
+        if inline_app_store and (body.count(APP_STORE_MARKER) != 1 or not product_cta):
+            raise ValueError('Use a single [!APPSTORE] marker in an article with productCta enabled')
+        if APP_STORE_MARKER in small_thing:
+            raise ValueError('Place [!APPSTORE] in the article body')
         author = required_text(data, 'author')
         default_type = 'Organization' if author in ('Little Elsewhere Journal', 'The Little Elsewhere Journal',
                                                     '别境手记', 'Jevai Works', '界外造物') else 'Person'
@@ -271,9 +285,9 @@ def read_article(path, root):
             related_articles=tuple(dict.fromkeys(related)), references=references(data), cover_width=cover_width,
             cover_height=cover_height, cover_srcset=cover_srcset, html=body, headings=headings,
             reading_time=reading_minutes(source, language), small_thing=small_thing,
-            product_cta=flag(data, 'productCta'), author_type=author_type,
+            product_cta=product_cta, author_type=author_type,
             og_image_alt=optional_text(data, 'ogImageAlt') or (cover_alt if og_image == cover_image else ''),
-            app_store_url=article_app_store_url(data),
+            app_store_url=article_app_store_url(data), inline_app_store=inline_app_store, card_image=card_image,
         )
     except ValueError as error:
         raise ValueError(f'{path.name}: {error}') from error

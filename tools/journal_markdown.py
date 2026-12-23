@@ -14,6 +14,8 @@ LINK = rf"\[([^\]\n]+)\]\(({DESTINATION})\)"
 IMAGE = re.compile(rf'!\[([^\]\n]*)\]\(({DESTINATION})(?: "([^"\n]+)")?\)')
 INLINE = re.compile(rf"{LINK}|\*\*(.+?)\*\*|\*(.+?)\*|`([^`]+)`")
 TABLE_DIVIDER = re.compile(r":?-{3,}:?")
+APP_PICK = re.compile(r"!\[\]\((/assets/[^\s)]+)\) \[([^\]]+)\]\(#([\w-]+)\) — (.+)")
+APP_STORE_MARKER = '<!-- journal-inline-app-store -->'
 HAN = re.compile(r'[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\U00020000-\U0002fa1f]')
 
 
@@ -83,16 +85,22 @@ def table_cells(line):
     return [cell.strip().replace(r'\|', '|') for cell in re.split(r'(?<!\\)\|', line.strip().strip('|'))]
 
 
-def table_cell(cell, root):
+def app_icon(url, root, *, css_class='', alt='', size=40):
+    asset_path(root, url)
+    css = f' class="{css_class}"' if css_class else ''
+    return (f'<img{css} src="{escape(url)}" alt="{escape(alt)}" '
+            f'width="{size}" height="{size}" loading="lazy" decoding="async">')
+
+
+def table_cell(cell, root, *, row_header=False):
+    opening, closing = ('<th scope="row">', '</th>') if row_header else ('<td>', '</td>')
     icon = IMAGE.match(cell)
     if not icon:
-        return f'<td>{inline(cell)}</td>'
+        return opening + inline(cell) + closing
 
     alt, url, _ = icon.groups()
-    asset_path(root, url)
     label = inline(cell[icon.end():].lstrip())
-    return (f'<td><img class="je-table-icon" src="{escape(url)}" alt="{escape(alt)}" '
-            f'width="40" height="40" loading="lazy" decoding="async">{label}</td>')
+    return opening + app_icon(url, root, css_class='je-table-icon', alt=alt) + label + closing
 
 
 def image_figure(image, root):
@@ -112,6 +120,7 @@ def markdown(source, lang, root):
     results = []
     headings = []
     anchor_ids = set()
+    pick_targets = set()
     lines = source.splitlines()
     index = 0
 
@@ -122,7 +131,7 @@ def markdown(source, lang, root):
     def starts_block(position):
         line = lines[position].strip()
         return (HEADING.fullmatch(line) or LIST_ITEM.fullmatch(line) or line.startswith('>')
-                or IMAGE.fullmatch(line) or table_start(position))
+                or IMAGE.fullmatch(line) or line == '[!APPSTORE]' or table_start(position))
 
     while index < len(lines):
         line = lines[index].strip()
@@ -150,6 +159,9 @@ def markdown(source, lang, root):
         elif image := IMAGE.fullmatch(line):
             results.append(image_figure(image, root))
             index += 1
+        elif line == '[!APPSTORE]':
+            results.append(APP_STORE_MARKER)
+            index += 1
         elif table_start(index):
             columns = table_cells(line)
             index += 2
@@ -159,15 +171,17 @@ def markdown(source, lang, root):
                 cells = table_cells(lines[index])
                 if len(cells) != len(columns):
                     raise ValueError('Each table row must contain the same number of cells as its header.')
-                body.append('<tr>' + ''.join(table_cell(cell, root) for cell in cells) + '</tr>')
+                body.append('<tr>' + ''.join(table_cell(cell, root, row_header=(column == 0))
+                                             for column, cell in enumerate(cells)) + '</tr>')
                 index += 1
             label = '文章内表格' if lang == 'zh-CN' else 'Article table'
-            wide = ' je-wide-table' if len(columns) >= 5 else ''
+            name = f'aria-labelledby="{escape(headings[-1][1])}"' if headings else f'aria-label="{label}"'
+            wide = ' je-wide-table' if len(columns) >= 4 else ''
             if wide:
                 hint = '横向滚动查看更多列。' if lang == 'zh-CN' else 'Scroll across to see more columns.'
                 results.append(f'<p class="je-table-hint">{hint}</p>')
             results.append(f'<div class="table-scroll journal-table-scroll{wide}" role="region" tabindex="0" '
-                           f'aria-label="{label}"><table><thead><tr>{header}</tr></thead><tbody>'
+                           f'{name}><table {name}><thead><tr>{header}</tr></thead><tbody>'
                            + ''.join(body) + '</tbody></table></div>')
         elif item := LIST_ITEM.fullmatch(line):
             ordered = item[1].endswith('.')
@@ -178,9 +192,21 @@ def markdown(source, lang, root):
             while index < len(lines) and (item := LIST_ITEM.fullmatch(lines[index].strip())):
                 if item[1].endswith('.') != ordered:
                     break
-                items.append(f'<li>{inline(item[2])}</li>')
+                items.append(item[2])
                 index += 1
-            results.append(f'<{tag}{start_attr}>' + ''.join(items) + f'</{tag}>')
+            picks = [APP_PICK.fullmatch(item) for item in items] if not ordered else []
+            if picks and all(picks):
+                pick_items = []
+                for pick in picks:
+                    icon, label, target, description = pick.groups()
+                    pick_targets.add(target)
+                    pick_items.append(
+                        f'<li><a href="#{escape(target)}">{app_icon(icon, root, size=44)}'
+                        f'<span><strong>{escape(label)}</strong><span>{escape(description)}</span></span></a></li>'
+                    )
+                results.append('<ul class="je-app-picks" role="list">' + ''.join(pick_items) + '</ul>')
+            else:
+                results.append(f'<{tag}{start_attr}>' + ''.join(f'<li>{inline(item)}</li>' for item in items) + f'</{tag}>')
         elif line.startswith('>'):
             quote = []
             while index < len(lines) and lines[index].strip().startswith('>'):
@@ -202,6 +228,8 @@ def markdown(source, lang, root):
                 paragraph.append(lines[index].strip())
                 index += 1
             results.append(f'<p>{inline(" ".join(paragraph))}</p>')
+    if missing := pick_targets - anchor_ids:
+        raise ValueError('App recommendations must link to article headings: ' + ', '.join(sorted(missing)))
     return '\n'.join(results), tuple(headings)
 
 
