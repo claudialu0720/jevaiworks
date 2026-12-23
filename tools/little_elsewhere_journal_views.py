@@ -197,6 +197,9 @@ def pagination(page):
 def product_cta(page, *, app_store='', closing=False):
     t = COPY[page.lang]
     title, copy = (t['closing_title'], t['closing_copy']) if closing else (t['cta_title'], t['cta_copy'])
+    if page.article:
+        title = escape(page.article.cta_title) if page.article.cta_title else title
+        copy = escape(page.article.cta_copy) if page.article.cta_copy else copy
     placement = 'journal_closing' if closing else 'article_inline'
     link_label = t['discover'] if closing else t['cta_learn_more']
     return f'''<section class="je-product{' je-product-closing' if closing else ''}" aria-labelledby="je-product-title">
@@ -281,7 +284,7 @@ def table_of_contents(page):
         return ''
     title = COPY[page.lang]['contents']
     links = ''.join(f'<li class="je-toc-level-{level}"><a href="#{escape(anchor)}">{escape(label)}</a></li>'
-                    for level, anchor, label in headings)
+                    for level, anchor, label in headings if level <= page.article.toc_depth)
     return f'''<nav class="je-toc" aria-label="{title}">
   <p class="je-toc-title">{title}</p>
   <button class="je-toc-toggle" type="button" aria-expanded="true" aria-controls="je-toc-links" hidden>{title}</button>
@@ -296,8 +299,9 @@ def editorial_notes(page):
     references = ''
     if article.references:
         links = ''.join(f'<li><a href="{escape(url)}">{escape(title)}</a></li>' for title, url in article.references)
+        intro = f'<p>{escape(article.reference_intro)}</p>' if article.reference_intro else ''
         references = (f'<section class="je-references" aria-labelledby="je-references">'
-                      f'<h2 id="je-references">{escape(t["references"])}</h2><ol>{links}</ol></section>')
+                      f'<h2 id="je-references">{escape(t["references"])}</h2>{intro}<ol>{links}</ol></section>')
     return small_thing, references
 
 

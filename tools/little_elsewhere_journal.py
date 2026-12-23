@@ -213,6 +213,11 @@ class Article:
     app_store_url: str = ''
     inline_app_store: bool = False
     card_image: tuple = ()
+    keywords: str = ''
+    toc_depth: int = 3
+    cta_title: str = ''
+    cta_copy: str = ''
+    reference_intro: str = ''
 
     @property
     def path(self):
@@ -262,6 +267,9 @@ def read_article(path, root):
         if callout_headings:
             raise ValueError('The smallThing callout does not accept headings')
         product_cta = flag(data, 'productCta')
+        toc_depth = positive_int(data, 'tocDepth', 3)
+        if toc_depth not in (2, 3):
+            raise ValueError('tocDepth must be 2 or 3')
         inline_app_store = APP_STORE_MARKER in body
         if inline_app_store and (body.count(APP_STORE_MARKER) != 1 or not product_cta):
             raise ValueError('Use a single [!APPSTORE] marker in an article with productCta enabled')
@@ -288,6 +296,9 @@ def read_article(path, root):
             product_cta=product_cta, author_type=author_type,
             og_image_alt=optional_text(data, 'ogImageAlt') or (cover_alt if og_image == cover_image else ''),
             app_store_url=article_app_store_url(data), inline_app_store=inline_app_store, card_image=card_image,
+            keywords=optional_text(data, 'keywords'), toc_depth=toc_depth,
+            cta_title=optional_text(data, 'productCtaTitle'), cta_copy=optional_text(data, 'productCtaCopy'),
+            reference_intro=optional_text(data, 'referenceIntro'),
         )
     except ValueError as error:
         raise ValueError(f'{path.name}: {error}') from error
@@ -464,6 +475,8 @@ def structured_data(page, origin):
                       'logo': {'@type': 'ImageObject', 'url': origin + PUBLISHER_LOGO}},
         'datePublished': article.published_at, 'dateModified': article.updated_at or article.published_at,
     }
+    if article.keywords:
+        posting['keywords'] = article.keywords
     return {'@context': 'https://schema.org', '@graph': [posting, breadcrumb]}
 
 

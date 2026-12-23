@@ -20,7 +20,7 @@
   "publishedAt": "2026-12-18",
   "updatedAt": "2026-12-20",
   "draft": false,
-  "relatedArticles": ["why-we-turned-focus-into-fishing"],
+  "relatedArticles": ["aesthetic-study-timers-for-iphone", "why-we-turned-focus-into-fishing"],
   "smallThing": "Choose one task you have been putting off and one timer that suits the way you want to work. Try a short focus session before deciding whether the app belongs in your daily routine.",
   "productCta": true,
   "appStoreUrl": "https://apps.apple.com/us/app/little-elsewhere-focus-timer/id6817194286",
@@ -44,6 +44,8 @@
 Forest made an ordinary countdown feel like something worth looking after. Plant a tree, put your phone aside, and watch a little forest take shape over time. But growing trees is only one way to make the minutes you spend working feel meaningful.
 
 The difference isn't simply what you collect. It's what makes you want to begin, and what helps you get back to the work.
+
+If the look and feel of the timer matters most to you, our [guide to aesthetic study timers for iPhone](/little-elsewhere/en/journal/aesthetic-study-timers-for-iphone/) compares five approaches, from illustrated worlds to a minimalist desk clock.
 
 *The Little Elsewhere team publishes this guide. Jevai Works makes Little Elsewhere. Our comparison of the other apps draws on public US App Store listings and developer documentation. We did not independently test those apps.*
 

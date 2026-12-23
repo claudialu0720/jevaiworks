@@ -14,7 +14,7 @@ LINK = rf"\[([^\]\n]+)\]\(({DESTINATION})\)"
 IMAGE = re.compile(rf'!\[([^\]\n]*)\]\(({DESTINATION})(?: "([^"\n]+)")?\)')
 INLINE = re.compile(rf"{LINK}|\*\*(.+?)\*\*|\*(.+?)\*|`([^`]+)`")
 TABLE_DIVIDER = re.compile(r":?-{3,}:?")
-APP_PICK = re.compile(r"!\[\]\((/assets/[^\s)]+)\) \[([^\]]+)\]\(#([\w-]+)\) — (.+)")
+APP_PICK = re.compile(r"(?:!\[\]\((/assets/[^\s)]+)\) )?\[([^\]]+)\]\(#([\w-]+)\) — (.+)")
 APP_STORE_MARKER = '<!-- journal-inline-app-store -->'
 HAN = re.compile(r'[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\U00020000-\U0002fa1f]')
 
@@ -144,7 +144,14 @@ def markdown(source, lang, root):
                 raise ValueError('Use ## and ### body headings. The template supplies the article title.')
             if level == 3 and not headings:
                 raise ValueError('Start article sections at ## before adding ### subheadings.')
-            rendered = inline(heading[2])
+            content = heading[2]
+            heading_icon = IMAGE.match(content)
+            icon = ''
+            if heading_icon:
+                alt, url, _ = heading_icon.groups()
+                icon = app_icon(url, root, css_class='je-heading-icon', alt=alt, size=44)
+                content = content[heading_icon.end():].lstrip()
+            rendered = inline(content)
             title = unescape(re.sub(r'<[^>]+>', '', rendered))
             base = 'section-' + (re.sub(r'[\W_]+', '-', title.lower()).strip('-') or str(len(headings) + 1))
             identifier = base
@@ -154,11 +161,16 @@ def markdown(source, lang, root):
                 suffix += 1
             anchor_ids.add(identifier)
             headings.append((level, identifier, title))
-            results.append(f'<h{level} id="{escape(identifier)}" tabindex="-1">{rendered}</h{level}>')
+            results.append(f'<h{level} id="{escape(identifier)}" tabindex="-1">{icon}{rendered}</h{level}>')
             index += 1
         elif image := IMAGE.fullmatch(line):
-            results.append(image_figure(image, root))
+            figures = [image_figure(image, root)]
             index += 1
+            while index < len(lines) and (image := IMAGE.fullmatch(lines[index].strip())):
+                figures.append(image_figure(image, root))
+                index += 1
+            results.append(figures[0] if len(figures) == 1 else
+                           '<div class="je-screenshot-gallery">' + ''.join(figures) + '</div>')
         elif line == '[!APPSTORE]':
             results.append(APP_STORE_MARKER)
             index += 1
@@ -201,7 +213,7 @@ def markdown(source, lang, root):
                     icon, label, target, description = pick.groups()
                     pick_targets.add(target)
                     pick_items.append(
-                        f'<li><a href="#{escape(target)}">{app_icon(icon, root, size=44)}'
+                        f'<li><a href="#{escape(target)}">{app_icon(icon, root, size=44) if icon else ""}'
                         f'<span><strong>{escape(label)}</strong><span>{escape(description)}</span></span></a></li>'
                     )
                 results.append('<ul class="je-app-picks" role="list">' + ''.join(pick_items) + '</ul>')
