@@ -51,7 +51,7 @@ Choose UI-free artwork for editorial covers and illustrations. Use product scree
 
 Save approved artwork locally under `assets/little-elsewhere/`. Set `coverImage` to its root-relative URL and supply localized `coverImageAlt` and, if useful, `coverImageCaption`. Use a WebP cover and a proportionally resized `-800.webp` sibling, or list variants explicitly as `{"src":"/assets/path-800.webp","width":800}` entries in `coverVariants`. The build reads dimensions from WebP or PNG. For other image formats such as AVIF, provide `coverWidth` and `coverHeight`. The article header displays the full image at its original aspect ratio. Grid and featured images use fixed frames, so preview all three placements. `ogImage` and `ogImageAlt` can set a dedicated social image and its description.
 
-Set `featured: true` and a positive `featuredOrder` for each locale's choices. Lower values appear first. The product homepage displays up to three picks, and the Journal uses the first eligible pick as its lead story. The first set uses existing Little Elsewhere scenery and a studio interior. Conceptual cover art can replace these through frontmatter alone.
+Set `featured: true` and a positive `featuredOrder` for each locale's choices. Lower values appear first. The product homepage displays up to three picks, and the Journal uses the first eligible pick as its lead story. To override `featured` on the product homepage alone, set `homepageFeatured` to `true` or `false`. The homepage still uses `featuredOrder` for sorting.
 
 ## Preview drafts locally
 

@@ -206,7 +206,7 @@ def write_journal(journal, output):
     for lang in COPY:
         lang_root = route(lang)
         journal_url = f'{lang_root}journal/'
-        editorial = homepage_section(lang, journal.featured(lang), journal_url)
+        editorial = homepage_section(lang, journal.featured(lang, homepage=True), journal_url)
         pages[output / lang_root.strip('/') / 'index.html'] = landing(lang, editorial, journal.preview)
     for path, document in pages.items():
         path.parent.mkdir(parents=True, exist_ok=True)

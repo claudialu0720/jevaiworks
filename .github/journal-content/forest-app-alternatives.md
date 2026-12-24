@@ -17,6 +17,8 @@
   "cardImageAlt": "Nature-themed focus app icons arranged in a grid",
   "author": "Little Elsewhere Journal",
   "featured": false,
+  "homepageFeatured": true,
+  "featuredOrder": 3,
   "publishedAt": "2026-12-18",
   "updatedAt": "2026-12-20",
   "draft": false,

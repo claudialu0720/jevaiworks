@@ -196,6 +196,7 @@ class Article:
     published_at: str
     updated_at: str
     featured: bool
+    homepage_featured: bool
     featured_order: int
     draft: bool
     related_articles: tuple
@@ -282,6 +283,7 @@ def read_article(path, root):
         author_type = required_text(data, 'authorType', default_type)
         if author_type not in ('Organization', 'Person'):
             raise ValueError('authorType must be Organization or Person')
+        featured = flag(data, 'featured')
         return Article(
             title=required_text(data, 'title'), subtitle=required_text(data, 'subtitle'), slug=slug,
             translation_key=slug_text(data, 'translationKey'), language=language, category=category,
@@ -289,7 +291,8 @@ def read_article(path, root):
             seo_title=required_text(data, 'seoTitle'), meta_description=required_text(data, 'metaDescription'),
             cover_image=cover_image, cover_image_alt=cover_alt, cover_image_caption=optional_text(data, 'coverImageCaption'),
             og_image=og_image, author=author, reviewer=optional_text(data, 'reviewer'),
-            published_at=published_at, updated_at=updated_at, featured=flag(data, 'featured'),
+            published_at=published_at, updated_at=updated_at, featured=featured,
+            homepage_featured=flag(data, 'homepageFeatured', featured),
             featured_order=positive_int(data, 'featuredOrder', 999), draft=draft,
             related_articles=tuple(dict.fromkeys(related)), references=references(data), cover_width=cover_width,
             cover_height=cover_height, cover_srcset=cover_srcset, html=body, headings=headings,
@@ -364,8 +367,9 @@ class Journal:
             if missing:
                 raise ValueError(f'{article.path} has unknown relatedArticles: {", ".join(sorted(missing))}')
 
-    def featured(self, lang, limit=3, category='all'):
-        eligible = (article for article in self.articles if article.featured and article.language == lang
+    def featured(self, lang, limit=3, category='all', *, homepage=False):
+        eligible = (article for article in self.articles if article.language == lang
+                    and (article.homepage_featured if homepage else article.featured)
                     and (category == 'all' or article.category == category))
         return tuple(sorted(eligible, key=lambda article: article.featured_order))[:limit]
 
