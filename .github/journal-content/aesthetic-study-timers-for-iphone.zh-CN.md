@@ -121,7 +121,10 @@
 
 一只手绘小猫会在房间里陪你，房间也会慢慢有了你自己的样子。完成专注就能获得奖励，再换成家具。一盏灯、一把椅子，都是这段学习时光留下的痕迹。
 
-[查看 Cat On Chair 官方截图](https://apps.apple.com/us/app/cat-on-chair-pomodoro-timer/id6746562271) *手绘小猫和可以自己布置的房间 · 美国区 App Store*
+![Cat On Chair 的倒计时显示 24 分 40 秒，一只黑猫躺在绿色的椅子上。](/assets/little-elsewhere/journal/aesthetic-study-timers/cat-on-chair-focus.webp "有猫咪陪伴的倒计时。")
+![Cat On Chair 的花园里有风车和小猫，下方是选择猫咪和家具的面板。](/assets/little-elsewhere/journal/aesthetic-study-timers/cat-on-chair-room.webp "挑选猫咪，布置房间。")
+
+*截图来自 [Cat On Chair 美国区 App Store 页面](https://apps.apple.com/us/app/cat-on-chair-pomodoro-timer/id6746562271) · Ryan Yao*
 
 除了好看，它也能帮你安排学习：支持倒计时和正计时，可以管理任务、回看进度，还能限制容易分心的应用和网站。想找人一起学时，也可以进入共享专注房间。
 
@@ -137,7 +140,10 @@
 
 今天不必把整个项目做完，往前再走几步就好。看着旅人走过四季，即使不看倒计时，也能感受到时间的流逝。
 
-[查看 Focus Traveller 官方截图](https://apps.apple.com/us/app/focus-traveller-flow-timer/id1559730367) *旅人脚下的山路与沿途的四季风景 · 美国区 App Store*
+![Focus Traveller 的旅人站在蜿蜒的小路上，下方可设定本次专注目标和时长。](/assets/little-elsewhere/journal/aesthetic-study-timers/focus-traveller-session.webp "出发前，设定专注目标。")
+![Focus Traveller 的两位旅人分别走过蓝色的雪林和橙色的灌木丛。](/assets/little-elsewhere/journal/aesthetic-study-timers/focus-traveller-journey.webp "旅人眼中的四季风景。")
+
+*截图来自 [Focus Traveller 美国区 App Store 页面](https://apps.apple.com/us/app/focus-traveller-flow-timer/id1559730367) · WEI JEN CHEN*
 
 它支持倒计时和秒表，能记录学习时间，也可以和朋友结伴出发。如果已经有喜欢的学习歌单，还可以连接 Apple Music。
 
@@ -151,7 +157,10 @@
 
 TIDE 的界面很简洁，自然音、计时和休息功能都很容易找到。选一段雨声、海浪声或炉火声，配上番茄钟或倒计时。要是想一直读下去，也可以不设结束时间。
 
-[查看 TIDE 官方截图](https://apps.apple.com/us/app/tide-sleep-focus-meditation/id1077776989) *自然风景与简洁的专注计时界面 · 美国区 App Store*
+![TIDE 显示 25 分钟的专注计时，下方选中了海浪声和番茄钟模式。](/assets/little-elsewhere/journal/aesthetic-study-timers/tide-focus.webp "听着海浪声专注 25 分钟。")
+![TIDE 的声音库用圆角风景图展示乡野、雨声和森林等环境音。](/assets/little-elsewhere/journal/aesthetic-study-timers/tide-soundscape.webp "从风景里挑选环境音。")
+
+*截图来自 [TIDE 美国区 App Store 页面](https://apps.apple.com/us/app/tide-sleep-focus-meditation/id1077776989) · Moreless, Inc.*
 
 TIDE 不把学习时间做成游戏。它做的是给手头的事配上一点合适的声音。
 
@@ -165,7 +174,10 @@ TIDE 不把学习时间做成游戏。它做的是给手头的事配上一点合
 
 Zen Flip Clock 把这个想法带到了 iPhone 和 iPad 上。选一款简洁的钟面，打开全屏显示，手机或平板就成了桌面时钟。复古的翻页数字足够大，隔着书桌也看得清。
 
-[查看 Zen Flip Clock 官方截图](https://apps.apple.com/us/app/zen-flip-clock-minimal-timer/id1265404088) *全屏翻页时钟和番茄钟 · 美国区 App Store*
+![Zen Flip Clock 的蓝色数字钟和木纹翻页钟都显示 9 点 41 分。](/assets/little-elsewhere/journal/aesthetic-study-timers/zen-flip-clock-display.webp "数字钟与复古翻页钟。")
+![Zen Flip Clock 的深色番茄钟显示 30 分钟，白色秒表显示 5 秒。](/assets/little-elsewhere/journal/aesthetic-study-timers/zen-flip-clock-pomodoro.webp "番茄钟与正计时。")
+
+*截图来自 [Zen Flip Clock 美国区 App Store 页面](https://apps.apple.com/us/app/zen-flip-clock-minimal-timer/id1265404088) · Chaoyang Minimal Software Studio*
 
 除了显示时间，它还支持番茄钟和正计时，也有不同的主题和小组件可选。
 

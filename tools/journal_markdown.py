@@ -249,7 +249,9 @@ def markdown(source, lang, root):
 
 
 def reading_minutes(source, lang):
-    text = re.sub(rf'\]\({DESTINATION}\)', ']', source)
+    # Count visible captions without also counting image paths and alternative text.
+    text = IMAGE.sub(lambda image: image[3] or '', source)
+    text = re.sub(rf'\]\({DESTINATION}\)', ']', text)
     han = len(HAN.findall(text))
     words = len(re.findall(r"\b[\w]+(?:['’\-][\w]+)*\b", HAN.sub(' ', text)))
     return max(1, ceil(words / 220 + han / (450 if lang == 'zh-CN' else 350)))

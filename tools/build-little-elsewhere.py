@@ -169,6 +169,8 @@ def journal_shell(journal, page):
         main = render_article(page, badge, inline_app_store=inline_badge)
         if article.updated_at:
             style_version += f'-{article.updated_at}'
+        if 'class="je-screenshot-gallery"' in article.html:
+            style_version += '-gallery2'
     else:
         main = render_listing(page)
     main = '\n'.join(line.rstrip() for line in main.split('\n'))

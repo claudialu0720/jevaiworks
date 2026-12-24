@@ -121,7 +121,10 @@ If you have ever had a cat settle beside you while you work, the appeal of Cat O
 
 A hand-drawn cat keeps you company in a room that gradually becomes your own. Completing sessions earns rewards which can be exchanged for furnishings, so your study routine slowly takes on a visual history.
 
-[View Cat On Chair screenshots](https://apps.apple.com/us/app/cat-on-chair-pomodoro-timer/id6746562271) *A hand-drawn cat in a room you can furnish · US App Store*
+![A black cat lounges in a green chair below a 24:40 countdown in Cat On Chair.](/assets/little-elsewhere/journal/aesthetic-study-timers/cat-on-chair-focus.webp "A companion for the countdown.")
+![Cat On Chair shows a garden with a pinwheel above a panel for choosing cats and furnishings.](/assets/little-elsewhere/journal/aesthetic-study-timers/cat-on-chair-room.webp "Choosing a cat and decorating the room.")
+
+*Screenshots by Ryan Yao · [Cat On Chair on the US App Store](https://apps.apple.com/us/app/cat-on-chair-pomodoro-timer/id6746562271)*
 
 Unlike a purely decorative timer, Cat On Chair also provides useful structure: countdown and elapsed-time modes, task organization, progress records, and controls that limit distracting apps and websites. It offers shared focus rooms, too, for days when studying with someone else is more appealing than working alone.
 
@@ -137,7 +140,10 @@ Focus Traveller gives studying a sense of distance. Your illustrated character c
 
 There is an appealing rhythm to the concept: you do not need to finish an entire project today, only travel a little further. Seasonal environments and animated characters make the experience feel different from watching a set of numbers count down.
 
-[View Focus Traveller screenshots](https://apps.apple.com/us/app/focus-traveller-flow-timer/id1559730367) *A climber’s route through the seasons · US App Store*
+![A traveller stands on a winding trail above the Life Drawing goal and Go button in Focus Traveller.](/assets/little-elsewhere/journal/aesthetic-study-timers/focus-traveller-session.webp "Setting a goal at the start of the trail.")
+![Two Focus Traveller characters walk through snowy woods, one against blue trees and one among orange shrubs.](/assets/little-elsewhere/journal/aesthetic-study-timers/focus-traveller-journey.webp "The changing scenery along the way.")
+
+*Screenshots by WEI JEN CHEN · [Focus Traveller on the US App Store](https://apps.apple.com/us/app/focus-traveller-flow-timer/id1559730367)*
 
 The app supports both countdown and stopwatch timing, logs your study time and lets you take a journey alongside friends. It also connects with Apple Music for those who already have their own study playlist.
 
@@ -151,7 +157,10 @@ Not all aesthetic experiences are visual. Sometimes all you want is the sound of
 
 TIDE takes a restrained approach to design, placing nature sounds, simple timing and moments of rest at the center of the experience. Its library includes sounds inspired by the natural world, such as rain, the ocean and fireside ambience. You can pair audio with a Pomodoro session or choose a countdown or a timer without a predetermined end.
 
-[View TIDE screenshots](https://apps.apple.com/us/app/tide-sleep-focus-meditation/id1077776989) *Nature scenes and a quiet timer · US App Store*
+![TIDE pairs a 25-minute focus timer with the Ocean soundscape and Pomodoro mode.](/assets/little-elsewhere/journal/aesthetic-study-timers/tide-focus.webp "A 25-minute session with ocean sounds.")
+![TIDE’s soundscape library uses rounded pictures for sounds including Countryside, Rain and Forest.](/assets/little-elsewhere/journal/aesthetic-study-timers/tide-soundscape.webp "Browsing sounds by landscape.")
+
+*Screenshots by Moreless, Inc. · [TIDE on the US App Store](https://apps.apple.com/us/app/tide-sleep-focus-meditation/id1077776989)*
 
 Rather than creating a game around study time, TIDE makes it easier to create an atmosphere around the work itself.
 
@@ -165,7 +174,10 @@ A desk clock is one of the simplest objects in a workspace. It shows you the tim
 
 Zen Flip Clock brings that principle to an iPhone or iPad. Large, retro-inspired digits and a selection of minimalist clock faces turn the device into a digital desk accessory. Its full-screen design is especially appealing if you like the look of a quiet, uncluttered study desk.
 
-[View Zen Flip Clock screenshots](https://apps.apple.com/us/app/zen-flip-clock-minimal-timer/id1265404088) *A full-screen flip clock and Pomodoro timer · US App Store*
+![Zen Flip Clock shows 9:41 on a blue digital display and a wood-framed split-flap clock.](/assets/little-elsewhere/journal/aesthetic-study-timers/zen-flip-clock-display.webp "Digital and retro flip displays.")
+![Zen Flip Clock compares a dark 30-minute Pomodoro display with a white stopwatch showing five seconds.](/assets/little-elsewhere/journal/aesthetic-study-timers/zen-flip-clock-pomodoro.webp "Pomodoro and stopwatch modes.")
+
+*Screenshots by Chaoyang Minimal Software Studio · [Zen Flip Clock on the US App Store](https://apps.apple.com/us/app/zen-flip-clock-minimal-timer/id1265404088)*
 
 Beyond telling the time, the app offers Pomodoro sessions, elapsed-time tracking, themes and widgets. It is less about building a virtual world and more about making time itself a visible part of the room.
 
