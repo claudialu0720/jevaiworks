@@ -3,14 +3,8 @@
   "slug": "aesthetic-study-timers-for-iphone",
   "translationKey": "aesthetic-study-timers-for-iphone",
   "category": "app-guides",
-  "coverImage": "/assets/little-elsewhere/journal/aesthetic-study-timers-for-iphone-cover.webp",
+  "coverImage": "/assets/little-elsewhere/focus_fall_flower.png",
   "cardImage": "/assets/little-elsewhere/journal/aesthetic-study-timers-for-iphone-card.webp",
-  "coverVariants": [
-    {
-      "src": "/assets/little-elsewhere/journal/aesthetic-study-timers-for-iphone-cover-800.webp",
-      "width": 800
-    }
-  ],
   "publishedAt": "2026-12-23",
   "draft": false,
   "tocDepth": 2,
@@ -30,9 +24,9 @@
     "design"
   ],
   "keywords": "高颜值学习计时器, iPhone 学习计时器, 好看的番茄钟, 专注计时器, 自习计时器, 氛围感学习应用",
-  "coverImageAlt": "别境的三幅画面拼在一起，分别是彩虹下的垂钓者、瀑布旁的专注计时器和水下的鱼群",
+  "coverImageAlt": "别境的专注倒计时下，鲜花环绕的瀑布前有一位乘小船垂钓的人",
   "cardImageAlt": "别境的湖上垂钓、瀑布和水下风景",
-  "coverImageCaption": "水上垂钓、瀑布旁的专注和水面下的风景。图片由别境提供。",
+  "coverImageCaption": "在别境的瀑布旁度过一段专注时光。",
   "relatedArticles": [
     "forest-app-alternatives",
     "why-we-turned-focus-into-fishing"

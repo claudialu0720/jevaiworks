@@ -3,14 +3,8 @@
   "slug": "aesthetic-study-timers-for-iphone",
   "translationKey": "aesthetic-study-timers-for-iphone",
   "category": "app-guides",
-  "coverImage": "/assets/little-elsewhere/journal/aesthetic-study-timers-for-iphone-cover.webp",
+  "coverImage": "/assets/little-elsewhere/focus_fall_flower.png",
   "cardImage": "/assets/little-elsewhere/journal/aesthetic-study-timers-for-iphone-card.webp",
-  "coverVariants": [
-    {
-      "src": "/assets/little-elsewhere/journal/aesthetic-study-timers-for-iphone-cover-800.webp",
-      "width": 800
-    }
-  ],
   "publishedAt": "2026-12-23",
   "draft": false,
   "tocDepth": 2,
@@ -30,9 +24,9 @@
     "design"
   ],
   "keywords": "aesthetic study timer, aesthetic timer, aesthetic study timers, study timer aesthetic, aesthetic pomodoro timer, aesthetic study apps, cozy focus timer",
-  "coverImageAlt": "A Little Elsewhere montage of an angler under a rainbow, a waterfall focus timer, and fish beneath the surface",
+  "coverImageAlt": "The Little Elsewhere focus timer over a flower-lined waterfall and an angler in a small boat",
   "cardImageAlt": "Three Little Elsewhere scenes showing a lakeside angler, waterfall and underwater landscape",
-  "coverImageCaption": "Fishing, a waterfall focus session, and a view beneath the surface. Imagery by Little Elsewhere.",
+  "coverImageCaption": "A focus session by the waterfall in Little Elsewhere.",
   "relatedArticles": [
     "forest-app-alternatives",
     "why-we-turned-focus-into-fishing"
