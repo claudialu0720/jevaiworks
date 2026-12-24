@@ -171,6 +171,8 @@ def journal_shell(journal, page):
             style_version += f'-{article.updated_at}'
         if 'class="je-screenshot-gallery"' in article.html:
             style_version += '-gallery2'
+        if 'class="je-bibliography"' in article.html:
+            style_version += '-references'
     else:
         main = render_listing(page)
     main = '\n'.join(line.rstrip() for line in main.split('\n'))

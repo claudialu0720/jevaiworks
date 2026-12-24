@@ -41,6 +41,8 @@ For the existing HTTP and legal regression checks, run `node tools/preview.mjs` 
 
 To feature a quotation within an article, start a Markdown blockquote with `> [!PULLQUOTE]` and add the quotation on the following `>` lines. Use it in place of the quotation in the reading flow.
 
+For numbered citations, set `numberedReferences` to `true` and end the Markdown body with a heading, a blank line, and one consecutively numbered list of references. Paragraphs ending in `[1]` or `[1, 3]` will link to those entries. This format keeps journal titles, emphasis and research links in the manuscript. Leave the separate `references` array empty for this format. Set `showCardDate` to `true` to include the publication date beside reading time on listing cards.
+
 ## Translate an article
 
 Create a separate unpublished file in `.journal-drafts/` using the same `translationKey` and the other `language`. Set the translated title, subtitle, excerpt, metadata, image text, body, and callout. Each locale can have its own slug, publication date, feature status, and review schedule. Launch the local preview to test both language-switch destinations.

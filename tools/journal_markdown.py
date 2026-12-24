@@ -118,11 +118,37 @@ def image_figure(image, root, *, zoomable=False):
     return f'<figure{portrait}>{img}{caption_html}</figure>'
 
 
-def markdown(source, lang, root):
+def numbered_bibliography(source):
+    """Keep a final Markdown reference list intact and give each entry a stable target."""
+    body, _, bibliography = source.rstrip().rpartition('\n\n')
+    entries = []
+    for number, line in enumerate(bibliography.splitlines(), 1):
+        item = LIST_ITEM.fullmatch(line)
+        if not item or item[1] != f'{number}.':
+            raise ValueError('End the article with consecutively numbered references starting at 1')
+        entries.append(f'<li id="ref-{number}" tabindex="-1">{inline(item[2])}</li>')
+    return body, entries
+
+
+def paragraph_html(text, references):
+    citation = re.search(r'\[(\d+(?:, \d+)*)\]$', text) if references else None
+    if not citation:
+        return inline(text)
+    numbers = citation[1].split(', ')
+    if any(not 1 <= int(n) <= len(references) for n in numbers):
+        raise ValueError(f'Unknown reference in {citation[0]}')
+    links = ', '.join(f'<a href="#ref-{int(n)}">{n}</a>' for n in numbers)
+    return inline(text[:citation.start()]) + f'<span class="je-citation">[{links}]</span>'
+
+
+def markdown(source, lang, root, *, numbered_references=False):
     results = []
     headings = []
     anchor_ids = set()
     pick_targets = set()
+    references = []
+    if numbered_references:
+        source, references = numbered_bibliography(source)
     lines = source.splitlines()
     index = 0
 
@@ -133,7 +159,7 @@ def markdown(source, lang, root):
     def starts_block(position):
         line = lines[position].strip()
         return (HEADING.fullmatch(line) or LIST_ITEM.fullmatch(line) or line.startswith('>')
-                or IMAGE.fullmatch(line) or line == '[!APPSTORE]' or table_start(position))
+                or IMAGE.fullmatch(line) or line in ('[!APPSTORE]', '---') or table_start(position))
 
     while index < len(lines):
         line = lines[index].strip()
@@ -174,6 +200,9 @@ def markdown(source, lang, root):
             figures = [image_figure(item, root, zoomable=len(images) > 1) for item in images]
             results.append(figures[0] if len(figures) == 1 else
                            '<div class="je-screenshot-gallery">' + ''.join(figures) + '</div>')
+        elif line == '---':
+            results.append('<hr>')
+            index += 1
         elif line == '[!APPSTORE]':
             results.append(APP_STORE_MARKER)
             index += 1
@@ -242,7 +271,9 @@ def markdown(source, lang, root):
             while index < len(lines) and lines[index].strip() and not starts_block(index):
                 paragraph.append(lines[index].strip())
                 index += 1
-            results.append(f'<p>{inline(" ".join(paragraph))}</p>')
+            results.append(f'<p>{paragraph_html(" ".join(paragraph), references)}</p>')
+    if references:
+        results.append('<ol class="je-bibliography">' + ''.join(references) + '</ol>')
     if missing := pick_targets - anchor_ids:
         raise ValueError('App recommendations must link to article headings: ' + ', '.join(sorted(missing)))
     return '\n'.join(results), tuple(headings)

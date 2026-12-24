@@ -220,6 +220,7 @@ class Article:
     cta_title: str = ''
     cta_copy: str = ''
     reference_intro: str = ''
+    show_card_date: bool = False
 
     @property
     def path(self):
@@ -264,7 +265,7 @@ def read_article(path, root):
             card_image = (card_url, *dimensions, required_text(data, 'cardImageAlt'))
         og_image = optional_text(data, 'ogImage') or cover_image
         asset_path(root, og_image)
-        body, headings = markdown(source, language, root)
+        body, headings = markdown(source, language, root, numbered_references=flag(data, 'numberedReferences'))
         small_thing, callout_headings = markdown(optional_text(data, 'smallThing'), language, root)
         if callout_headings:
             raise ValueError('The smallThing callout does not accept headings')
@@ -304,6 +305,7 @@ def read_article(path, root):
             keywords=optional_text(data, 'keywords'), toc_depth=toc_depth,
             cta_title=optional_text(data, 'productCtaTitle'), cta_copy=optional_text(data, 'productCtaCopy'),
             reference_intro=optional_text(data, 'referenceIntro'),
+            show_card_date=flag(data, 'showCardDate'),
         )
     except ValueError as error:
         raise ValueError(f'{path.name}: {error}') from error

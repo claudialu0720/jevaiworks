@@ -114,6 +114,8 @@ def draft_mark(lang, article):
 def story_grid(lang, articles, *, excerpt=True, event='journal_article_clicked'):
     def card(article):
         summary = f'<p class="je-card-excerpt">{escape(article.excerpt)}</p>' if excerpt else ''
+        date = (display_date(lang, article.published_at) + ' · '
+                if excerpt and article.show_card_date and article.published_at else '')
         visual = cover(article, CARD_SIZES)
         if article.card_image:
             src, width, height, alt = article.card_image
@@ -125,7 +127,7 @@ def story_grid(lang, articles, *, excerpt=True, event='journal_article_clicked')
     <p class="je-kicker">{escape(category_label(lang, article.category))}{draft_mark(lang, article)}</p>
     <h3><a href="{escape(article.path)}" data-journal-event="{event}">{escape(article.title)}</a></h3>
     {summary}
-    <p class="je-reading-time">{read_time(lang, article)}</p>
+    <p class="je-reading-time">{date}{read_time(lang, article)}</p>
   </article>
 </li>'''
 
