@@ -69,10 +69,12 @@ def image(slug,alt,lazy=True,cls=''):
     responsive=f' srcset="{ASSET}{slug}{small}.webp {small_width}w, {ASSET}{slug}.webp {w}w" sizes="100vw"' if (p.parent/(slug+small+'.webp')).exists() else ''
     return f'<img class="{cls}" src="{ASSET}{slug}.webp"{responsive} width="{w}" height="{h}" alt="{escape(alt)}" '+('loading="lazy" decoding="async"' if lazy else 'fetchpriority="high"')+'>'
 
-def app_store_badge(lang, placement='', *, destination=APP_STORE_URL):
+def app_store_badge(lang, placement='', *, destination=APP_STORE_URL, article_slug=''):
     alt = '在 App Store 下载别境' if lang == 'zh-CN' else 'Download Little Elsewhere on the App Store'
     analytics = (f' data-journal-event="journal_app_store_clicked" data-cta-placement="{placement}"'
                  if placement else '')
+    if article_slug:
+        analytics += f' data-article-slug="{escape(article_slug)}"'
     return (f'<a class="app-store-badge" href="{escape(destination)}"{analytics}>'
             f'<img src="{APP_STORE_BADGE}" width="126" height="42" alt="{alt}"></a>')
 
@@ -153,12 +155,16 @@ def journal_shell(journal, page):
     current = 'page' if page.path == f'{lang_root}journal/' else 'location'
     header = site_header(lang, page.lang_urls, home_links(lang, current, f'{lang_root}#contact'))
     style_version = '8'
+    script_version = '3'
     if page.article:
         article = page.article
-        destination = article.app_store_url or APP_STORE_URL
+        store = {'destination': article.app_store_url or APP_STORE_URL}
+        if article.track_app_store_slug:
+            store['article_slug'] = article.slug
+            script_version = '4'
         placement = 'article_footer' if article.inline_app_store else 'article_inline'
-        badge = app_store_badge(lang, placement, destination=destination) if article.product_cta else ''
-        inline_badge = (app_store_badge(lang, 'article_inline', destination=destination)
+        badge = app_store_badge(lang, placement, **store) if article.product_cta else ''
+        inline_badge = (app_store_badge(lang, 'article_inline', **store)
                         if article.inline_app_store else '')
         main = render_article(page, badge, inline_app_store=inline_badge)
         if article.updated_at:
@@ -178,7 +184,7 @@ def journal_shell(journal, page):
 <link rel="stylesheet" href="{BASE}product.css?v=2">
 <link rel="stylesheet" href="{BASE}typography.css">
 <link rel="stylesheet" href="{BASE}journal.css?v={style_version}">
-{tag}<script defer src="{BASE}journal.js?v=3"></script>
+{tag}<script defer src="{BASE}journal.js?v={script_version}"></script>
 </head><body class="journal-page" data-journal-page="{page_type}">
 {header}
 {main}

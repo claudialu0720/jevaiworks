@@ -103,7 +103,7 @@ def table_cell(cell, root, *, row_header=False):
     return opening + app_icon(url, root, css_class='je-table-icon', alt=alt) + label + closing
 
 
-def image_figure(image, root):
+def image_figure(image, root, *, zoomable=False):
     alt, url, caption = image.groups()
     dimensions = image_dimensions(asset_path(root, url))
     if not dimensions or not all(dimensions):
@@ -111,9 +111,11 @@ def image_figure(image, root):
     width, height = dimensions
     caption_html = f'<figcaption>{inline(caption)}</figcaption>' if caption else ''
     portrait = ' class="je-portrait-figure"' if height > width else ''
-    return (f'<figure{portrait}><img src="{escape(url)}" alt="{escape(alt)}" '
-            f'width="{width}" height="{height}" loading="lazy" decoding="async">'
-            f'{caption_html}</figure>')
+    img = (f'<img src="{escape(url)}" alt="{escape(alt)}" '
+           f'width="{width}" height="{height}" loading="lazy" decoding="async">')
+    if zoomable:
+        img = f'<a href="{escape(url)}">{img}</a>'
+    return f'<figure{portrait}>{img}{caption_html}</figure>'
 
 
 def markdown(source, lang, root):
@@ -164,11 +166,12 @@ def markdown(source, lang, root):
             results.append(f'<h{level} id="{escape(identifier)}" tabindex="-1">{icon}{rendered}</h{level}>')
             index += 1
         elif image := IMAGE.fullmatch(line):
-            figures = [image_figure(image, root)]
+            images = [image]
             index += 1
             while index < len(lines) and (image := IMAGE.fullmatch(lines[index].strip())):
-                figures.append(image_figure(image, root))
+                images.append(image)
                 index += 1
+            figures = [image_figure(item, root, zoomable=len(images) > 1) for item in images]
             results.append(figures[0] if len(figures) == 1 else
                            '<div class="je-screenshot-gallery">' + ''.join(figures) + '</div>')
         elif line == '[!APPSTORE]':

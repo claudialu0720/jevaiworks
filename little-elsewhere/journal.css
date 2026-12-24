@@ -749,6 +749,24 @@
   border-radius: 3px;
 }
 
+.je-screenshot-gallery,
+.je-prose > p:has(> a[href^="https://apps.apple.com/"]:first-child + em:last-child) {
+  margin-block: clamp(24px, 4vw, 36px);
+  padding: clamp(16px, 3vw, 28px);
+  background: var(--je-wash);
+  border-radius: 3px;
+}
+
+.je-prose > p > a[href^="https://apps.apple.com/"]:first-child + em:last-child {
+  display: block;
+  margin-top: 6px;
+  color: var(--je-muted);
+  font-size: .8em;
+  font-style: normal;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
 .je-screenshot-gallery {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
@@ -758,6 +776,11 @@
 
 .je-screenshot-gallery figure {
   margin: 0;
+}
+
+.je-screenshot-gallery a {
+  display: block;
+  cursor: zoom-in;
 }
 
 .je-prose > .je-portrait-figure {

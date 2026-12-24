@@ -211,6 +211,7 @@ class Article:
     author_type: str
     og_image_alt: str
     app_store_url: str = ''
+    track_app_store_slug: bool = False
     inline_app_store: bool = False
     card_image: tuple = ()
     keywords: str = ''
@@ -296,6 +297,7 @@ def read_article(path, root):
             product_cta=product_cta, author_type=author_type,
             og_image_alt=optional_text(data, 'ogImageAlt') or (cover_alt if og_image == cover_image else ''),
             app_store_url=article_app_store_url(data), inline_app_store=inline_app_store, card_image=card_image,
+            track_app_store_slug=flag(data, 'trackAppStoreSlug'),
             keywords=optional_text(data, 'keywords'), toc_depth=toc_depth,
             cta_title=optional_text(data, 'productCtaTitle'), cta_copy=optional_text(data, 'productCtaCopy'),
             reference_intro=optional_text(data, 'referenceIntro'),

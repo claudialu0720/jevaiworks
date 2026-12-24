@@ -19,7 +19,7 @@ Every event includes `language` (`en` or `zh-CN`) and `source_page` (`homepage`,
 
 ## Privacy controls
 
-The custom fields describe interactions without revealing which article or category a person chose. Article slugs and category IDs were removed from the analytics payload. The implementation uses aggregate engagement signals and omits reader IDs, profile properties, diagnoses, and inferred health status.
+Article slugs are omitted by default. Both translations of the study timer guide set `trackAppStoreSlug` to include `article_slug=aesthetic-study-timers-for-iphone` only on `journal_app_store_clicked` for the inline and footer download badges. Page views, scroll events, references and competitor links do not send this field. The implementation omits category IDs, reader IDs, profile properties, diagnoses, and inferred health status.
 
 Journal pages configure GA4 with the corresponding language's Journal index URL, a shared title, and a generic first-party referrer. The browser omits the actual referrer when navigating away from any Journal page. GA4 analytics cookie storage is denied on Journal pages, so consent-mode pings can still provide counts subject to GA4's reporting and modeling limits. The Journal tag also denies advertising storage, advertising user data and advertising personalization, disables Google signals, and enables ad-click data redaction. [GA4 configuration](https://developers.google.com/analytics/devguides/collection/ga4/reference/config) · [Google consent mode](https://developers.google.com/tag-platform/security/concepts/consent-mode) · [Ad data redaction](https://developers.google.com/tag-platform/security/guides/consent#redact_ads_data)
 

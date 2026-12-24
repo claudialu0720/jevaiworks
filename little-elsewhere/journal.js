@@ -43,6 +43,9 @@
       source_page: page.journalPage,
     };
     if (details.ctaPlacement) properties.cta_placement = details.ctaPlacement;
+    if (event === 'journal_app_store_clicked' && details.articleSlug) {
+      properties.article_slug = details.articleSlug;
+    }
     if (scrollPercentage) properties.scroll_percentage = scrollPercentage;
     window.gtag('event', event, properties);
   }
