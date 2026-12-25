@@ -348,7 +348,7 @@ def render_article(page, app_store='', *, inline_app_store=''):
       <header class="je-article-header">
         <p class="je-kicker"><a href="{escape(category_url)}" data-journal-event="journal_category_selected">{escape(category_label(page.lang, article.category))}</a></p>
         <h1>{keep_phrases(article, title)}</h1>
-        <p class="je-standfirst">{escape(article.subtitle)}</p>
+        <p class="je-standfirst">{keep_phrases(article, escape(article.subtitle))}</p>
         {byline(page)}
       </header>
       <figure class="je-article-cover">{cover(article, ARTICLE_SIZES, lazy=False)}{caption}</figure>
