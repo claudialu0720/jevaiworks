@@ -6,7 +6,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const draftPreview = process.argv.includes('--journal-drafts');
 const overlay = path.join(root, '.preview', 'journal-site');
 const port = Number(process.env.PORT || 4173);
-const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.avif':'image/avif','.woff2':'font/woff2','.xml':'application/xml','.txt':'text/plain; charset=utf-8'};
+const types = {'.wav':'audio/wav','.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.avif':'image/avif','.woff2':'font/woff2','.xml':'application/xml','.txt':'text/plain; charset=utf-8'};
 if (draftPreview && !fs.existsSync(path.join(overlay, 'little-elsewhere', 'en', 'journal', 'index.html'))) {
   console.error('Generate the local draft preview first with python tools/build-little-elsewhere.py --journal-preview.');
   process.exit(1);

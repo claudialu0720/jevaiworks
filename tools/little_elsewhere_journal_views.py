@@ -2,6 +2,7 @@
 
 from datetime import date
 from html import escape
+import re
 
 from journal_markdown import APP_STORE_MARKER
 from little_elsewhere_journal import CATEGORIES, SEO
@@ -111,6 +112,15 @@ def draft_mark(lang, article):
     return f'<span class="je-draft">{COPY[lang]["draft"]}</span>' if article.draft else ''
 
 
+def keep_phrases(article, html):
+    """Group editorial phrases in visible text, leaving attributes and link targets alone."""
+    if not article.keep_together:
+        return html
+    terms = '|'.join(re.escape(escape(term)) for term in article.keep_together)
+    return re.sub(r'<[^>]+>|(' + terms + ')',
+                  lambda m: f'<span class="je-term">{m[1]}</span>' if m[1] else m[0], html)
+
+
 def story_grid(lang, articles, *, excerpt=True, event='journal_article_clicked'):
     def card(article):
         summary = f'<p class="je-card-excerpt">{escape(article.excerpt)}</p>' if excerpt else ''
@@ -121,7 +131,7 @@ def story_grid(lang, articles, *, excerpt=True, event='journal_article_clicked')
             src, width, height, alt = article.card_image
             visual = (f'<img src="{escape(src)}" width="{width}" height="{height}"'
                       f' alt="{escape(alt)}" decoding="async" loading="lazy">')
-        return f'''<li class="je-card">
+        return keep_phrases(article, f'''<li class="je-card">
   <article>
     <div class="je-card-visual">{visual}</div>
     <p class="je-kicker">{escape(category_label(lang, article.category))}{draft_mark(lang, article)}</p>
@@ -129,7 +139,7 @@ def story_grid(lang, articles, *, excerpt=True, event='journal_article_clicked')
     {summary}
     <p class="je-reading-time">{date}{read_time(lang, article)}</p>
   </article>
-</li>'''
+</li>''')
 
     return '<ul class="je-grid" role="list">' + '\n'.join(card(article) for article in articles) + '</ul>'
 
@@ -326,6 +336,10 @@ def render_article(page, app_store='', *, inline_app_store=''):
     caption = f'<figcaption>{escape(article.cover_image_caption)}</figcaption>' if article.cover_image_caption else ''
     cta = product_cta(page, app_store=app_store) if article.product_cta else ''
     body = article.html.replace(APP_STORE_MARKER, f'<div class="je-inline-store">{inline_app_store}</div>')
+    title = escape(article.title)
+    if article.keep_together and page.lang == 'zh-CN' and '，' in title:
+        first, last = title.split('，', 1)
+        title = f'<span class="je-title-phrase">{first}，</span><span class="je-title-phrase">{last}</span>'
     return f'''<main class="je-main" id="main">
   {preview_banner(page)}
   <div class="je-wrap">
@@ -333,16 +347,16 @@ def render_article(page, app_store='', *, inline_app_store=''):
     <article class="je-article">
       <header class="je-article-header">
         <p class="je-kicker"><a href="{escape(category_url)}" data-journal-event="journal_category_selected">{escape(category_label(page.lang, article.category))}</a></p>
-        <h1>{escape(article.title)}</h1>
+        <h1>{keep_phrases(article, title)}</h1>
         <p class="je-standfirst">{escape(article.subtitle)}</p>
         {byline(page)}
       </header>
       <figure class="je-article-cover">{cover(article, ARTICLE_SIZES, lazy=False)}{caption}</figure>
       <div class="je-reading-layout">
-        {toc}
+        {keep_phrases(article, toc)}
         <div class="je-reading-column">
           <div class="je-prose" data-journal-reading>
-            {body}
+            {keep_phrases(article, body)}
             {small_thing}
           </div>
           {cta}

@@ -156,6 +156,7 @@ def journal_shell(journal, page):
     header = site_header(lang, page.lang_urls, home_links(lang, current, f'{lang_root}#contact'))
     style_version = '8'
     script_version = '3'
+    sound_styles = sound_script = ''
     if page.article:
         article = page.article
         store = {'destination': article.app_store_url or APP_STORE_URL}
@@ -173,8 +174,15 @@ def journal_shell(journal, page):
             style_version += '-gallery2'
         if 'class="je-bibliography"' in article.html:
             style_version += '-references'
+        if any(marker in article.html for marker in ('data-noise-player', 'je-spectrum', 'je-reading-break')):
+            sound_styles = f'<link rel="stylesheet" href="{BASE}journal-sound.css">\n'
+            script_version = '5'
+        if 'data-noise-player' in article.html:
+            sound_script = f'<script defer src="{BASE}noise-player.js"></script>\n'
     else:
         main = render_listing(page)
+    if 'class="je-term"' in main:
+        style_version += '-terms'
     main = '\n'.join(line.rstrip() for line in main.split('\n'))
     page_type = 'article' if page.article else ('journal' if page.category == 'all' else 'category')
     tag = '' if page.preview else journal_google_tag(page.journal_url)
@@ -188,8 +196,8 @@ def journal_shell(journal, page):
 <link rel="stylesheet" href="{BASE}product.css?v=2">
 <link rel="stylesheet" href="{BASE}typography.css">
 <link rel="stylesheet" href="{BASE}journal.css?v={style_version}">
-{tag}<script defer src="{BASE}journal.js?v={script_version}"></script>
-</head><body class="journal-page" data-journal-page="{page_type}">
+{sound_styles}{tag}<script defer src="{BASE}journal.js?v={script_version}"></script>
+{sound_script}</head><body class="journal-page" data-journal-page="{page_type}">
 {header}
 {main}
 {site_footer(lang, 'journal')}

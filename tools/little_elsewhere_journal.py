@@ -8,6 +8,7 @@ import re
 from urllib.parse import urlsplit
 
 from journal_markdown import APP_STORE_MARKER, asset_path, image_dimensions, markdown, reading_minutes, safe_url
+from journal_sound import sound_components
 
 
 LANGUAGES = ('zh-CN', 'en')
@@ -221,6 +222,7 @@ class Article:
     cta_copy: str = ''
     reference_intro: str = ''
     show_card_date: bool = False
+    keep_together: tuple = ()
 
     @property
     def path(self):
@@ -265,7 +267,11 @@ def read_article(path, root):
             card_image = (card_url, *dimensions, required_text(data, 'cardImageAlt'))
         og_image = optional_text(data, 'ogImage') or cover_image
         asset_path(root, og_image)
-        body, headings = markdown(source, language, root, numbered_references=flag(data, 'numberedReferences'))
+        terms = list_field(data, 'keepTogether')
+        if not all(isinstance(term, str) and term.strip() for term in terms):
+            raise ValueError('keepTogether requires non-empty phrases')
+        body, headings = markdown(source, language, root, numbered_references=flag(data, 'numberedReferences'),
+                                  components=sound_components(root, language, product_url(language), slug))
         small_thing, callout_headings = markdown(optional_text(data, 'smallThing'), language, root)
         if callout_headings:
             raise ValueError('The smallThing callout does not accept headings')
@@ -306,6 +312,7 @@ def read_article(path, root):
             cta_title=optional_text(data, 'productCtaTitle'), cta_copy=optional_text(data, 'productCtaCopy'),
             reference_intro=optional_text(data, 'referenceIntro'),
             show_card_date=flag(data, 'showCardDate'),
+            keep_together=tuple(terms),
         )
     except ValueError as error:
         raise ValueError(f'{path.name}: {error}') from error

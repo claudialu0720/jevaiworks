@@ -28,7 +28,8 @@
   "productCta": false,
   "relatedArticles": [
     "aesthetic-study-timers-for-iphone"
-  ]
+  ],
+  "updatedAt": "2026-12-25"
 }
 ---
 
@@ -38,7 +39,8 @@ The paragraph you’ve just read three times? You couldn’t say what it was abo
 
 You reach for your headphones. Would brown noise help? Or would you be better off with white noise?
 
-**If the hiss of white noise keeps catching your ear, try the lower rumble of brown noise. If you can still follow every word of a nearby conversation, try white noise at a low volume. In a quiet room, give the page a few minutes on its own.** Research gives us little reason to expect either sound to win every time. [1, 2]
+> [!ANSWER]
+> Neither brown noise nor white noise is universally better for studying. Brown noise has a deeper, softer sound that some people find more comfortable. White noise has a brighter sound that may help mask distracting conversations. For demanding reading tasks, a quiet environment is also worth trying. [1, 2, 5]
 
 ## What’s the difference between brown noise and white noise?
 
@@ -48,12 +50,16 @@ That’s roughly what it feels like to go from white noise to brown noise. The w
 
 The color describes how a sound’s power is distributed across frequencies. White noise has equal average power in equal-width frequency bands. Brown noise gives much more weight to low frequencies. Pink noise falls somewhere in between. [1, 3]
 
+[!NOISE_SPECTRUM]
+
 | Sound | What you might hear | When to try it |
 | --- | --- | --- |
 | White noise | A bright, steady hiss, like radio static | Nearby voices keep slipping into your reading |
 | Brown noise | A low, continuous rush, like distant rapids | The higher hiss of white noise bothers you |
 | Pink noise | A softer hiss with some brightness left | White sounds sharp and brown feels too heavy |
 | No added sound | The room as it is | You already have a quiet seat and a demanding page |
+
+[!NOISE_PLAYER]
 
 ## Why can you read through a busy café but lose your place in a quiet library?
 
@@ -99,6 +105,8 @@ Take a break between passages. After all three rounds, count your marks and chec
 
 If one passage was much easier, or the café emptied halfway through, try again another day in a different order. A perfectly useful result might be *brown noise on the train, nothing at my desk*.
 
+[!READING_BREAK]
+
 ## A few more questions about studying with sound
 
 ### Is brown noise better than white noise for memorizing?
@@ -122,8 +130,6 @@ Sometimes moving two tables away is enough.
 Read to the end of the page. See if you can tell someone what it said. It’s fine if you never find out whether he took the apartment.
 
 ---
-
-*If you’d like a little water in the background, [Little Elsewhere](https://jevaiworks.com/little-elsewhere/en/) pairs a focus timer with a quiet fishing scene and nature sounds. Pick a spot by the water and give the next few pages ten minutes.*
 
 [Discover five study timers for iPhone](https://jevaiworks.com/little-elsewhere/en/journal/aesthetic-study-timers-for-iphone/)
 

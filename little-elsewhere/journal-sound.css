@@ -1,0 +1,348 @@
+/* The plot and the listening controls share the same three inks. */
+.je-white { --sound: #709eae; }
+.je-pink { --sound: #c38b9d; }
+.je-brown { --sound: #a17c60; }
+
+.je-prose > :is(.je-spectrum, .je-listen, .je-reading-break) {
+  margin-block: 2em;
+}
+
+.je-prose :is(.je-spectrum, .je-listen) h3 {
+  font-size: clamp(24px, 3vw, 31px);
+  margin: 0 0 .3em;
+}
+
+/* Only the geometry scales. Axis text, labels and the legend stay at reading size. */
+.je-spectrum {
+  --left: 2.4em;
+  --right: 7.5em;
+  color: var(--je-muted);
+  font-size: clamp(14px, 1.5vw, 16px);
+  line-height: 1.45;
+  letter-spacing: normal;
+}
+
+.je-spectrum:lang(zh) {
+  --right: 6.4em;
+}
+
+.je-spectrum h3 {
+  color: var(--je-ink);
+}
+
+.je-psd {
+  margin-top: 1.5em;
+}
+
+.je-plot {
+  position: relative;
+  margin: 1.9em var(--right) 0 var(--left);
+  height: clamp(188px, 29vw, 275px);
+}
+
+.je-plot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.je-plot path {
+  vector-effect: non-scaling-stroke;
+  fill: none;
+  stroke: var(--sound);
+  stroke-width: 2.5px;
+  stroke-linecap: round;
+}
+
+.je-plot .je-gridlines {
+  stroke: var(--je-line);
+  stroke-width: 1px;
+  stroke-opacity: .72;
+}
+
+.je-curve, .je-x-ticks span, .je-y-ticks span {
+  position: absolute;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.je-curve {
+  left: calc(100% + 1em);
+  transform: translateY(-50%);
+  font-weight: var(--heading-weight);
+  color: var(--je-ink);
+}
+
+.je-curve::before {
+  content: "";
+  position: absolute;
+  right: calc(100% + 1em - 3.5px);
+  top: calc(50% - 3.5px);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sound);
+}
+
+.je-curve small {
+  display: block;
+  font-size: max(.87em, 12px);
+  font-weight: 400;
+  color: var(--je-muted);
+}
+
+.je-x-ticks span {
+  top: calc(100% + .35em);
+  transform: translateX(-50%);
+}
+
+.je-y-ticks span {
+  right: calc(100% + .55em);
+  transform: translateY(-50%);
+}
+
+.je-frequency {
+  text-align: center;
+  margin: 2.4em var(--right) 0 var(--left);
+}
+
+.je-prose .je-spectrum figcaption {
+  text-align: start;
+  margin-top: 1.25em;
+  font-size: 1.04em;
+  line-height: 1.65;
+  color: var(--je-ink);
+}
+
+.je-spectrum figcaption small {
+  display: block;
+  font-size: .91em;
+  color: var(--je-muted);
+  margin-bottom: .5em;
+}
+
+.je-prose .je-listen {
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+
+.je-listen > p, .je-listen noscript {
+  font-size: clamp(16px, 1.8vw, 18px);
+}
+
+.je-prose .je-listen > p:lang(zh),
+.je-spectrum:lang(zh) figcaption,
+.je-spectrum:lang(zh) figcaption small,
+.je-prose .je-spectrum + .journal-table-scroll :is(td, th):lang(zh),
+.je-prose .je-reading-break p:lang(zh) {
+  text-wrap: balance;
+}
+
+.je-prose .je-spectrum + .journal-table-scroll table:lang(en) {
+  overflow-wrap: normal;
+}
+
+@media (min-width: 601px) {
+  .je-spectrum + .journal-table-scroll th[scope="row"]:lang(zh) {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 400px) {
+  .je-spectrum + .journal-table-scroll :is(th, td):lang(en) {
+    padding-inline: 5px;
+  }
+}
+
+[data-noise-controls] {
+  margin-top: 1.1em;
+  border-top: 1px solid var(--je-line);
+}
+
+.je-listen button {
+  display: grid;
+  grid-template-columns: 44px max-content minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(12px, 2.2vw, 21px);
+  width: 100%;
+  padding: 14px clamp(4px, 1.5vw, 17px);
+  border: 0;
+  border-bottom: 1px solid var(--je-line);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--heading-weight);
+  text-align: start;
+  cursor: pointer;
+  appearance: none;
+}
+
+.je-listen small, .je-prose .je-listen-hint, .je-listen [role="status"] {
+  display: block;
+  color: var(--je-muted);
+  font-size: clamp(14px, 1.5vw, 16px);
+  font-weight: 400;
+}
+
+.je-disc {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--sound);
+  fill: var(--je-ink);
+}
+
+.je-wave {
+  width: min(100%, 220px);
+  justify-self: end;
+  stroke: var(--sound);
+  stroke-linecap: round;
+  stroke-width: 2.35;
+}
+
+.je-listen .je-pause, .je-listen [aria-pressed="true"] .je-play {
+  display: none;
+}
+
+.je-listen [aria-pressed="true"] {
+  background: color-mix(in srgb, var(--sound) 11%, transparent);
+}
+
+.je-listen [aria-pressed="true"] .je-disc {
+  background: color-mix(in srgb, var(--sound) 78%, var(--je-ink));
+  fill: white;
+}
+
+.je-listen [aria-pressed="true"] .je-pause {
+  display: block;
+}
+
+.je-listen [aria-busy="true"] {
+  cursor: progress;
+}
+
+.je-listen [aria-busy="true"] .je-disc {
+  border-style: dashed;
+}
+
+@media (hover: hover) {
+  .je-listen button[aria-pressed="false"]:hover {
+    background: color-mix(in srgb, var(--sound) 8%, transparent);
+  }
+}
+
+.je-volume, .je-volume label {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  font-size: 1rem;
+}
+
+.je-volume {
+  margin: .65em 0 .1em;
+}
+
+.je-volume label {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.je-volume input {
+  min-width: 0;
+  flex: 1;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--je-accent);
+  cursor: pointer;
+}
+
+@supports selector(input::-webkit-slider-thumb) {
+  .je-volume input {
+    appearance: none;
+    background: transparent;
+  }
+
+  .je-volume input::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--je-line);
+  }
+
+  .je-volume input::-webkit-slider-thumb {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    margin-top: -7px;
+    border-radius: 50%;
+    background: var(--je-accent);
+  }
+}
+
+.je-volume output {
+  width: 3em;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.je-listen .je-listen-note {
+  display: grid;
+}
+
+.je-listen-note p {
+  grid-area: 1 / 1;
+}
+
+.je-listen-note [role="status"]:not(:empty) + .je-listen-hint {
+  visibility: hidden;
+}
+
+@media (scripting: none) {
+  .je-listen [data-noise-controls], .je-listen .je-listen-note { display: none; }
+}
+
+.je-reading-break {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  background: color-mix(in srgb, var(--je-wash) 55%, var(--je-paper));
+  font-size: clamp(16px, 1.55vw, 18px);
+  line-height: 1.55;
+}
+
+.je-reading-break img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 43% center;
+}
+
+.je-reading-break > div {
+  padding: clamp(18px, 2.5vw, 28px);
+  align-self: center;
+}
+
+.je-reading-break h3 {
+  font-size: clamp(21px, 2.2vw, 26px);
+  margin: 0 0 .45em;
+}
+
+.je-prose .je-reading-break .je-text-link {
+  margin-top: .4em;
+  font-size: 1.02em;
+}
+
+.je-reading-break small {
+  display: block;
+  color: var(--je-muted);
+}
+
+@media (max-width: 630px) {
+  .je-x-ticks span:nth-child(even) { display: none; }
+  .je-frequency { margin-inline: 0; }
+  .je-reading-break { grid-template-columns: minmax(0, 1fr); }
+  .je-reading-break img { height: auto; }
+  .je-listen button { padding-block: 11px; }
+}

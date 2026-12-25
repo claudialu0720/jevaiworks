@@ -141,8 +141,9 @@ def paragraph_html(text, references):
     return inline(text[:citation.start()]) + f'<span class="je-citation">[{links}]</span>'
 
 
-def markdown(source, lang, root, *, numbered_references=False):
+def markdown(source, lang, root, *, numbered_references=False, components=None):
     results = []
+    components = components or {}
     headings = []
     anchor_ids = set()
     pick_targets = set()
@@ -159,7 +160,7 @@ def markdown(source, lang, root, *, numbered_references=False):
     def starts_block(position):
         line = lines[position].strip()
         return (HEADING.fullmatch(line) or LIST_ITEM.fullmatch(line) or line.startswith('>')
-                or IMAGE.fullmatch(line) or line in ('[!APPSTORE]', '---') or table_start(position))
+                or IMAGE.fullmatch(line) or line in ('[!APPSTORE]', '---') or line in components or table_start(position))
 
     while index < len(lines):
         line = lines[index].strip()
@@ -200,6 +201,9 @@ def markdown(source, lang, root, *, numbered_references=False):
             figures = [image_figure(item, root, zoomable=len(images) > 1) for item in images]
             results.append(figures[0] if len(figures) == 1 else
                            '<div class="je-screenshot-gallery">' + ''.join(figures) + '</div>')
+        elif line in components:
+            results.append(components[line]())
+            index += 1
         elif line == '---':
             results.append('<hr>')
             index += 1
@@ -256,6 +260,13 @@ def markdown(source, lang, root, *, numbered_references=False):
             while index < len(lines) and lines[index].strip().startswith('>'):
                 quote.append(lines[index].strip()[1:].lstrip())
                 index += 1
+            if quote[0] == '[!ANSWER]':
+                if len(quote) < 2:
+                    raise ValueError('Provide a paragraph after [!ANSWER]')
+                label = '简单来说' if lang == 'zh-CN' else 'The short answer'
+                answer = paragraph_html(' '.join(quote[1:]), references)
+                results.append(f'<aside class="je-answer"><strong>{label}</strong><p>{answer}</p></aside>')
+                continue
             pull_quote = quote[0] == '[!PULLQUOTE]'
             if pull_quote:
                 quote = quote[1:]

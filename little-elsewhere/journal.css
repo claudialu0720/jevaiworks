@@ -508,6 +508,33 @@
   margin-top: 15px;
 }
 
+.je-term {
+  white-space: nowrap;
+}
+
+.je-main h1:has(.je-title-phrase) {
+  font-size: clamp(23px, min(7.2vw, 4vw + 14px), 56px);
+}
+
+.je-title-phrase {
+  display: block;
+  text-wrap: balance;
+}
+
+.je-card:has(.je-term) :is(h3, .je-card-excerpt):lang(zh),
+.je-article-header:has(.je-title-phrase) .je-standfirst {
+  text-wrap: balance;
+}
+
+@media (max-width: 600px) {
+  .je-main:has(.je-title-phrase) .je-breadcrumbs li:last-child {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+  }
+}
+
 .je-standfirst {
   max-width: 53ch;
   margin: 18px auto 0;
@@ -655,6 +682,20 @@
   border: 0;
   border-top: 1px solid var(--je-line);
   margin-top: 2em;
+}
+
+.je-answer {
+  border-inline-start: 3px solid var(--je-line);
+  padding: .1em 0 .1em 1em;
+  margin-block: 1.65em;
+}
+
+.je-answer > strong {
+  display: block;
+  margin-bottom: .4em;
+  font-size: .85em;
+  font-weight: var(--heading-weight);
+  color: var(--je-muted);
 }
 
 .je-citation {

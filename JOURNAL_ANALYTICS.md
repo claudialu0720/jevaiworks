@@ -14,10 +14,16 @@ The bilingual website uses Google Analytics 4. Little Elsewhere uses its existin
 | `journal_related_article_clicked` | Activates a related story from an article | |
 | `journal_product_cta_clicked` | Activates the text link to the product homepage from the Journal or an article | `cta_placement` |
 | `journal_app_store_clicked` | Activates the App Store badge on a product homepage or in an article | `cta_placement` |
+| `journal_noise_play` | Starts or resumes a noise sample from silence | `article_slug`, `noise_type` |
+| `journal_noise_switch` | Starts a different sample after stopping the previous one | `article_slug`, `noise_type` |
+| `journal_noise_pause` | Pauses the current sample with its button | `article_slug`, `noise_type` |
+| `journal_product_cta_click` | Opens the localized product page from the reading experiment | `article_slug`, `cta_placement` |
 
 Every event includes `language` (`en` or `zh-CN`) and `source_page` (`homepage`, `journal`, `category`, or `article`) and routes to the Little Elsewhere stream. CTA placements are `homepage_hero`, `homepage_closing`, `journal_closing`, `article_inline`, and `article_footer`. An article with a badge in its body records that badge as `article_inline` and its closing badge as `article_footer`. The App Store event measures intent at the click. An install happens in the store and requires a separate measurement source.
 
 ## Privacy controls
+
+The listening comparison and reading experiment opt in to the article slug on these four interactions. The player only sends the selected color (`white`, `pink` or `brown`). It does not report volume, listening time, load errors, or automatic loop boundaries. A switch sends a single event. The reading experiment uses `article_inline` and keeps the existing `journal_product_cta_clicked` event for other placements separate.
 
 Article slugs are omitted by default. Both translations of the study timer guide set `trackAppStoreSlug` to include `article_slug=aesthetic-study-timers-for-iphone` only on `journal_app_store_clicked` for the inline and footer download badges. Page views, scroll events, references and competitor links do not send this field. The implementation omits category IDs, reader IDs, profile properties, diagnoses, and inferred health status.
 

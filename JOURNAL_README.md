@@ -43,6 +43,18 @@ To feature a quotation within an article, start a Markdown blockquote with `> [!
 
 For numbered citations, set `numberedReferences` to `true` and end the Markdown body with a heading, a blank line, and one consecutively numbered list of references. Paragraphs ending in `[1]` or `[1, 3]` will link to those entries. This format keeps journal titles, emphasis and research links in the manuscript. Leave the separate `references` array empty for this format. Set `showCardDate` to `true` to include the publication date beside reading time on listing cards.
 
+### Sound & Space blocks
+
+Place each of these markers on its own line between blank lines in either language. The build in `tools/journal_sound.py` supplies localized text, the idealized logarithmic SVG and the product destination. Only pages with a player request the player script.
+
+- `[!NOISE_SPECTRUM]` shows the three idealized power spectral densities normalized at 125 Hz.
+- `[!NOISE_PLAYER]` lets readers compare locally hosted samples with one shared volume control. Waveform thumbnails use the first 480 samples of each file. No audio is fetched until a reader selects a track.
+- `[!READING_BREAK]` pairs the existing lakeside illustration with the localized product page. Leave `productCta` off for this placement.
+
+For a short answer, put `> [!ANSWER]` above a quoted paragraph. Numbered citations at the end of the paragraph follow the same rules as in the body. In Chinese, `keepTogether` can list short expressions that should stay on one line. When supplied, the article title can break into two groups at its first Chinese comma.
+
+The three WAVs under `assets/little-elsewhere/journal/noise/` come from separate nonmusical Sound generations. They were mixed to mono, equalized for the intended spectra, looped with a half-second equal-power overlap and matched to −25 LUFS. Each is 10 seconds of 32 kHz 16-bit PCM. A fit of mean power density in sixth-octave bands from 125 Hz through roughly 11 kHz measured +0.002, −3.014 and −6.036 dB per octave for white, pink and brown respectively. True peaks were −14.0, −12.3 and −10.0 dBTP. Check both the file spectra and the browser output when replacing samples.
+
 ## Translate an article
 
 Create a separate unpublished file in `.journal-drafts/` using the same `translationKey` and the other `language`. Set the translated title, subtitle, excerpt, metadata, image text, body, and callout. Each locale can have its own slug, publication date, feature status, and review schedule. Launch the local preview to test both language-switch destinations.
@@ -76,4 +88,4 @@ After approval, move a local manuscript into `.github/journal-content/`, set `pu
 ## SEO and analytics
 
 - Production pages use self-canonicals on `https://jevaiworks.com`, Open Graph and X/Twitter metadata, and reciprocal `hreflang` for live equivalents. Published articles include `BlogPosting` and `BreadcrumbList` data. Empty category pages are navigable with `noindex`; the sitemap includes the two Journal indexes, populated category and pagination routes, and published articles.
-- Journal analytics use the existing Little Elsewhere GA4 stream. See the [event and privacy reference](JOURNAL_ANALYTICS.md) for the eight events, their allowed properties, and the GA4 settings to verify before release.
+- Journal analytics use the existing Little Elsewhere GA4 stream. See the [event and privacy reference](JOURNAL_ANALYTICS.md) for the events, their allowed properties, and the GA4 settings to verify before release.

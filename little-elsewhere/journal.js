@@ -33,6 +33,7 @@
     'journal_article_clicked',
     'journal_related_article_clicked',
     'journal_product_cta_clicked',
+    'journal_product_cta_click',
     'journal_app_store_clicked',
   ]);
 
@@ -43,7 +44,8 @@
       source_page: page.journalPage,
     };
     if (details.ctaPlacement) properties.cta_placement = details.ctaPlacement;
-    if (event === 'journal_app_store_clicked' && details.articleSlug) {
+    if (details.noiseType) properties.noise_type = details.noiseType;
+    if ((details.noiseType || event === 'journal_product_cta_click' || event === 'journal_app_store_clicked') && details.articleSlug) {
       properties.article_slug = details.articleSlug;
     }
     if (scrollPercentage) properties.scroll_percentage = scrollPercentage;
@@ -69,6 +71,12 @@
 
   const reading = document.querySelector('[data-journal-reading]');
   if (!reading) return;
+
+  reading.addEventListener('journal:noise', ({ target, detail }) => {
+    if (!target.matches('[data-noise-player]') || !['play', 'pause', 'switch'].includes(detail?.action)
+        || !['white', 'pink', 'brown'].includes(detail.noiseType)) return;
+    record('journal_noise_' + detail.action, { noiseType: detail.noiseType, articleSlug: target.dataset.articleSlug });
+  });
 
   const milestones = [25, 50, 75, 90];
   let next = 0;

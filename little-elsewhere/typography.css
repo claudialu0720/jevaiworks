@@ -3,14 +3,14 @@
   font-family: "LXGW WenKai TC";
   font-weight: 400;
   font-display: swap;
-  src: url("/assets/little-elsewhere/fonts/lxgw-wenkai-tc-regular.woff2?v=6") format("woff2");
+  src: url("/assets/little-elsewhere/fonts/lxgw-wenkai-tc-regular.woff2?v=7") format("woff2");
 }
 
 @font-face {
   font-family: "LXGW WenKai TC";
   font-weight: 700;
   font-display: swap;
-  src: url("/assets/little-elsewhere/fonts/lxgw-wenkai-tc-bold.woff2?v=6") format("woff2");
+  src: url("/assets/little-elsewhere/fonts/lxgw-wenkai-tc-bold.woff2?v=7") format("woff2");
 }
 
 @font-face {
