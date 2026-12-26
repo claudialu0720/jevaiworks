@@ -79,7 +79,7 @@ def app_store_badge(lang, placement='', *, destination=APP_STORE_URL, article_sl
             f'<img src="{APP_STORE_BADGE}" width="126" height="42" alt="{alt}"></a>')
 
 
-def route(lang,kind=''): return BASE+('en/' if lang=='en' else '')+kind+('/' if kind=='support' else '')
+def route(lang,kind=''): return BASE+('en/' if lang=='en' else '')+kind+('/' if kind else '')
 
 
 def journal_link(lang, current=''):
@@ -119,13 +119,21 @@ def shell(lang,body,kind='',description=None,preview=False):
     c=COPY[lang] | {'support': SUPPORT[lang]['title']}
     if kind == 'terms' and lang == 'en':
         c['terms'] = 'Terms of Use'
-    title=('Little Elsewhere — '+TEXT[lang]['title']) if not kind else c[kind]+' — Little Elsewhere'
+    title=TEXT[lang]['seoTitle'] if not kind else c[kind]+' — Little Elsewhere'
     description=description or c['desc']; url=route(lang,kind)
     theme_color = '#f1f9fc' if not kind else PALE_BLUE_THEME_COLOR
     landing_assets = (f'<link rel="stylesheet" href="{BASE}typography.css">'
-                      f'<link rel="stylesheet" href="{BASE}landing-v4.css?v=4">'
+                      f'<link rel="stylesheet" href="{BASE}landing-v4.css?v=5">'
                       f'<link rel="stylesheet" href="{BASE}journal.css?v=6">'
                       f'<script defer src="{BASE}journal.js?v=3"></script>') if not kind else ''
+    image_alt = '别境湖畔风景' if lang == 'zh-CN' else 'A peaceful lake in Little Elsewhere'
+    twitter = ''
+    if not kind:
+        twitter = (f'<meta name="twitter:card" content="summary_large_image">'
+                   f'<meta name="twitter:title" content="{escape(title)}">'
+                   f'<meta name="twitter:description" content="{escape(description)}">'
+                   f'<meta name="twitter:image" content="{ORIGIN+ASSET}lake.webp">'
+                   f'<meta name="twitter:image:alt" content="{escape(image_alt)}">')
     tag = '<meta name="robots" content="noindex, nofollow">' if preview else GOOGLE_TAG
     body_class = ' class="landing-page" data-journal-page="homepage"' if not kind else ' class="legal-page"'
     if kind:
@@ -135,7 +143,7 @@ def shell(lang,body,kind='',description=None,preview=False):
         nav_links = home_links(lang)
         nav_cta = ''
     return f'''<!doctype html>
-<html lang="{lang}"><head><meta charset="utf-8">{tag}<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="{theme_color}"><title>{escape(title)}</title><meta name="description" content="{escape(description)}"><link rel="canonical" href="{ORIGIN+url}"><link rel="alternate" hreflang="zh-CN" href="{ORIGIN+route('zh-CN',kind)}"><link rel="alternate" hreflang="en" href="{ORIGIN+route('en',kind)}"><link rel="alternate" hreflang="x-default" href="{ORIGIN+route('zh-CN',kind)}"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(description)}"><meta property="og:type" content="website"><meta property="og:url" content="{ORIGIN+url}"><meta property="og:locale" content="{'zh_CN' if lang=='zh-CN' else 'en_US'}"><meta property="og:image" content="{ORIGIN+ASSET}lake.webp"><meta property="og:image:alt" content="{'别境湖畔风景' if lang=='zh-CN' else 'A peaceful lake in Little Elsewhere'}"><link rel="icon" href="{ASSET}icon.webp"><link rel="stylesheet" href="{BASE}product.css"><script defer src="{BASE}product.js"></script>{landing_assets}</head><body{body_class}>
+<html lang="{lang}"><head><meta charset="utf-8">{tag}<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="{theme_color}"><title>{escape(title)}</title><meta name="description" content="{escape(description)}"><link rel="canonical" href="{ORIGIN+url}"><link rel="alternate" hreflang="zh-CN" href="{ORIGIN+route('zh-CN',kind)}"><link rel="alternate" hreflang="en" href="{ORIGIN+route('en',kind)}"><link rel="alternate" hreflang="x-default" href="{ORIGIN+route('zh-CN',kind)}"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(description)}"><meta property="og:type" content="website"><meta property="og:url" content="{ORIGIN+url}"><meta property="og:locale" content="{'zh_CN' if lang=='zh-CN' else 'en_US'}"><meta property="og:image" content="{ORIGIN+ASSET}lake.webp"><meta property="og:image:alt" content="{escape(image_alt)}">{twitter}<link rel="icon" href="{ASSET}icon.webp"><link rel="stylesheet" href="{BASE}product.css"><script defer src="{BASE}product.js"></script>{landing_assets}</head><body{body_class}>
 {site_header(lang, {locale: route(locale,kind) for locale in COPY}, nav_links, nav_cta)}
 {body}
 {site_footer(lang,kind)}</body></html>'''
@@ -143,7 +151,7 @@ def shell(lang,body,kind='',description=None,preview=False):
 def landing(lang, editorial, preview=False):
     badge = lambda placement: app_store_badge(lang, placement)
     body = '\n'.join(line.rstrip() for line in landing_content(lang, image, badge, editorial).splitlines())
-    description = re.sub('<[^>]+>', ' ', TEXT[lang]['description'])
+    description = TEXT[lang]['metaDescription']
     return shell(lang, body, description=description, preview=preview)
 
 
@@ -320,15 +328,15 @@ def generate():
             source=(ROOT/'little-elsewhere/legal-source'/filename).read_text(encoding='utf-8-sig')
             if kind == 'terms':
                 if lang == 'zh-CN':
-                    notice = f'<a href="{route("en", kind)}/" lang="en" hreflang="en">Read in English</a>'
+                    notice = f'<a href="{route("en", kind)}" lang="en" hreflang="en">Read in English</a>'
                     description = '别境用户服务协议。'
                 else:
-                    notice = f'<a href="{route("zh-CN", kind)}/" lang="zh-CN" hreflang="zh-CN">阅读中文版</a>'
+                    notice = f'<a href="{route("zh-CN", kind)}" lang="zh-CN" hreflang="zh-CN">阅读中文版</a>'
                     description = 'Terms of Use for Little Elsewhere.'
                 notice = f'<aside class="notice">{notice}</aside>'
             else:
                 other_lang = 'en' if lang == 'zh-CN' else 'zh-CN'
-                alternate_url = ORIGIN + route(other_lang, kind) + '/'
+                alternate_url = ORIGIN + route(other_lang, kind)
                 source = re.sub(rf'^\[[^\]\n]+\]\({re.escape(alternate_url)}\)\n\n', '', source, flags=re.M)
                 notice = ''
                 description = '别境隐私政策。' if lang == 'zh-CN' else 'Privacy Policy for Little Elsewhere.'

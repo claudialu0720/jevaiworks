@@ -24,6 +24,8 @@
   "author": "Little Elsewhere Journal",
   "publishedAt": "2026-12-24",
   "showCardDate": true,
+  "homepageFeatured": true,
+  "featuredOrder": 2,
   "draft": false,
   "tocDepth": 2,
   "numberedReferences": true,

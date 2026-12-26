@@ -6,6 +6,8 @@
   "coverImage": "/assets/little-elsewhere/journal/aesthetic-study-timers-for-iphone-cover.webp",
   "cardImage": "/assets/little-elsewhere/journal/aesthetic-study-timers-for-iphone-card.webp",
   "publishedAt": "2026-12-23",
+  "homepageFeatured": true,
+  "featuredOrder": 3,
   "draft": false,
   "tocDepth": 2,
   "productCta": true,

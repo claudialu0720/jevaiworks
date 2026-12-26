@@ -3,8 +3,10 @@ from pathlib import Path
 TEXT = {
  'zh-CN': {
   'title': '把专注变成一场安静的垂钓。',
-  'description': '一款可以边专注、边钓鱼的番茄钟。',
-  'support': '选一段时间，让风景、水声和音乐陪你完成眼前的事。',
+  'seoTitle': '别境 Little Elsewhere｜可以钓鱼的番茄钟｜Jevai Works',
+  'metaDescription': '别境是 Jevai Works 打造的专注番茄钟。在 iPhone 或 iPad 上选一段时间，让自然声和轻音乐陪你读书、学习或工作。计时结束，看看今天钓到了什么。',
+  'description': '别境是一款可以边专注、边钓鱼的番茄钟。',
+  'support': '选一段时间，让水声和音乐陪你专注。',
   'how': '专注片刻，收获一点小惊喜。',
   'steps': [('选择时间', '学习、工作或阅读，从这里开始。'), ('沉浸湖畔', '让水声与音乐陪你慢慢专注。'), ('钓起惊喜', '专注结束，看看今天钓到了什么。')],
   'discover': '让认真度过的时间，变成看得见的回忆。',
@@ -24,10 +26,11 @@ TEXT = {
   'mapAlt': '探索不同环境的地图界面',
  },
  'en': {
-  'title': 'A little focus. A little fishing.',
+  'seoTitle': 'Little Elsewhere – Cozy Pomodoro Timer | Jevai Works',
+  'metaDescription': 'Little Elsewhere by Jevai Works is a focus timer for iPhone and iPad. Study with nature sounds and gentle music, then see what you’ve caught.',
   'headline': 'A little focus.<br> A little fishing.<br> A little elsewhere.',
-  'description': 'A cozy Pomodoro timer with soothing sounds<br>and little discoveries.',
-  'support': 'Set a timer, settle by the water, and focus on what matters.',
+  'description': 'Little Elsewhere is a cozy Pomodoro timer for iPhone and iPad.',
+  'support': 'Study by the water. When the timer ends, see what you’ve caught.',
   'how': 'A little surprise after every session.',
   'steps': [('Set your timer', 'Choose a little time to study, work, or read.'), ('Settle by the water', 'Let gentle music and nature sounds keep you company.'), ("See what you've caught", 'A fish, a treasure, or something unexpected.')],
   'discover': 'Little discoveries, lasting memories.',

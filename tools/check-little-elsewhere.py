@@ -22,11 +22,13 @@ for route,name in [
     assert f'data-legal-source="{name}"' in page, f'{route}: wrong source'
     article=page.split('<article data-legal-source=')[1].split('>',1)[1].split('</article>')[0]
     is_en = route.startswith('en/')
+    other_lang = 'zh-CN' if is_en else 'en'
+    other_path = '/little-elsewhere/' + ('' if is_en else 'en/') + route.split('/')[-1] + '/'
+    switch = f'href="{other_path}" lang="{other_lang}" hreflang="{other_lang}"'
+    assert page.count(switch) == (2 if route.endswith('terms') else 1), f'{route}: wrong language links'
+    assert f'href="{other_path[:-1]}"' not in page and f'href="{other_path}/"' not in page
     if route.endswith('privacy'):
-        other_path = '/little-elsewhere/privacy' if is_en else '/little-elsewhere/en/privacy'
-        other_lang = 'zh-CN' if is_en else 'en'
-        assert f'href="{other_path}" lang="{other_lang}" hreflang="{other_lang}"' in page, f'{route}: missing language switch'
-        alternate_url = 'https://jevaiworks.com' + other_path + '/'
+        alternate_url = 'https://jevaiworks.com' + other_path
         language_link = next(line for line in source.splitlines() if (link := MARKDOWN_LINK.fullmatch(line)) and link[2] == alternate_url)
         source = source.replace(language_link + '\n\n', '', 1)
     parser=Text(); parser.feed(article)
@@ -47,27 +49,39 @@ for route,name in [
     if route.endswith('terms'):
         effective_date = 'Effective date:</strong> November 9, 2026' if is_en else '生效日期：</strong> 2026年11月9日'
         assert effective_date in article, f'{route}: wrong effective date'
-        other_path = '/little-elsewhere/terms/' if is_en else '/little-elsewhere/en/terms/'
-        other_lang = 'zh-CN' if is_en else 'en'
-        assert f'href="{other_path}" lang="{other_lang}" hreflang="{other_lang}"' in page, f'{route}: missing language switch'
+        assert page.count('<aside class="notice">') == 1
         assert not re.search(r'\d|%', source.split('## 6. ' if is_en else '## 六、')[1].split('\n## ')[0]), f'{route}: numeric BUBS rule'
     else:
         effective_date = 'Effective date</strong>　November 9, 2026' if is_en else '生效日期</strong>　2026年11月9日'
         assert effective_date in article, f'{route}: wrong effective date'
         assert '<aside class="notice">' not in page, f'{route}: unexpected notice'
+    canonical = 'https://jevaiworks.com/little-elsewhere/' + route + '/'
+    for prefix in ('rel="canonical" href="', 'property="og:url" content="'):
+        assert page.count(prefix + canonical + '"') == 1, f'{route}: wrong {prefix}'
+    assert f'hreflang="{other_lang}" href="https://jevaiworks.com{other_path}"' in page
     print('PASS complete legal wording, links, emphasis and sections:',route)
 port = int(environ.get('PORT', 4173))
-for route in ['','en/','privacy','terms','en/privacy','en/terms','support/','en/support/']:
+for route in ['','en/','privacy/','terms/','en/privacy/','en/terms/','support/','en/support/',
+              'privacy','terms','en/privacy','en/terms']:
     url=f'http://127.0.0.1:{port}/little-elsewhere/'+route
     for attempt in range(2):
         with build_opener(ProxyHandler({})).open(url, timeout=10) as res:
             body=res.read().decode('utf-8'); assert res.status==200
             assert f'lang="{"en" if route.startswith("en") else "zh-CN"}"' in body
             assert 'hreflang="zh-CN"' in body and 'hreflang="en"' in body
-            if route and not route.endswith('/'):
-                assert res.url.endswith(route+'/'), 'directory redirect missing'
+            expected_url = url if url.endswith('/') else url + '/'
+            assert res.url == expected_url, f'{route}: unexpected final URL'
+            locale = 'en/' if route.startswith('en/') else ''
+            for policy in ('privacy', 'terms'):
+                assert f'href="/little-elsewhere/{locale}{policy}/"' in body
     print('PASS direct navigation + repeat request:',url)
 for name in ['privacy/index.html','terms/index.html']:
     expected=subprocess.check_output(['git','show','HEAD:'+name],cwd=ROOT)
-    assert (ROOT/name).read_bytes().replace(b'\r\n',b'\n')==expected.replace(b'\r\n',b'\n'),name+' changed'
-print('PASS corporate legal pages unchanged')
+    path = name.split('/')[0].encode()
+    for prefix in (b'rel="canonical" href="', b'property="og:url" content="'):
+        old = prefix + b'https://www.jevaiworks.com/' + path + b'/"'
+        new = prefix + b'https://jevaiworks.com/' + path + b'/"'
+        assert expected.count(old) + expected.count(new) == 1, name + ' unexpected HEAD URL'
+        expected = expected.replace(old, new)
+    assert (ROOT/name).read_bytes() == expected, name + ' changed outside canonical and og:url'
+print('PASS corporate legal pages: only canonical and og:url updated')

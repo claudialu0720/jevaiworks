@@ -66,7 +66,7 @@ The task might be exactly the same, yet the experience of doing it can feel enti
 
 With Little Elsewhere, we approach a focus session as a small spatial experience.
 
-Instead of presenting only a countdown, we invite you into an illustrated world. There is water, changing weather, music, and the gentle sounds of nature. These elements are designed to accompany your attention rather than compete for it.
+Instead of presenting only a countdown, we invite you into an illustrated world. There is water, changing weather, [music, and the gentle sounds of nature](/little-elsewhere/en/#worlds-music-title). These elements are designed to accompany your attention rather than compete for it.
 
 You might be sitting at your usual desk, studying for an exam or working through an ordinary afternoon. On the screen, however, there is a small somewhere else.
 

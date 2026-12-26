@@ -23,9 +23,9 @@ CATEGORIES = {
 SEO = {
     'en': {
         'name': 'The Little Elsewhere Journal', 'nav': 'Journal', 'home': 'Little Elsewhere',
-        'intro': 'Exploring the science of attention, the art of slowing down, and gentler ways to find focus in everyday life.',
-        'title': 'Journal — ADHD, Focus & the Science of Attention | Little Elsewhere',
-        'description': 'Explore research-informed articles on ADHD, attention, focus habits, ambient sounds, and mindful productivity. Find gentler ways to focus in everyday life.',
+        'intro': 'Notes on the apps we study with, the sounds we listen to, and the small decisions behind Little Elsewhere.',
+        'title': 'Focus Apps, Study Sounds & Studio Notes | Little Elsewhere Journal',
+        'description': 'Compare study timers for iPhone, listen to different sounds for reading, and discover why we turned a focus session into a fishing trip.',
         'image_alt': 'A quiet lake in Little Elsewhere', 'page': 'Page {}',
         'attention-adhd': 'Stories about how attention works, what makes it wander, and everyday ways to make room for focus.',
         'focus-habits': 'Considered approaches to starting, studying, and building habits at a pace that works for you.',
@@ -35,9 +35,9 @@ SEO = {
     },
     'zh-CN': {
         'name': '别境手记', 'nav': '手记', 'home': '别境',
-        'intro': '探索注意力背后的科学，了解我们的大脑，也寻找适合自己的专注方式。',
-        'title': '别境手记｜ADHD、注意力研究与专注力培养',
-        'description': '探索 ADHD、注意力机制、专注力培养、学习习惯与环境心理学。通过有研究依据的内容，寻找适合自己的专注方式。',
+        'intro': '聊聊学习时用的应用、听的声音，也记录别境设计过程中的一些小故事。',
+        'title': '别境手记｜专注应用、学习音景与设计故事',
+        'description': '比较 iPhone 学习计时器，试听白噪音、粉噪音和棕噪音，也读读我们为什么把一段专注设计成一场垂钓。',
         'image_alt': '别境里一片宁静的湖面', 'page': '第 {} 页',
         'attention-adhd': '关于注意力如何运作、思绪为何游走，以及如何在日常生活中为专注留出一点空间。',
         'focus-habits': '聊聊如何开始、如何学习，以及怎样按自己的节奏养成习惯。',

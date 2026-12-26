@@ -5,7 +5,7 @@
   "category": "app-guides",
   "coverImage": "/assets/little-elsewhere/journal/aesthetic-study-timers-for-iphone-cover.webp",
   "cardImage": "/assets/little-elsewhere/journal/aesthetic-study-timers-for-iphone-card.webp",
-  "homepageFeatured": true,
+  "homepageFeatured": false,
   "featuredOrder": 2,
   "publishedAt": "2026-12-23",
   "draft": false,
